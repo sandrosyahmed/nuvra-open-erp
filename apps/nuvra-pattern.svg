@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" fill="none">
+  <!-- Signature Nuvra EMEA Interlocking Geometric Tile Pattern (subtle architectural watermark) -->
+  <rect x="26" y="26" width="108" height="108" stroke="#0F2E26" stroke-width="1.4" opacity="0.10"/>
+  <polygon points="56,14 104,14 146,56 146,104 104,146 56,146 14,104 14,56" stroke="#C5A059" stroke-width="1.2" opacity="0.16"/>
+  <path d="M80 68 C81 76 84 79 92 80 C84 81 81 84 80 92 C79 84 76 81 68 80 C76 79 79 76 80 68 Z" fill="#C5A059" opacity="0.22"/>
+</svg>

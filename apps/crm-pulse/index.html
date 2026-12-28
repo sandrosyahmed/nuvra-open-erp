@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PulseCRM Pro by Nuvra — Smart Solutions — B2B Kanban Pipeline, Multi-Country VAT & P&L OS</title>
+  <style>
+    :root{--bg:#060910;--panel:#0d1321;--card:#11192c;--border:#1e2b45;--text:#f1f5f9;--muted:#94a3b8;--accent:#10b981;--purple:#a855f7;--blue:#3b82f6;--warn:#f59e0b}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    header{position:sticky;top:0;z-index:40;background:rgba(6,9,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#a855f7,#3b82f6);display:grid;place-items:center;font-weight:900;color:#fff}
+    .brand h1{margin:0;font-size:16px}.brand small{color:var(--muted);font-size:11px;display:block}
+    .role-bar{display:flex;flex-wrap:wrap;gap:6px;background:var(--panel);padding:5px;border-radius:12px;border:1px solid var(--border)}
+    .role-btn{border:0;background:transparent;color:var(--muted);padding:8px 13px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer}
+    .role-btn.active{background:linear-gradient(135deg,#a855f7,#3b82f6);color:#fff}
+    .btn{padding:8px 13px;border-radius:9px;border:0;font-weight:700;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+    .btn-primary{background:linear-gradient(135deg,#10b981,#06b6d4);color:#022c22}.btn-sec{background:var(--card);color:#fff;border:1px solid var(--border)}.btn-sm{padding:5px 9px;font-size:11px;border-radius:7px}
+    main{max-width:1360px;margin:0 auto;padding:18px 20px 60px}.view{display:none}.view.active{display:block}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px}.kpi .v{font-size:22px;font-weight:800;margin-top:4px}.kpi .l{font-size:11px;color:var(--muted)}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px}
+    .card h2{margin:0 0 12px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+    .pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+    .col{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px}
+    .deal{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px;margin-bottom:8px;font-size:12px}
+    .badge{font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px}.b-green{background:rgba(16,185,129,.18);color:#34d399}.b-purple{background:rgba(168,85,247,.18);color:#c084fc}.b-amber{background:rgba(245,158,11,.18);color:#fbbf24}
+    input,select{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:#fff;font-size:12px;font-family:inherit}
+    label{display:block;font-size:11px;color:var(--muted);margin:8px 0 4px;font-weight:700}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:start}
+  </style>
+  <link rel="stylesheet" href="../nuvra-theme.css" />
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo"><img src="../nuvra-official-icon.png" width="34" height="34" style="border-radius:7px;display:block" alt="Nuvra" /></div><div><h1>PulseCRM Pro — B2B Kanban CRM, VAT Invoices (EG/KSA/UAE) &amp; P&amp;L OS</h1><small>Visual Deal Pipeline · Recurring Retainers · Multi-Country VAT PDF · Executive P&amp;L</small></div></div>
+  <div class="role-bar">
+    <button class="role-btn active" data-view="pipeline">📊 مسار الصفقات (Kanban)</button>
+    <button class="role-btn" data-view="vat">🧾 فواتير الضريبة (VAT PDF)</button>
+    <button class="role-btn" data-view="pnl">💰 الأرباح والخسائر (P&amp;L)</button>
+  </div>
+  <a class="btn btn-sec btn-sm" href="https://nuvra-smart.vercel.app/">← Nuvra</a>
+</header>
+<main>
+  <section id="view-pipeline" class="view active">
+    <div class="kpi-grid" id="crmKpis"></div>
+    <div class="card">
+      <h2>➕ إضافة صفقة جديدة</h2>
+      <form onsubmit="addDeal(event)" class="row-3">
+        <input id="dCompany" required placeholder="اسم الشركة / العميل" />
+        <input id="dVal" type="number" required placeholder="قيمة الصفقة (USD)" value="2500" />
+        <button class="btn btn-primary" type="submit" style="justify-content:center">+ إضافة للـ Pipeline</button>
+      </form>
+    </div>
+    <div class="pipe" id="dealPipe"></div>
+  </section>
+
+  <section id="view-vat" class="view">
+    <div class="card" style="max-width:680px;margin:0 auto">
+      <h2>🧾 إصدار فاتورة ضريبية إلكترونية فورية (مصر 14% · السعودية 15% · الإمارات 5%)</h2>
+      <div class="row">
+        <div><label>اسم الشركة العميلة</label><input id="vClient" value="شركة المدار للتجارة" /></div>
+        <div><label>الدولة ونسبة الضريبة (VAT)</label><select id="vRate" onchange="calcVat()"><option value="14">🇪🇬 مصر — 14% VAT</option><option value="15">🇸🇦 السعودية — 15% VAT (ZATCA)</option><option value="5">🇦🇪 الإمارات — 5% VAT</option><option value="0">🌍 دولي — 0%</option></select></div>
+      </div>
+      <div class="row">
+        <div><label>الخدمة / الباقة</label><input id="vDesc" value="اشتراك سنوي نظام SaaS + دعم فني" /></div>
+        <div><label>المبلغ قبل الضريبة</label><input id="vSub" type="number" value="10000" oninput="calcVat()" /></div>
+      </div>
+      <div id="vatPreview" style="background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:14px;margin:14px 0"></div>
+      <button class="btn btn-primary" onclick="issueVat()">💾 حفظ الفاتورة وطباعة PDF</button>
+    </div>
+  </section>
+
+  <section id="view-pnl" class="view">
+    <div class="kpi-grid" id="pnlKpis"></div>
+    <div class="card">
+      <h2>📜 سجل الفواتير الضريبية الصادرة</h2>
+      <table><thead><tr><th>رقم الفاتورة</th><th>الشركة</th><th>الخدمة</th><th>قبل الضريبة</th><th>VAT</th><th>الإجمالي</th></tr></thead><tbody id="vatBody"></tbody></table>
+    </div>
+  </section>
+</main>
+<script>
+const KEY='axion_pulsecrm_pro_v2';
+const SEED={
+  deals:[
+    {id:'D1',company:'مجموعة الخليج اللوجستية',val:4800,stage:'WON',rep:'أحمد'},
+    {id:'D2',company:'عيادات النخبة — الرياض',val:3200,stage:'NEGOTIATION',rep:'سارة'},
+    {id:'D3',company:'شركة البناء الحديث',val:2500,stage:'PROPOSAL',rep:'أحمد'},
+    {id:'D4',company:'براند أزياء كايرو',val:1800,stage:'LEAD',rep:'كريم'}
+  ],
+  invoices:[{id:'INV-201',client:'مجموعة الخليج اللوجستية',desc:'نظام SaaS متعدد الفروع',sub:18000,vatPct:15,vatAmt:2700,total:20700}]
+};
+let state = JSON.parse(localStorage.getItem(KEY) || JSON.stringify(SEED));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+
+document.querySelectorAll('.role-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.role-btn,.view').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); document.getElementById('view-'+b.dataset.view).classList.add('active'); renderAll();
+});
+
+function renderPipe(){
+  const stages=['LEAD','PROPOSAL','NEGOTIATION','WON'];
+  const won=state.deals.filter(d=>d.stage==='WON').reduce((s,d)=>s+d.val,0);
+  const open=state.deals.filter(d=>d.stage!=='WON').reduce((s,d)=>s+d.val,0);
+  crmKpis.innerHTML=[['صفقات مغلقة (WON)','$'+won.toLocaleString(),'#34d399'],['قيمة الـ Pipeline المفتوح','$'+open.toLocaleString(),'#60a5fa'],['إجمالي الصفقات',state.deals.length,'#c084fc']].map(([l,v,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v" style="color:${c}">${v}</div></div>`).join('');
+  dealPipe.innerHTML = stages.map(st=>`
+    <div class="col">
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>${st}</b><span class="badge b-purple">${state.deals.filter(d=>d.stage===st).length}</span></div>
+      ${state.deals.filter(d=>d.stage===st).map(d=>`
+        <div class="deal">
+          <b>${d.company}</b>
+          <div style="color:var(--accent);font-weight:800;margin:4px 0">$${d.val.toLocaleString()}</div>
+          ${st!=='WON'?`<button class="btn btn-primary btn-sm" onclick="moveDeal('${d.id}')">نقل للمرحلة التالية ←</button>`:'<span class="badge b-green">✓ WON</span>'}
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+function addDeal(e){ e.preventDefault(); state.deals.unshift({id:'D'+Date.now(),company:dCompany.value.trim(),val:+dVal.value||0,stage:'LEAD',rep:'أحمد'}); save(); e.target.reset(); renderAll(); }
+function moveDeal(id){ const seq=['LEAD','PROPOSAL','NEGOTIATION','WON']; const d=state.deals.find(x=>x.id===id); if(d){d.stage=seq[Math.min(3,seq.indexOf(d.stage)+1)]; save(); renderAll();} }
+
+function calcVat(){
+  const sub=+vSub.value||0, r=+vRate.value||0, vat=Math.round(sub*r/100);
+  vatPreview.innerHTML=`قبل الضريبة: <b>${sub.toLocaleString()}</b> · الضريبة (${r}%): <b>${vat.toLocaleString()}</b> · الإجمالي النهائي: <b style="color:var(--accent);font-size:18px">${(sub+vat).toLocaleString()}</b>`;
+}
+function issueVat(){
+  const sub=+vSub.value||0, r=+vRate.value||0, vat=Math.round(sub*r/100);
+  const inv={id:'INV-'+Date.now().toString().slice(-3),client:vClient.value.trim(),desc:vDesc.value.trim(),sub,vatPct:r,vatAmt:vat,total:sub+vat};
+  state.invoices.unshift(inv); save(); renderAll();
+  const w=window.open('','_blank','width=620,height=640');
+  w.document.write(`<html dir="rtl"><body style="font-family:system-ui;padding:28px"><h2>PulseCRM Pro — فاتورة ضريبية (${inv.id})</h2><p><b>العميل:</b> ${inv.client} | <b>البيان:</b> ${inv.desc}</p><p>قبل الضريبة: ${inv.sub} | ضريبة ${inv.vatPct}%: ${inv.vatAmt} | <b>الإجمالي: ${inv.total}</b></p><script>window.print();<\/script>
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("crm-pulse");</script>
+</body></html>`);
+}
+function renderPnl(){
+  const rev=state.invoices.reduce((s,i)=>s+i.sub,0), tax=state.invoices.reduce((s,i)=>s+i.vatAmt,0);
+  pnlKpis.innerHTML=[['صافي الإيرادات (قبل الضريبة)',rev.toLocaleString(),'#34d399'],['ضريبة القيمة المضافة المحصلة',tax.toLocaleString(),'#fbbf24'],['إجمالي الفواتير الصادرة',state.invoices.length,'#60a5fa']].map(([l,v,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v" style="color:${c}">${v}</div></div>`).join('');
+  vatBody.innerHTML = state.invoices.map(i=>`<tr><td><b>${i.id}</b></td><td>${i.client}</td><td>${i.desc}</td><td>${i.sub.toLocaleString()}</td><td>${i.vatAmt.toLocaleString()} (${i.vatPct}%)</td><td style="color:#34d399"><b>${i.total.toLocaleString()}</b></td></tr>`).join('');
+}
+function renderAll(){ renderPipe(); calcVat(); renderPnl(); }
+renderAll();
+</script>
+
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("crm-pulse");</script>
+</body>
+</html>

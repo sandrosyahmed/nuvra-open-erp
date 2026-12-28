@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GlowBook Pro by Nuvra — Smart Solutions — Beauty Center, Bridal Tracker & Specialist Commissions OS</title>
+  <style>
+    :root{--bg:#060910;--panel:#0d1321;--card:#11192c;--border:#1e2b45;--text:#f1f5f9;--muted:#94a3b8;--accent:#ec4899;--accent2:#a855f7;--green:#10b981}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    header{position:sticky;top:0;z-index:40;background:rgba(6,9,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#ec4899,#a855f7);display:grid;place-items:center;font-weight:900;color:#fff}
+    .brand h1{margin:0;font-size:16px}.brand small{color:var(--muted);font-size:11px;display:block}
+    .role-bar{display:flex;flex-wrap:wrap;gap:6px;background:var(--panel);padding:5px;border-radius:12px;border:1px solid var(--border)}
+    .role-btn{border:0;background:transparent;color:var(--muted);padding:8px 13px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer}
+    .role-btn.active{background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff}
+    .btn{padding:8px 13px;border-radius:9px;border:0;font-weight:700;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+    .btn-primary{background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff}.btn-sec{background:var(--card);color:#fff;border:1px solid var(--border)}.btn-sm{padding:5px 9px;font-size:11px;border-radius:7px}
+    main{max-width:1360px;margin:0 auto;padding:18px 20px 60px}.view{display:none}.view.active{display:block}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px}.kpi .v{font-size:22px;font-weight:800;margin-top:4px}.kpi .l{font-size:11px;color:var(--muted)}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px}.card h2{margin:0 0 12px;font-size:15px}
+    .badge{font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px}.b-green{background:rgba(16,185,129,.18);color:#34d399}.b-pink{background:rgba(236,72,153,.18);color:#f472b6}
+    input,select{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:#fff;font-size:12px;font-family:inherit}
+    .row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:start}
+  </style>
+  <link rel="stylesheet" href="../nuvra-theme.css" />
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo"><img src="../nuvra-official-icon.png" width="34" height="34" style="border-radius:7px;display:block" alt="Nuvra" /></div><div><h1>GlowBook Pro — Beauty Salon, Bridal Multi-Session &amp; Specialist POS OS</h1><small>Specialist Schedule · Bridal Package Tracker · Retail POS · Specialist Commission Split</small></div></div>
+  <div class="role-bar">
+    <button class="role-btn active" data-view="sched">💅 جدول الخبيرات والعرائس</button>
+    <button class="role-btn" data-view="acc">💰 العمولات والخزينة</button>
+  </div>
+  <a class="btn btn-sec btn-sm" href="https://nuvra-smart.vercel.app/">← Nuvra</a>
+</header>
+<main>
+  <section id="view-sched" class="view active">
+    <div class="kpi-grid" id="gbKpis"></div>
+    <div class="card">
+      <h2>➕ حجز خدمة أو باقة عروس جديدة</h2>
+      <form onsubmit="addAppt(event)" class="row-3">
+        <input id="gbClient" required placeholder="اسم العميلة" />
+        <select id="gbSrv"><option value="8500">باقة عروس VIP (3 جلسات — 8,500 EGP)</option><option value="1800">بروتين ومعالجة شعر (1,800 EGP)</option><option value="950">هيدرافيشيال وتنظيف بشرة (950 EGP)</option></select>
+        <button class="btn btn-primary" type="submit" style="justify-content:center">✅ تأكيد الحجز</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>✨ حجوزات اليوم ومتابعة جلسات العرائس</h2>
+      <table><thead><tr><th>العميلة</th><th>الخدمة / الباقة</th><th>الخبيرة</th><th>السعر</th><th>التقدم</th><th>إجراء</th></tr></thead><tbody id="gbBody"></tbody></table>
+    </div>
+  </section>
+
+  <section id="view-acc" class="view">
+    <div class="kpi-grid" id="gbAccKpis"></div>
+  </section>
+</main>
+<script>
+const KEY='axion_glowbook_pro_v2';
+const SEED={appts:[
+  {id:'GL-1',client:'العروس: نورهان خالد',srv:'باقة عروس VIP (تجهيز + بروفة + الزفاف)',spec:'خبيرة: دينا (25%)',price:8500,sessionsDone:2,sessionsTotal:3},
+  {id:'GL-2',client:'أ. سارة هشام',srv:'بروتين ومعالجة شعر',spec:'خبيرة: منى (25%)',price:1800,sessionsDone:1,sessionsTotal:1}
+]};
+let state=JSON.parse(localStorage.getItem(KEY)||JSON.stringify(SEED));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+
+document.querySelectorAll('.role-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.role-btn,.view').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); document.getElementById('view-'+b.dataset.view).classList.add('active'); renderAll();
+});
+
+function renderAll(){
+  const rev=state.appts.reduce((s,a)=>s+a.price,0);
+  gbKpis.innerHTML=[['حجوزات نشطة',state.appts.length,'#f472b6'],['إجمالي الإيرادات',rev.toLocaleString()+' EGP','#34d399'],['عمولات الخبيرات (25%)',Math.round(rev*0.25).toLocaleString()+' EGP','#c084fc']].map(([l,v,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v" style="color:${c}">${v}</div></div>`).join('');
+  gbAccKpis.innerHTML = gbKpis.innerHTML;
+  gbBody.innerHTML = state.appts.map(a=>`<tr><td><b>${a.client}</b></td><td>${a.srv}</td><td>${a.spec}</td><td>${a.price.toLocaleString()} EGP</td><td><span class="badge ${a.sessionsDone>=a.sessionsTotal?'b-green':'b-pink'}">${a.sessionsDone}/${a.sessionsTotal} جلسات</span></td><td><button class="btn btn-primary btn-sm" onclick="doneSess('${a.id}')">+ إتمام جلسة</button></td></tr>`).join('');
+}
+function addAppt(e){ e.preventDefault(); const price=+gbSrv.value; state.appts.unshift({id:'GL-'+Date.now(),client:gbClient.value.trim(),srv:gbSrv.options[gbSrv.selectedIndex].text,spec:'خبيرة: دينا (25%)',price,sessionsDone:0,sessionsTotal:price>5000?3:1}); save(); e.target.reset(); renderAll(); }
+function doneSess(id){ const a=state.appts.find(x=>x.id===id); if(a && a.sessionsDone<a.sessionsTotal){a.sessionsDone++; save(); renderAll();} }
+renderAll();
+</script>
+
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("glow-book");</script>
+</body>
+</html>

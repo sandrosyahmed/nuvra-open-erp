@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DirectStay Pro by Nuvra — Smart Solutions — Hotel PMS, Room Grid, Housekeeping & 0% Commission OS</title>
+  <style>
+    :root{--bg:#060910;--panel:#0d1321;--card:#11192c;--border:#1e2b45;--text:#f1f5f9;--muted:#94a3b8;--accent:#10b981;--accent2:#06b6d4;--warn:#f59e0b;--danger:#ef4444;--blue:#3b82f6}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    header{position:sticky;top:0;z-index:40;background:rgba(6,9,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#06b6d4,#3b82f6);display:grid;place-items:center;font-weight:900;color:#fff}
+    .brand h1{margin:0;font-size:16px}.brand small{color:var(--muted);font-size:11px;display:block}
+    .role-bar{display:flex;flex-wrap:wrap;gap:6px;background:var(--panel);padding:5px;border-radius:12px;border:1px solid var(--border)}
+    .role-btn{border:0;background:transparent;color:var(--muted);padding:8px 13px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer}
+    .role-btn.active{background:linear-gradient(135deg,#06b6d4,#3b82f6);color:#fff}
+    .btn{padding:8px 13px;border-radius:9px;border:0;font-weight:700;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#022c22}
+    .btn-sec{background:var(--card);color:var(--text);border:1px solid var(--border)}
+    .btn-sm{padding:5px 9px;font-size:11px;border-radius:7px}
+    main{max-width:1360px;margin:0 auto;padding:18px 20px 60px}
+    .view{display:none}.view.active{display:block}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px}.kpi .v{font-size:22px;font-weight:800;margin-top:4px}.kpi .l{font-size:11px;color:var(--muted)}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px}
+    .card h2{margin:0 0 12px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+    .room-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+    .room{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:14px}
+    .room.OCCUPIED{border-color:#3b82f6}.room.READY{border-color:#10b981}.room.DIRTY{border-color:#ef4444}.room.CLEANING{border-color:#f59e0b}
+    .badge{font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px}
+    .b-green{background:rgba(16,185,129,.18);color:#34d399}.b-amber{background:rgba(245,158,11,.18);color:#fbbf24}.b-red{background:rgba(239,68,68,.18);color:#f87171}.b-blue{background:rgba(59,130,246,.18);color:#60a5fa}
+    input,select,textarea{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:#fff;font-size:12px;font-family:inherit}
+    label{display:block;font-size:11px;color:var(--muted);margin:8px 0 4px;font-weight:700}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:start}
+  </style>
+  <link rel="stylesheet" href="../nuvra-theme.css" />
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo"><img src="../nuvra-official-icon.png" width="34" height="34" style="border-radius:7px;display:block" alt="Nuvra" /></div>
+    <div>
+      <h1>DirectStay Pro — Hotel &amp; Resort PMS (0% OTA Commission)</h1>
+      <small>Front Desk Occupancy · Housekeeping Live Board · Night Audit &amp; Folio PDF · Direct Guest Booking</small>
+    </div>
+  </div>
+  <div class="role-bar">
+    <button class="role-btn active" data-view="frontdesk">🏨 الاستقبال والغرف (Front Desk)</button>
+    <button class="role-btn" data-view="housekeeping">🧹 الهاوس كيبنج (Housekeeping)</button>
+    <button class="role-btn" data-view="accountant">💰 الحسابات والـ Night Audit</button>
+    <button class="role-btn" data-view="guest">🌐 حجز النزلاء المباشر (0% عمولة)</button>
+  </div>
+  <a class="btn btn-sec btn-sm" href="https://nuvra-smart.vercel.app/">← Nuvra</a>
+</header>
+
+<main>
+  <!-- 1. FRONT DESK -->
+  <section id="view-frontdesk" class="view active">
+    <div class="kpi-grid" id="fdKpis"></div>
+    <div class="card">
+      <h2>🛏️ خريطة الغرف والأجنحة الحية (Check-In / Check-Out)</h2>
+      <div class="room-grid" id="roomGrid"></div>
+    </div>
+  </section>
+
+  <!-- 2. HOUSEKEEPING -->
+  <section id="view-housekeeping" class="view">
+    <div class="card">
+      <h2>🧹 لوحة مشرف الهاوس كيبنج (Dirty → Cleaning → Ready)</h2>
+      <p style="font-size:12px;color:var(--muted);margin:0 0 12px">بمجرد خروج النزيل (Check-Out) تتحول الغرفة تلقائياً إلى <b>DIRTY</b> هنا، وعندما يضغط المشرف <b>READY</b> تظهر متاحة فوراً في الاستقبال.</p>
+      <div class="room-grid" id="hkGrid"></div>
+    </div>
+  </section>
+
+  <!-- 3. NIGHT AUDIT & FOLIO ACCOUNTING -->
+  <section id="view-accountant" class="view">
+    <div class="kpi-grid" id="naKpis"></div>
+    <div class="card">
+      <h2>🧾 سجل الحجوزات والـ Guest Folios وتوفير عمولة Booking.com (18%)</h2>
+      <table>
+        <thead><tr><th>رقم الحجز</th><th>النزيل</th><th>الغرفة</th><th>الليالي</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th><th>توفير عمولة (18%)</th><th>Folio</th></tr></thead>
+        <tbody id="naBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. DIRECT GUEST BOOKING -->
+  <section id="view-guest" class="view">
+    <div class="card" style="max-width:620px;margin:0 auto">
+      <h2>🌴 احجز إقامتك مباشرة بأفضل سعر مضمون (0% عمولة وسطاء)</h2>
+      <form onsubmit="bookRoom(event)">
+        <div class="row">
+          <div><label>اسم النزيل</label><input id="gName" required placeholder="الاسم بالكامل" /></div>
+          <div><label>رقم الواتساب</label><input id="gPhone" required placeholder="2010xxxxxxxx" /></div>
+        </div>
+        <div class="row">
+          <div><label>اختر الغرفة المتاحة</label><select id="gRoom"></select></div>
+          <div><label>عدد الليالي</label><input id="gNights" type="number" min="1" value="3" /></div>
+        </div>
+        <div class="row">
+          <div><label>رقم الهوية / الجواز (لـ Check-in سريع)</label><input id="gId" placeholder="اختياري" /></div>
+          <div><label>الدفعة المقدمة (EGP)</label><input id="gPaid" type="number" value="2000" /></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;justify-content:center">✅ تأكيد الحجز المباشر وإغلاق الغرفة</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+const KEY='axion_directstay_pro_v2';
+const SEED={
+  rooms:[
+    {num:'101',type:'Deluxe Sea View',rate:2400,status:'OCCUPIED',guest:'م. طارق السعيد'},
+    {num:'102',type:'Deluxe Sea View',rate:2400,status:'READY',guest:''},
+    {num:'201',type:'Executive Suite',rate:4200,status:'OCCUPIED',guest:'أ. ريم العتيبي'},
+    {num:'202',type:'Executive Suite',rate:4200,status:'DIRTY',guest:''},
+    {num:'301',type:'Private Pool Chalet',rate:6500,status:'CLEANING',guest:''},
+    {num:'302',type:'Private Pool Chalet',rate:6500,status:'READY',guest:''}
+  ],
+  bookings:[
+    {id:'BK-401',guest:'م. طارق السعيد',phone:'201001112223',room:'101',nights:3,total:7200,paid:5000,date:'2026-12-24'},
+    {id:'BK-402',guest:'أ. ريم العتيبي',phone:'966551234567',room:'201',nights:4,total:16800,paid:16800,date:'2026-12-23'}
+  ]
+};
+let state = JSON.parse(localStorage.getItem(KEY) || JSON.stringify(SEED));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+
+document.querySelectorAll('.role-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.role-btn,.view').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); document.getElementById('view-'+b.dataset.view).classList.add('active'); renderAll();
+});
+
+function renderFrontDesk(){
+  const occ=state.rooms.filter(r=>r.status==='OCCUPIED').length;
+  fdKpis.innerHTML=[
+    ['نسبة الإشغال (Occupancy)', Math.round((occ/state.rooms.length)*100)+'%', '#3b82f6'],
+    ['غرف جاهزة للتسكين', state.rooms.filter(r=>r.status==='READY').length, '#34d399'],
+    ['غرف تحتاج تنظيف', state.rooms.filter(r=>r.status==='DIRTY'||r.status==='CLEANING').length, '#f87171'],
+    ['توفير عمولة Booking (18%)', Math.round(state.bookings.reduce((s,b)=>s+b.total,0)*0.18).toLocaleString()+' EGP', '#10b981']
+  ].map(([l,v,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v" style="color:${c}">${v}</div></div>`).join('');
+
+  roomGrid.innerHTML = state.rooms.map(r=>`
+    <div class="room ${r.status}">
+      <div style="display:flex;justify-content:space-between"><b>غرفة ${r.num}</b><span class="badge ${r.status==='READY'?'b-green':r.status==='OCCUPIED'?'b-blue':r.status==='DIRTY'?'b-red':'b-amber'}">${r.status}</span></div>
+      <div style="font-size:12px;color:var(--muted);margin:6px 0">${r.type} · ${r.rate.toLocaleString()} EGP/ليلة</div>
+      <div style="font-size:12px;min-height:18px">${r.guest?'👤 '+r.guest:'— متاحة —'}</div>
+      <div style="margin-top:10px">
+        ${r.status==='OCCUPIED'?`<button class="btn btn-sec btn-sm" onclick="checkOut('${r.num}')">🚪 Check-Out (إرسال للتنظيف)</button>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+function checkOut(num){
+  const r=state.rooms.find(x=>x.num===num); if(!r) return;
+  r.status='DIRTY'; r.guest=''; save(); renderAll();
+}
+
+function renderHk(){
+  hkGrid.innerHTML = state.rooms.filter(r=>r.status!=='OCCUPIED').map(r=>`
+    <div class="room ${r.status}">
+      <div style="display:flex;justify-content:space-between"><b>غرفة ${r.num}</b><span class="badge ${r.status==='READY'?'b-green':r.status==='DIRTY'?'b-red':'b-amber'}">${r.status}</span></div>
+      <div style="font-size:12px;color:var(--muted);margin:6px 0">${r.type}</div>
+      <button class="btn btn-primary btn-sm" onclick="advanceHk('${r.num}')">${r.status==='DIRTY'?'🧹 بدء التنظيف':r.status==='CLEANING'?'✅ جاهزة للتسكين (READY)':'🔄 إعادة فحص'}</button>
+    </div>
+  `).join('');
+}
+function advanceHk(num){
+  const r=state.rooms.find(x=>x.num===num); if(!r) return;
+  r.status = r.status==='DIRTY'?'CLEANING':r.status==='CLEANING'?'READY':'DIRTY';
+  save(); renderAll();
+}
+
+function renderAcc(){
+  const tot=state.bookings.reduce((s,b)=>s+b.total,0), paid=state.bookings.reduce((s,b)=>s+b.paid,0);
+  naKpis.innerHTML=[
+    ['إجمالي الإقامات',tot.toLocaleString()+' EGP','#60a5fa'],
+    ['المحصل بالخزينة',paid.toLocaleString()+' EGP','#34d399'],
+    ['متبقي عند المغادرة',(tot-paid).toLocaleString()+' EGP','#fbbf24'],
+    ['عمولة منصات تم توفيرها (18%)',Math.round(tot*0.18).toLocaleString()+' EGP','#10b981']
+  ].map(([l,v,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v" style="color:${c}">${v}</div></div>`).join('');
+  naBody.innerHTML = state.bookings.map(b=>`
+    <tr><td><b>${b.id}</b></td><td>${b.guest}</td><td>غرفة ${b.room}</td><td>${b.nights}</td><td>${b.total.toLocaleString()}</td><td style="color:#34d399">${b.paid.toLocaleString()}</td><td style="color:#fbbf24">${(b.total-b.paid).toLocaleString()}</td><td style="color:#10b981">+${Math.round(b.total*0.18).toLocaleString()}</td><td><button class="btn btn-sec btn-sm" onclick="printFolio('${b.id}')">🖨️ Folio PDF</button></td></tr>
+  `).join('');
+}
+function printFolio(id){
+  const b=state.bookings.find(x=>x.id===id); if(!b) return;
+  const w=window.open('','_blank','width=600,height=640');
+  w.document.write(`<html dir="rtl"><body style="font-family:system-ui;padding:28px"><h2>DirectStay Pro — Guest Folio (${b.id})</h2><p><b>النزيل:</b> ${b.guest} | <b>غرفة:</b> ${b.room} (${b.nights} ليالي)</p><p><b>الإجمالي:</b> ${b.total} EGP | <b>المدفوع:</b> ${b.paid} EGP | <b>المتبقي:</b> ${b.total-b.paid} EGP</p><script>window.print();<\/script>
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("direct-stay");</script>
+</body></html>`);
+}
+
+function renderGuest(){
+  gRoom.innerHTML = state.rooms.filter(r=>r.status==='READY').map(r=>`<option value="${r.num}">غرفة ${r.num} — ${r.type} (${r.rate} EGP/ليلة)</option>`).join('') || '<option value="">لا توجد غرف متاحة حالياً</option>';
+}
+function bookRoom(e){
+  e.preventDefault(); const r=state.rooms.find(x=>x.num===gRoom.value); if(!r) return alert('لا توجد غرفة متاحة!');
+  const nights=+gNights.value||1, total=r.rate*nights;
+  r.status='OCCUPIED'; r.guest=gName.value.trim();
+  state.bookings.unshift({id:'BK-'+Date.now().toString().slice(-3),guest:r.guest,phone:gPhone.value.trim(),room:r.num,nights,total,paid:+gPaid.value||0,date:new Date().toISOString().slice(0,10)});
+  save(); e.target.reset(); renderAll(); alert('✅ تم تأكيد الحجز المباشر وتسكين الغرفة بنجاح!');
+}
+function renderAll(){ renderFrontDesk(); renderHk(); renderAcc(); renderGuest(); }
+renderAll();
+</script>
+
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("direct-stay");</script>
+</body>
+</html>

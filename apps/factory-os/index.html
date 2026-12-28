@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FactoryOS Pro — Nuvra Smart Solutions | Manufacturing BOM, MRP & OEE ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root{
+      --ivory:#FBF9F5; --surface:#FFFFFF; --subtle:#F4EFE6; --border:#E5DEC9;
+      --forest:#0F2E26; --forest-2:#174237; --brass:#C5A059; --brass-light:#E3C788;
+      --ink:#10231E; --muted:#5A6D66; --ok:#0F766E; --warn:#B45309; --danger:#B91C1C;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--ivory);color:var(--ink);font-family:'Cairo','Inter',system-ui,sans-serif;min-height:100vh;display:flex;overflow-x:hidden}
+    .sidebar{width:264px;flex-shrink:0;background:var(--forest);color:var(--ivory);display:flex;flex-direction:column;border-inline-end:2px solid var(--brass);position:sticky;top:0;height:100vh;z-index:30}
+    .sb-head{padding:20px 18px;border-bottom:1px solid rgba(197,160,89,.22);display:flex;align-items:center;gap:12px}
+    .sb-head img{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--brass)}
+    .sb-brand{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;letter-spacing:.12em}
+    .sb-sub{font-size:10px;color:var(--brass-light);font-weight:700}
+    .sb-nav{padding:14px 12px;flex:1;display:flex;flex-direction:column;gap:4px}
+    .nav-btn{width:100%;border:0;background:transparent;color:#CFE0DA;padding:10px 12px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;text-align:start}
+    .nav-btn .l{display:flex;align-items:center;gap:10px}.nav-btn svg{width:17px;height:17px}
+    .nav-btn:hover{background:rgba(255,255,255,.07);color:#fff}
+    .nav-btn.active{background:linear-gradient(135deg,var(--brass-light),var(--brass));color:var(--forest)}
+    .sb-foot{padding:14px 16px;border-top:1px solid rgba(197,160,89,.2);font-size:11px;color:#A8C2B9;display:flex;justify-content:space-between}
+    .main{flex:1;min-width:0;display:flex;flex-direction:column}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(251,249,245,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .topbar h1{margin:0;font-size:18px;font-weight:800;color:var(--forest)}
+    .topbar small{font-size:11px;color:var(--muted)}
+    .content{padding:22px 24px 80px;max-width:1380px;width:100%;margin:0 auto}
+    .view{display:none}.view.active{display:block}
+    .btn{padding:8px 14px;border-radius:10px;border:0;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+    .btn svg{width:15px;height:15px}
+    .btn-primary{background:var(--forest);color:var(--ivory);border:1px solid var(--brass)}
+    .btn-sec{background:#fff;color:var(--forest);border:1px solid var(--border)}
+    .btn-danger{background:#FEF2F2;color:var(--danger);border:1px solid #FECACA}
+    .btn-sm{padding:6px 10px;font-size:11px;border-radius:8px}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
+    .kpi{background:#fff;border:1px solid var(--border);border-inline-start:4px solid var(--brass);border-radius:14px;padding:16px}
+    .kpi small{font-size:11px;color:var(--muted);font-weight:700}.kpi b{font-size:24px;color:var(--forest);display:block;margin-top:6px;font-family:'Inter','Cairo',sans-serif}
+    .card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:18px}
+    .card-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+    .card-h h2{margin:0;font-size:15px;font-weight:800;color:var(--forest);display:flex;align-items:center;gap:8px}
+    .pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+    .col{background:var(--subtle);border:1px solid var(--border);border-radius:14px;padding:12px}
+    .wo{background:#fff;border:1px solid var(--border);border-radius:11px;padding:12px;margin-bottom:10px;font-size:12px}
+    .badge{font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;display:inline-block}
+    .b-ok{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}
+    .b-warn{background:#FFFBEB;color:#92400E;border:1px solid #FDE68A}
+    .b-danger{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}
+    .b-forest{background:var(--forest);color:var(--brass-light)}
+    table{width:100%;border-collapse:collapse;font-size:12px}
+    th,td{padding:10px 8px;border-bottom:1px solid var(--subtle);text-align:start}
+    th{background:var(--ivory);color:var(--muted);font-size:11px}
+    input,select{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--border);background:var(--ivory);color:var(--ink);font-family:inherit;font-size:12px}
+    label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin:8px 0 4px}
+    .row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .m-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+    .machine{background:var(--ivory);border:1.5px solid var(--border);border-radius:14px;padding:14px}
+    .machine.RUNNING{border-color:#0F766E}.machine.MAINTENANCE{border-color:#B91C1C}
+    .bar-bg{height:8px;background:#E5DEC9;border-radius:99px;overflow:hidden;margin:6px 0}
+    .bar-fg{height:100%;background:linear-gradient(90deg,var(--forest),var(--brass))}
+    .toasts{position:fixed;bottom:20px;inset-inline-end:20px;z-index:9995;display:flex;flex-direction:column;gap:8px}
+    .toast{background:var(--forest);color:var(--ivory);border:1px solid var(--brass);padding:10px 16px;border-radius:11px;font-size:12px;font-weight:700}
+    .mob-btn{display:none}
+    @media(max-width:960px){.mob-btn{display:inline-flex}.sidebar{position:fixed;inset-block:0;inset-inline-start:0;transform:translateX(100%);transition:.2s}.sidebar.open{transform:translateX(0)}}
+  </style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sb-head">
+    <img src="../nuvra-official-icon.png" alt="Nuvra" />
+    <div><div class="sb-brand">NUVRA</div><div class="sb-sub">FactoryOS Pro · MRP &amp; MES</div></div>
+  </div>
+  <nav class="sb-nav">
+    <button class="nav-btn active" data-v="floor"><span class="l"><i data-lucide="factory"></i><span>أوامر التشغيل وخطوط الإنتاج</span></span></button>
+    <button class="nav-btn" data-v="bom"><span class="l"><i data-lucide="layers"></i><span>شجرة الخامات والتكاليف (BOM)</span></span></button>
+    <button class="nav-btn" data-v="mrp"><span class="l"><i data-lucide="boxes"></i><span>مخزن الخامات والمنتج التام (MRP)</span></span></button>
+    <button class="nav-btn" data-v="oee"><span class="l"><i data-lucide="cpu"></i><span>الماكينات والصيانة (OEE)</span></span></button>
+  </nav>
+  <div class="sb-foot"><span>نوفرا للحلول الذكية</span><a href="https://nuvra-smart.vercel.app/" style="color:var(--brass-light);text-decoration:none;font-weight:800">← الموقع</a></div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="btn btn-sec btn-sm mob-btn" onclick="document.querySelector('.sidebar').classList.toggle('open')"><i data-lucide="menu"></i></button>
+      <div><h1 id="pgTitle">FactoryOS Pro — نظام إدارة المصانع والإنتاج (MRP / MES / ISO-ERP)</h1><small>BOM Engineering · Work Orders · Scrap % · Machine OEE · Connected ISO-ERP Ledger</small></div>
+    </div>
+    <button class="btn btn-sec btn-sm" onclick="toggleLang()" id="langBtn">EN</button>
+  </div>
+
+  <div class="content">
+    <!-- 1. SHOP FLOOR WORK ORDERS -->
+    <section id="view-floor" class="view active">
+      <div class="kpi-grid" id="flKpis"></div>
+      <div class="card">
+        <div class="card-h"><h2><i data-lucide="plus-circle"></i> إصدار أمر تشغيل إنتاج جديد (Work Order — يصرف الخامات تلقائياً)</h2></div>
+        <form onsubmit="createWO(event)" class="row-3">
+          <div><label>المنتج النهائي (من BOM)</label><select id="woBom"></select></div>
+          <div><label>الكمية المطلوبة (وحدة)</label><input id="woQty" type="number" min="10" value="100" /></div>
+          <div><label>خط الإنتاج / الماكينة</label><select id="woLine"><option>Line A — Injection Molding</option><option>Line B — CNC &amp; Assembly</option><option>Line C — Packaging</option></select></div>
+          <button type="submit" class="btn btn-primary" style="grid-column:span 3;justify-content:center">إصدار أمر التشغيل وصرف الخامات من المخزن</button>
+        </form>
+      </div>
+      <div class="pipe" id="woPipe"></div>
+    </section>
+
+    <!-- 2. BILL OF MATERIALS (BOM) -->
+    <section id="view-bom" class="view">
+      <div class="card">
+        <div class="card-h"><h2><i data-lucide="layers"></i> هندسة شجرة الخامات وحساب تكلفة الوحدة (BOM Costing)</h2></div>
+        <div style="overflow:auto">
+          <table><thead><tr><th>كود BOM</th><th>المنتج النهائي</th><th>مكونات الخامات للوحدة</th><th>تكلفة التصنيع / وحدة</th><th>سعر البيع</th><th>هامش المصنع</th></tr></thead><tbody id="bomBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RAW MATERIALS & FINISHED GOODS MRP -->
+    <section id="view-mrp" class="view">
+      <div class="card">
+        <div class="card-h"><h2><i data-lucide="boxes"></i> مخزن الخامات والمنتج التام (تخطيط الاحتياجات MRP + تنبيهات إعادة الطلب)</h2></div>
+        <div style="overflow:auto">
+          <table><thead><tr><th>الكود</th><th>الصنف</th><th>النوع</th><th>الرصيد الحالي</th><th>حد إعادة الطلب</th><th>تكلفة الوحدة</th><th>الحالة</th></tr></thead><tbody id="mrpBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MACHINE OEE & PREVENTIVE MAINTENANCE -->
+    <section id="view-oee" class="view">
+      <div class="card">
+        <div class="card-h"><h2><i data-lucide="cpu"></i> كفاءة الماكينات (OEE) والصيانة الوقائية</h2></div>
+        <div class="m-grid" id="oeeGrid"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="toasts" id="toastHost"></div>
+
+<script>
+const KEY = 'nuvra_factoryos_v1';
+const SEED = {
+  boms: [
+    {id:'BOM-01', product:'صناديق بلاستيك صناعية ثقيلة', components:'0.8 kg بوليمر HDPE + 0.05 kg صبغة + 12 EGP طاقة وعمالة', unitCost:185, sellPrice:320, rawCode:'RM-HDPE', rawPerUnit:0.8},
+    {id:'BOM-02', product:'عبوات تغليف غذائي معقمة (كرتونة 50)', components:'1.2 kg خام PET + 1 كرتونة شحن + 18 EGP تشغيل', unitCost:240, sellPrice:410, rawCode:'RM-PET', rawPerUnit:1.2},
+    {id:'BOM-03', product:'هيكل معدني CNC مجلفن', components:'2.5 kg صاج مجلفن + 45 EGP ليزر ودهان إلكتروستاتيك', unitCost:460, sellPrice:790, rawCode:'RM-STEEL', rawPerUnit:2.5}
+  ],
+  inventory: [
+    {code:'RM-HDPE', name:'حبيبات بوليمر HDPE خام (كجم)', kind:'RAW_MATERIAL', qty:420, reorder:150, cost:165},
+    {code:'RM-PET', name:'خام PET غذائي شفاف (كجم)', kind:'RAW_MATERIAL', qty:95, reorder:120, cost:150},
+    {code:'RM-STEEL', name:'ألواح صاج مجلفن (كجم)', kind:'RAW_MATERIAL', qty:640, reorder:200, cost:140},
+    {code:'FG-CRATE', name:'صناديق بلاستيك صناعية (منتج تام)', kind:'FINISHED_GOOD', qty:180, reorder:50, cost:185}
+  ],
+  workOrders: [
+    {id:'WO-2026-001', product:'صناديق بلاستيك صناعية ثقيلة', bomId:'BOM-01', qty:200, scrap:3, line:'Line A — Injection Molding', stage:'IN_PRODUCTION', cost:37000},
+    {id:'WO-2026-002', product:'هيكل معدني CNC مجلفن', bomId:'BOM-03', qty:50, scrap:1, line:'Line B — CNC & Assembly', stage:'QC_INSPECTION', cost:23000},
+    {id:'WO-2026-003', product:'عبوات تغليف غذائي معقمة', bomId:'BOM-02', qty:120, scrap:2, line:'Line C — Packaging', stage:'FINISHED', cost:28800}
+  ],
+  machines: [
+    {id:'MC-01', name:'ماكينة حقن بلاستيك Haitian 320T', oee:91, hoursLeft:140, status:'RUNNING'},
+    {id:'MC-02', name:'ماكينة تقطيع ليزر CNC Fiber 3kW', oee:86, hoursLeft:45, status:'RUNNING'},
+    {id:'MC-03', name:'خط تعبئة وتغليف أوتوماتيك C3', oee:64, hoursLeft:0, status:'MAINTENANCE'}
+  ]
+};
+let state = JSON.parse(localStorage.getItem(KEY) || JSON.stringify(SEED));
+let lang = 'ar';
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+function toast(m){ const d=document.createElement('div'); d.className='toast'; d.textContent=m; toastHost.appendChild(d); setTimeout(()=>d.remove(),3000); }
+
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.nav-btn,.view').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); document.getElementById('view-'+b.dataset.v).classList.add('active');
+  document.querySelector('.sidebar').classList.remove('open'); renderAll();
+});
+function toggleLang(){ lang=lang==='ar'?'en':'ar'; document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr'; langBtn.textContent=lang==='ar'?'EN':'عربي'; }
+
+function renderFloor(){
+  const active = state.workOrders.filter(w=>w.stage!=='FINISHED');
+  const totQty = state.workOrders.reduce((s,w)=>s+w.qty,0), totScrap = state.workOrders.reduce((s,w)=>s+w.scrap,0);
+  const scrapPct = totQty ? ((totScrap/totQty)*100).toFixed(1) : '0.0';
+  const avgOee = Math.round(state.machines.reduce((s,m)=>s+m.oee,0)/state.machines.length);
+  flKpis.innerHTML = [
+    ['أوامر التشغيل النشطة', active.length],
+    ['متوسط كفاءة الماكينات (OEE)', avgOee + '%'],
+    ['نسبة الهالك (Scrap Rate)', scrapPct + '%'],
+    ['إجمالي تكلفة الإنتاج الجاري', state.workOrders.reduce((s,w)=>s+w.cost,0).toLocaleString() + ' EGP']
+  ].map(([l,v])=>`<div class="kpi"><small>${l}</small><b>${v}</b></div>`).join('');
+
+  woBom.innerHTML = state.boms.map(b=>`<option value="${b.id}">${b.product} (تكلفة: ${b.unitCost} EGP)</option>`).join('');
+  const stages = [['MATERIAL_ISSUED','صرف خامات'],['IN_PRODUCTION','قيد التصنيع'],['QC_INSPECTION','فحص جودة ISO 9001'],['FINISHED','تم التوريد للمخزن']];
+  woPipe.innerHTML = stages.map(([st,lbl])=>`
+    <div class="col">
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-weight:800;font-size:12px"><span>${lbl}</span><span class="badge b-forest">${state.workOrders.filter(w=>w.stage===st).length}</span></div>
+      ${state.workOrders.filter(w=>w.stage===st).map(w=>`
+        <div class="wo">
+          <b>${w.id}</b> — ${w.product}
+          <div style="color:var(--muted);font-size:11px;margin:4px 0">${w.line} · كمية: <b>${w.qty}</b> · هالك: <b>${w.scrap}</b></div>
+          <div style="font-weight:800;color:var(--forest);margin-bottom:8px">التكلفة: ${w.cost.toLocaleString()} EGP</div>
+          ${st!=='FINISHED'?`<button class="btn btn-primary btn-sm" onclick="nextWO('${w.id}')">نقل للمرحلة التالية ←</button>`:'<span class="badge b-ok">✓ تم التوريد</span>'}
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+function createWO(e){
+  e.preventDefault();
+  const b = state.boms.find(x=>x.id===woBom.value); const qty = +woQty.value||50;
+  const rm = state.inventory.find(x=>x.code===b.rawCode);
+  const need = Math.round(qty * b.rawPerUnit);
+  if(rm) rm.qty = Math.max(0, rm.qty - need);
+  state.workOrders.unshift({id:'WO-2026-'+String(state.workOrders.length+1).padStart(3,'0'), product:b.product, bomId:b.id, qty, scrap:0, line:woLine.value, stage:'MATERIAL_ISSUED', cost:qty*b.unitCost});
+  save(); renderAll(); toast(`تم إصدار أمر التشغيل وخصم ${need} كجم من ${b.rawCode} تلقائياً`);
+}
+function nextWO(id){
+  const seq=['MATERIAL_ISSUED','IN_PRODUCTION','QC_INSPECTION','FINISHED'];
+  const w=state.workOrders.find(x=>x.id===id); if(!w) return;
+  w.stage = seq[Math.min(3, seq.indexOf(w.stage)+1)];
+  if(w.stage==='FINISHED'){ const fg=state.inventory.find(x=>x.kind==='FINISHED_GOOD'); if(fg) fg.qty += (w.qty - w.scrap); }
+  save(); renderAll(); toast(`تم تحديث أمر التشغيل ${id} إلى ${w.stage}`);
+}
+
+function renderBom(){
+  bomBody.innerHTML = state.boms.map(b=>{
+    const m = Math.round(((b.sellPrice - b.unitCost)/b.sellPrice)*100);
+    return `<tr><td><b>${b.id}</b></td><td><b>${b.product}</b></td><td>${b.components}</td><td>${b.unitCost} EGP</td><td>${b.sellPrice} EGP</td><td><span class="badge b-ok">+${b.sellPrice-b.unitCost} EGP (${m}%)</span></td></tr>`;
+  }).join('');
+}
+function renderMrp(){
+  mrpBody.innerHTML = state.inventory.map(i=>`
+    <tr><td><b>${i.code}</b></td><td>${i.name}</td><td><span class="badge b-forest">${i.kind}</span></td><td><b>${i.qty}</b></td><td>${i.reorder}</td><td>${i.cost} EGP</td><td><span class="badge ${i.qty<=i.reorder?'b-danger':'b-ok'}">${i.qty<=i.reorder?'⚠️ يحتاج أمر شراء PO':'آمن'}</span></td></tr>
+  `).join('');
+}
+function renderOee(){
+  oeeGrid.innerHTML = state.machines.map(m=>`
+    <div class="machine ${m.status}">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b>${m.id}</b><span class="badge ${m.status==='RUNNING'?'b-ok':'b-danger'}">${m.status}</span></div>
+      <div style="font-weight:800;margin:6px 0">${m.name}</div>
+      <div style="font-size:11px;color:var(--muted)">كفاءة التشغيل OEE: <b>${m.oee}%</b></div>
+      <div class="bar-bg"><div class="bar-fg" style="width:${m.oee}%"></div></div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">الصيانة الوقائية القادمة: <b>${m.hoursLeft>0?m.hoursLeft+' ساعة':'مستحقة الآن ⚠️'}</b></div>
+      <button class="btn btn-sec btn-sm" onclick="toggleMachine('${m.id}')">${m.status==='RUNNING'?'إرسال للصيانة':'إعادة للتشغيل'}</button>
+    </div>
+  `).join('');
+}
+function toggleMachine(id){ const m=state.machines.find(x=>x.id===id); if(m){ m.status=m.status==='RUNNING'?'MAINTENANCE':'RUNNING'; if(m.status==='RUNNING') m.hoursLeft=200; save(); renderOee(); toast(`تم تحديث حالة الماكينة ${id}`); } }
+function renderAll(){ renderFloor(); renderBom(); renderMrp(); renderOee(); lucide.createIcons(); }
+renderAll();
+</script>
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("factory-os");</script>
+</body>
+</html>

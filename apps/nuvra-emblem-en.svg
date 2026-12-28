@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <defs>
+    <linearGradient id="brass" x1="50" y1="40" x2="190" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DFC07A"/>
+      <stop offset="50%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#A6823E"/>
+    </linearGradient>
+  </defs>
+  <!-- Exact EMEA Interlocking Geometric Frame (Square + Chamfered Octagon) -->
+  <rect x="38" y="38" width="164" height="164" stroke="#0F2E26" stroke-width="5.5"/>
+  <polygon points="82,22 158,22 218,82 218,158 158,218 82,218 22,158 22,82" stroke="#0F2E26" stroke-width="5.5"/>
+
+  <!-- Pure Architectural Serif N with Split Diagonal for Guiding Star -->
+  <path d="M84 166 V74 H95 L114 102" stroke="url(#brass)" stroke-width="11" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M126 138 L145 166 H156 V74" stroke="url(#brass)" stroke-width="11" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <!-- Refined Serif Caps -->
+  <path d="M72 74 H100 M72 166 H98 M142 74 H168" stroke="url(#brass)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Central 4-Point Guiding Star (Clarity / Nova) -->
+  <path d="M120 90 C122 110 128 117 146 120 C128 123 122 130 120 150 C118 130 112 123 94 120 C112 117 118 110 120 90 Z" fill="url(#brass)"/>
+</svg>

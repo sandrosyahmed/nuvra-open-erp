@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ClinicOS Pro by Nuvra — Smart Solutions — Zero-to-End Dental & Medical Operating System</title>
+  <meta name="description" content="Complete Dental & Medical Clinic SaaS: Interactive 32-Tooth Odontogram, Patient EHR, Assistant Queue, Installment Accounting, Doctor Commissions & Social Media Lead Hub." />
+  <style>
+    :root{
+      --bg:#060910;--panel:#0d1321;--card:#11192c;--border:#1e2b45;
+      --text:#f1f5f9;--muted:#94a3b8;--accent:#10b981;--accent2:#06b6d4;
+      --warn:#f59e0b;--danger:#ef4444;--purple:#a855f7;--blue:#3b82f6;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    header{position:sticky;top:0;z-index:40;background:rgba(6,9,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;color:#022c22;font-size:17px}
+    .brand h1{margin:0;font-size:16px;letter-spacing:.2px}
+    .brand small{color:var(--muted);font-size:11px;display:block}
+    .role-bar{display:flex;flex-wrap:wrap;gap:6px;background:var(--panel);padding:5px;border-radius:12px;border:1px solid var(--border)}
+    .role-btn{border:0;background:transparent;color:var(--muted);padding:8px 13px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:6px}
+    .role-btn:hover{color:#fff;background:rgba(255,255,255,.05)}
+    .role-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#022c22}
+    .top-actions{display:flex;gap:8px;align-items:center}
+    .pill{font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px;border:1px solid var(--border);background:var(--panel);color:var(--accent)}
+    .btn{padding:8px 13px;border-radius:9px;border:0;font-weight:700;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#022c22}
+    .btn-sec{background:var(--card);color:var(--text);border:1px solid var(--border)}
+    .btn-danger{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
+    .btn-warn{background:rgba(245,158,11,.15);color:#fcd34d;border:1px solid rgba(245,158,11,.35)}
+    .btn-sm{padding:5px 9px;font-size:11px;border-radius:7px}
+    main{max-width:1360px;margin:0 auto;padding:18px 20px 60px}
+    .view{display:none}
+    .view.active{display:block}
+    .grid-2{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+    .grid-eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px}
+    .kpi .v{font-size:22px;font-weight:800;margin-top:4px}
+    .kpi .l{font-size:11px;color:var(--muted)}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px}
+    .card h2,.card h3{margin:0 0 12px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    label{display:block;font-size:11px;color:var(--muted);margin:8px 0 4px;font-weight:700}
+    input,select,textarea{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:#fff;font-size:12px;font-family:inherit}
+    textarea{min-height:68px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .alert-bar{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);border-radius:12px;padding:10px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px}
+    .patient-item{padding:11px;border-radius:11px;border:1px solid var(--border);background:var(--card);margin-bottom:8px;cursor:pointer;transition:.15s}
+    .patient-item:hover,.patient-item.selected{border-color:var(--accent);background:rgba(16,185,129,.08)}
+    .badge{font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px;display:inline-block}
+    .b-green{background:rgba(16,185,129,.18);color:#34d399}
+    .b-amber{background:rgba(245,158,11,.18);color:#fbbf24}
+    .b-red{background:rgba(239,68,68,.18);color:#f87171}
+    .b-blue{background:rgba(59,130,246,.18);color:#60a5fa}
+    .b-purple{background:rgba(168,85,247,.18);color:#c084fc}
+    /* 32-Tooth Dental Odontogram */
+    .odo-wrap{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px}
+    .jaw-label{font-size:11px;color:var(--muted);margin:4px 0 8px;display:flex;justify-content:space-between}
+    .jaw{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin-bottom:10px}
+    .tooth{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 2px;text-align:center;cursor:pointer;transition:.15s;user-select:none}
+    .tooth:hover{transform:translateY(-2px);border-color:#fff}
+    .tooth .num{font-size:10px;font-weight:800;color:var(--muted)}
+    .tooth .ico{font-size:14px;margin-top:2px}
+    .t-healthy{border-color:#1e2b45}
+    .t-cavity{background:rgba(239,68,68,.22);border-color:#ef4444}
+    .t-rct{background:rgba(245,158,11,.22);border-color:#f59e0b}
+    .t-crown{background:rgba(59,130,246,.22);border-color:#3b82f6}
+    .t-implant{background:rgba(168,85,247,.22);border-color:#a855f7}
+    .t-done{background:rgba(16,185,129,.22);border-color:#10b981}
+    .t-extracted{background:#18181b;border-color:#52525b;opacity:.55;text-decoration:line-through}
+    .legend{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted);margin-top:8px}
+    table{width:100%;border-collapse:collapse;font-size:12px}
+    th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:start}
+    th{color:var(--muted);font-size:11px;background:rgba(255,255,255,.02)}
+    .progress-bar{background:#1e293b;border-radius:99px;height:8px;overflow:hidden;margin:6px 0}
+    .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+    .visit-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px}
+    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;place-items:center;z-index:80;padding:16px}
+    .modal-bg.open{display:grid}
+    .modal{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;max-width:440px;width:100%}
+    @media(max-width:960px){.grid-2{grid-template-columns:1fr}.jaw{grid-template-columns:repeat(8,1fr)}}
+  </style>
+  <link rel="stylesheet" href="../nuvra-theme.css" />
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo"><img src="../nuvra-official-icon.png" width="34" height="34" style="border-radius:7px;display:block" alt="Nuvra" /></div>
+    <div>
+      <h1 id="clinicTitle">ClinicOS Pro — مركز النخبة لطب وجراحة الأسنان</h1>
+      <small id="syncBadge">⚡ Multi-Role Clinical OS · Doctor · Assistant · Accountant · Social Hub</small>
+    </div>
+  </div>
+  <div class="role-bar" id="roleBar">
+    <button class="role-btn active" data-view="doctor">🩺 <span data-ar="واجهة الطبيب" data-en="Doctor EHR">واجهة الطبيب</span></button>
+    <button class="role-btn" data-view="assistant">👩‍⚕️ <span data-ar="مساعد الطبيب والاستقبال" data-en="Assistant & Queue">مساعد الطبيب والاستقبال</span></button>
+    <button class="role-btn" data-view="accountant">💰 <span data-ar="المحاسبة والسكرتارية" data-en="Accounting & Cashbox">المحاسبة والسكرتارية</span></button>
+    <button class="role-btn" data-view="social">📣 <span data-ar="السوشيال والعملاء" data-en="Social & Leads Hub">السوشيال والعملاء</span></button>
+    <button class="role-btn" data-view="public">🌐 <span data-ar="بوابة حجز المريض" data-en="Patient Portal">بوابة حجز المريض</span></button>
+  </div>
+  <div class="top-actions">
+    <span class="pill" id="apiModePill">● Local + Cloud Ready</span>
+    <button class="btn btn-sec btn-sm" onclick="toggleLang()" id="langBtn">EN</button>
+    <a class="btn btn-sec btn-sm" href="https://nuvra-smart.vercel.app/">← Nuvra</a>
+  </div>
+</header>
+
+<main>
+  <!-- 1. DOCTOR CLINICAL WORKSPACE -->
+  <section id="view-doctor" class="view active">
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <h3><span>🪑 في الكرسي / قائمة الانتظار</span><span class="badge b-green" id="docQueueCount">0</span></h3>
+          <div id="docQueueList"></div>
+        </div>
+        <div class="card">
+          <h3><span>📁 ملفات المرضى (EHR)</span><span class="badge b-blue" id="docPatientCount">0</span></h3>
+          <input id="docSearch" oninput="renderDoctor()" placeholder="ابحث بالاسم أو الهاتف..." style="margin-bottom:10px" />
+          <div id="docPatientList" style="max-height:420px;overflow:auto"></div>
+        </div>
+      </div>
+
+      <div id="docWorkspace"></div>
+    </div>
+  </section>
+
+  <!-- 2. DOCTOR ASSISTANT / RECEPTIONIST WORKSPACE -->
+  <section id="view-assistant" class="view">
+    <div class="grid-eq">
+      <div class="card">
+        <h2>➕ تسجيل مريض جديد + العلامات الحيوية (Patient Intake)</h2>
+        <form onsubmit="assistantAddPatient(event)">
+          <div class="row">
+            <div><label>اسم المريض بالكامل</label><input id="asName" required placeholder="مثال: سارة محمود عبد الله" /></div>
+            <div><label>رقم الواتساب</label><input id="asPhone" required placeholder="2010xxxxxxxx" /></div>
+          </div>
+          <div class="row-3">
+            <div><label>العمر</label><input id="asAge" type="number" value="32" /></div>
+            <div><label>فصيلة الدم</label><select id="asBlood"><option>O+</option><option>A+</option><option>B+</option><option>AB+</option><option>O-</option><option>A-</option></select></div>
+            <div><label>المصدر (Social)</label><select id="asChannel"><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>Walk-in</option><option>Referral</option></select></div>
+          </div>
+          <div class="row">
+            <div><label>الحساسية الدوائية (Allergies ⚠️)</label><input id="asAllergy" placeholder="مثال: بنسلين / لا يوجد" value="لا يوجد" /></div>
+            <div><label>أمراض مزمنة (سكر / ضغط)</label><input id="asChronic" placeholder="مثال: ضغط مرتفع / لا يوجد" value="لا يوجد" /></div>
+          </div>
+          <div class="row-3">
+            <div><label>الضغط / العلامات الحيوية</label><input id="asVitals" placeholder="BP 120/80 · Pulse 76" value="BP 120/80" /></div>
+            <div><label>الطبيب المعالج</label><select id="asDoc"><option>د. أحمد المنصوري (زراعة وتجميل)</option><option>د. سلمى كريم (علاج جذور)</option><option>د. طارق نبيل (تقويم)</option></select></div>
+            <div><label>العيادة / الكرسي</label><select id="asChair"><option>Chair 1</option><option>Chair 2</option><option>Chair 3</option></select></div>
+          </div>
+          <label>سبب الزيارة</label>
+          <input id="asReason" placeholder="كشف أسنان / ألم ضرس / متابعة تقويم" value="كشف وتشخيص" />
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;justify-content:center">✅ فتح ملف EHR + إدخال لقائمة انتظار الطبيب فوراً</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2><span>🪑 إدارة قائمة الانتظار الحية (Live Queue)</span><span class="badge b-amber" id="asQueueTotal">0</span></h2>
+        <p style="font-size:11px;color:var(--muted);margin:0 0 10px">أي مريض يتم إدخاله هنا يظهر فوراً في شاشة الطبيب مع العلامات الحيوية وتنبيهات الحساسية.</p>
+        <div id="asQueueTable"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ACCOUNTANT & SECRETARY WORKSPACE -->
+  <section id="view-accountant" class="view">
+    <div class="kpi-grid" id="finKpis"></div>
+    <div class="grid-eq">
+      <div class="card">
+        <h2>🧾 إصدار فاتورة علاج + دفعات وتقسيط + عمولة الطبيب</h2>
+        <form onsubmit="addInvoice(event)">
+          <div class="row">
+            <div><label>المريض</label><select id="invPatient"></select></div>
+            <div><label>الطبيب المعالج</label><select id="invDoctor"><option>د. أحمد المنصوري</option><option>د. سلمى كريم</option><option>د. طارق نبيل</option></select></div>
+          </div>
+          <label>بيان الإجراء / الخدمة</label>
+          <input id="invCategory" required placeholder="مثال: علاج عصب + طربوش زيركون ضرس #26" />
+          <div class="row-3">
+            <div><label>إجمالي الفاتورة (EGP)</label><input id="invAmount" type="number" required value="4500" /></div>
+            <div><label>المدفوع اليوم (دفعة)</label><input id="invPaid" type="number" required value="2500" /></div>
+            <div><label>نسبة الطبيب (%)</label><input id="invComm" type="number" value="30" /></div>
+          </div>
+          <div class="row">
+            <div><label>طريقة الدفع</label><select id="invMethod"><option>Cash</option><option>InstaPay</option><option>Visa / Card</option><option>Bank Transfer</option></select></div>
+            <div><label>ملاحظات</label><input id="invNotes" placeholder="المتبقي على الجلسة القادمة" /></div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;justify-content:center">💾 تسجيل الفاتورة وتحديث الخزينة</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>📦 تسجيل مصروفات العيادة والمعمل (Lab & Supplies)</h2>
+        <form onsubmit="addExpense(event)">
+          <label>بند المصروف</label>
+          <input id="expTitle" required placeholder="مثال: معمل التركيبات — طربوش زيركون / خامات حشو" />
+          <div class="row">
+            <div><label>المبلغ (EGP)</label><input id="expAmount" type="number" required value="1200" /></div>
+            <div><label>طريقة الصرف</label><select id="expMethod"><option>Cash</option><option>Bank Transfer</option><option>InstaPay</option></select></div>
+          </div>
+          <button type="submit" class="btn btn-warn" style="width:100%;margin-top:12px;justify-content:center">➖ خصم من الخزينة وتسجيل المصروف</button>
+        </form>
+        <hr style="border:0;border-top:1px solid var(--border);margin:16px 0" />
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:12px;color:var(--muted)">تصدير التقرير المحاسبي الكامل (Excel / CSV)</span>
+          <button class="btn btn-sec btn-sm" onclick="exportFinanceCsv()">⬇️ Export CSV</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📊 سجل الفواتير، الأقساط المتبقية، والمصروفات</h2>
+      <div style="overflow:auto">
+        <table>
+          <thead><tr><th>التاريخ</th><th>النوع</th><th>المريض / البند</th><th>الطبيب</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th><th>عمولة الطبيب</th><th>إجراء</th></tr></thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CONNECTED SOCIAL MEDIA & WHATSAPP LEAD HUB -->
+  <section id="view-social" class="view">
+    <div class="kpi-grid" id="socialKpis"></div>
+    <div class="grid-eq">
+      <div class="card">
+        <h2>📥 استقبال عملاء السوشيال ميديا (FB / IG / WhatsApp)</h2>
+        <form onsubmit="addSocialLead(event)">
+          <div class="row">
+            <div><label>اسم العميل</label><input id="slName" required placeholder="مثال: كريم عادل" /></div>
+            <div><label>رقم الهاتف / واتساب</label><input id="slPhone" required placeholder="2011xxxxxxxx" /></div>
+          </div>
+          <div class="row">
+            <div><label>القناة (Channel)</label><select id="slChannel"><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>TikTok</option></select></div>
+            <div><label>الحملة / الإعلان</label><input id="slCampaign" value="عرض هوليوود سمايل 2026" /></div>
+          </div>
+          <label>اهتمام العميل / الرسالة</label>
+          <input id="slInterest" placeholder="بيسأل عن سعر تبييض الليزر والزراعة" />
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px;justify-content:center">➕ إضافة لـ CRM السوشيال</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>✨ مولّد بوستات وعروض العيادة (Facebook / Instagram)</h2>
+        <label>اختر عرض العيادة للنشر</label>
+        <select id="promoType" onchange="buildSocialPost()">
+          <option value="implant">زراعة الأسنان الألمانية بضمان مدى الحياة</option>
+          <option value="whitening">عرض تبييض الليزر + تنظيف جير</option>
+          <option value="ortho">تقويم الأسنان الشفاف بالتقسيط</option>
+          <option value="beforeafter">حالة قبل وبعد (ابتسامة هوليوود)</option>
+        </select>
+        <label>نص البوست الجاهز للنشر (مربوط مباشرة برابط الحجز)</label>
+        <textarea id="promoOutput" style="min-height:115px"></textarea>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="copyPromo()">📋 نسخ البوست</button>
+          <a class="btn btn-sec btn-sm" href="https://www.facebook.com/" target="_blank">📘 نشر على فيسبوك</a>
+          <button class="btn btn-sec btn-sm" onclick="sharePromoWa()">💬 إرسال برودكاست واتساب</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🔥 قائمة عملاء السوشيال وتحويلهم لملف مريض بضغطة زر</h2>
+      <div style="overflow:auto">
+        <table>
+          <thead><tr><th>العميل</th><th>القناة</th><th>الحملة</th><th>الاهتمام</th><th>الحالة</th><th>إجراء</th></tr></thead>
+          <tbody id="socialBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PUBLIC PATIENT BOOKING PORTAL -->
+  <section id="view-public" class="view">
+    <div class="grid-eq">
+      <div class="card">
+        <h2>🦷 احجز موعدك أونلاين في 30 ثانية</h2>
+        <p style="font-size:12px;color:var(--muted);margin:0 0 12px">أي حجز من هنا يُغلق الموعد تلقائياً لمنع التضارب وينزل فوراً في شاشة الاستقبال والطبيب.</p>
+        <form onsubmit="publicBook(event)">
+          <label>الاسم بالكامل</label><input id="pbName" required placeholder="اكتب اسمك..." />
+          <label>رقم الواتساب</label><input id="pbPhone" required placeholder="010xxxxxxxx" />
+          <div class="row">
+            <div><label>التخصص / الخدمة</label><select id="pbService"><option>كشف وتشخيص شامل (350 EGP)</option><option>تبييض بالليزر (2,500 EGP)</option><option>علاج عصب ميكروسكوبي (2,200 EGP)</option><option>زراعة أسنان (9,500 EGP)</option><option>تقويم أسنان (متابعة)</option></select></div>
+            <div><label>الطبيب المفضل</label><select id="pbDoc"><option>د. أحمد المنصوري</option><option>د. سلمى كريم</option><option>د. طارق نبيل</option></select></div>
+          </div>
+          <div class="row">
+            <div><label>تاريخ الموعد</label><input id="pbDate" type="date" required /></div>
+            <div><label>الساعة المتاحة</label><select id="pbSlot"><option>12:00 PM</option><option>01:00 PM</option><option>02:00 PM</option><option>04:00 PM</option><option>06:00 PM</option><option>08:00 PM</option></select></div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;justify-content:center">✅ تأكيد الحجز وإرسال التذكرة واتساب</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>⭐ لماذا ClinicOS Pro أفضل من أنظمة العيادات التقليدية؟</h2>
+        <ul style="font-size:13px;line-height:1.9;color:#cbd5e1;padding-inline-start:18px;margin:0">
+          <li><b>مخطط أسنان تفاعلي 32 سِنّ (FDI Odontogram):</b> الطبيب يضغط على أي ضرس لتسجيل تسوس / عصب / زراعة / طربوش مع ملاحظة سريرية.</li>
+          <li><b>فصل الصلاحيات (Role-Based Views):</b> شاشة للطبيب، شاشة لمساعد الطبيب والاستقبال، شاشة للمحاسب، ولوحة تسويق سوشيال ميديا.</li>
+          <li><b>متابعة تقدم خطة العلاج (Missions):</b> يعرف الطبيب آخر زيارة، ماذا تم عمله بالضبط، والخطوات المتبقية بنسبة الإنجاز.</li>
+          <li><b>محاسبة عيادات متكاملة:</b> فواتير، تقسيط ومتبقي على المريض، مصروفات المعمل، عمولة كل طبيب، وخزينة الوردية اليومية.</li>
+          <li><b>ربط السوشيال ميديا:</b> تحويل عملاء Facebook / Instagram / WhatsApp لملفات مرضى وقياس عائد كل قناة بالجنيه.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Tooth Editor Modal -->
+<div class="modal-bg" id="toothModal">
+  <div class="modal">
+    <h3 style="margin:0 0 10px">🦷 تحديث حالة السن رقم <span id="tmNum" style="color:var(--accent)"></span></h3>
+    <label>الحالة السريرية (Status)</label>
+    <select id="tmStatus">
+      <option value="healthy">🟢 سليم (Healthy)</option>
+      <option value="cavity">🔴 تسوس (Cavity / Caries)</option>
+      <option value="rct">🟠 علاج عصب (Root Canal)</option>
+      <option value="crown">🔵 طربوش / تركيبة (Crown)</option>
+      <option value="implant">🟣 زراعة (Implant)</option>
+      <option value="done">✅ تم العلاج (Completed)</option>
+      <option value="extracted">⚫ مخلوع (Extracted)</option>
+    </select>
+    <label>ملاحظة الطبيب على هذا السن</label>
+    <textarea id="tmNote" placeholder="مثال: تم سحب العصب الجلسة الأولى، متبقي طربوش زيركون..."></textarea>
+    <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+      <button class="btn btn-sec" onclick="closeToothModal()">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveTooth()">💾 حفظ في الملف الطبي</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'axion_clinicos_pro_v2';
+const qs = new URLSearchParams(location.search);
+const API_BASE = qs.get('api') || (location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? 'http://localhost:3050' : '');
+const TENANT = qs.get('tenant') || 'clinicos-demo';
+const UPPER_TEETH = [18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28];
+const LOWER_TEETH = [48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38];
+const TOOTH_META = {
+  healthy:{cls:'t-healthy',ico:'🦷',label:'سليم'},
+  cavity:{cls:'t-cavity',ico:'🔴',label:'تسوس'},
+  rct:{cls:'t-rct',ico:'🟠',label:'عصب'},
+  crown:{cls:'t-crown',ico:'👑',label:'طربوش'},
+  implant:{cls:'t-implant',ico:'🔩',label:'زراعة'},
+  done:{cls:'t-done',ico:'✅',label:'مكتمل'},
+  extracted:{cls:'t-extracted',ico:'✕',label:'مخلوع'}
+};
+
+const SEED = {
+  profiles: [
+    {
+      id:'PT-101', fullName:'م. حسام الدين الشريف', phone:'201001122334', age:36, bloodType:'O+',
+      allergies:'حساسية بنسلين (Penicillin ⚠️)', chronicConditions:'لا يوجد', assignedSpecialist:'د. أحمد المنصوري',
+      sourceChannel:'Facebook', vitals:{bp:'120/80', pulse:'74'},
+      toothChart:{
+        '16':{status:'done',note:'حشو كمبوزيت تجميلي — مكتمل'},
+        '26':{status:'rct',note:'تم سحب العصب الجلسة 1 — متبقي طربوش زيركون'},
+        '36':{status:'implant',note:'زراعة ألمانية — انتظار التحام العظم 3 شهور'},
+        '14':{status:'cavity',note:'تسوس سطحي يحتاج تنظيف وحشو'}
+      },
+      missions:[
+        {id:'M1',title:'أشعة بانوراما وتشخيص كامل',cost:450,status:'DONE'},
+        {id:'M2',title:'علاج عصب ميكروسكوبي ضرس #26',cost:2200,status:'DONE'},
+        {id:'M3',title:'تركيب طربوش زيركون ألماني #26',cost:3500,status:'IN_PROGRESS'},
+        {id:'M4',title:'تنظيف وحشو كمبوزيت #14',cost:900,status:'PLANNED'}
+      ],
+      visits:[
+        {id:'V2',date:'2026-12-20',specialist:'د. أحمد المنصوري',procedure:'علاج عصب الجلسة الأولى + حشو مؤقت',tooth:'#26',clinicalNotes:'استجابة ممتازة للتخدير، تنظيف 3 قنوات بدقة، بدون ألم بعد الجلسة.',rx:'Augmentin 1g (بديل: Dalacin C 300mg بسبب حساسية البنسلين) + Cataflam 50mg عند اللزوم',nextVisit:'2026-12-28 — أخذ مقاس الزيركون',progressPct:60},
+        {id:'V1',date:'2026-12-10',specialist:'د. أحمد المنصوري',procedure:'كشف شامل + أشعة بانوراما + حشو #16',tooth:'#16',clinicalNotes:'تم عمل حشو تجميلي #16 ووضع خطة علاج 4 مراحل.',rx:'مضمضة مطهرة مرتين يومياً',nextVisit:'2026-12-20',progressPct:30}
+      ]
+    },
+    {
+      id:'PT-102', fullName:'أ. ندى طارق عبد الرحمن', phone:'201122334455', age:28, bloodType:'A+',
+      allergies:'لا يوجد', chronicConditions:'لا يوجد', assignedSpecialist:'د. سلمى كريم',
+      sourceChannel:'Instagram', vitals:{bp:'115/75', pulse:'72'},
+      toothChart:{'11':{status:'crown',note:'فينير E-Max طبيعي'},'21':{status:'crown',note:'فينير E-Max طبيعي'},'46':{status:'done',note:'تنظيف جير وتلميع'}},
+      missions:[
+        {id:'M5',title:'تنظيف جير وتبييض ليزر',cost:2500,status:'DONE'},
+        {id:'M6',title:'تركيب فينير E-Max أمامي (6 وحدات)',cost:18000,status:'IN_PROGRESS'}
+      ],
+      visits:[
+        {id:'V3',date:'2026-12-22',specialist:'د. سلمى كريم',procedure:'بروفة ابتسامة Mock-up + تبييض ليزر',tooth:'#11-#21',clinicalNotes:'المريضة سعيدة جداً بدرجة اللون BL3 الطبيعية.',rx:'معجون للأسنان الحساسة لمدة أسبوع',nextVisit:'2026-12-29 — التثبيت النهائي',progressPct:75}
+      ]
+    }
+  ],
+  queue: [
+    {id:'Q-1',profileId:'PT-101',patientName:'م. حسام الدين الشريف',phone:'201001122334',doctor:'د. أحمد المنصوري',chair:'Chair 1',reason:'متابعة طربوش #26',vitals:'BP 120/80',status:'IN_CHAIR'},
+    {id:'Q-2',profileId:'PT-102',patientName:'أ. ندى طارق عبد الرحمن',phone:'201122334455',doctor:'د. سلمى كريم',chair:'Chair 2',reason:'بروفة فينير E-Max',vitals:'BP 115/75',status:'WAITING'}
+  ],
+  ledger: [
+    {id:'TX-901',type:'INVOICE',profileId:'PT-101',clientName:'م. حسام الدين الشريف',specialist:'د. أحمد المنصوري',category:'علاج عصب + طربوش زيركون #26',amount:5700,paidAmount:3500,balanceDue:2200,commissionPct:30,commissionAmount:1050,paymentMethod:'InstaPay',sourceChannel:'Facebook',date:'2026-12-20'},
+    {id:'TX-902',type:'INVOICE',profileId:'PT-102',clientName:'أ. ندى طارق عبد الرحمن',specialist:'د. سلمى كريم',category:'تبييض ليزر + دفعة فينير E-Max',amount:20500,paidAmount:12000,balanceDue:8500,commissionPct:30,commissionAmount:3600,paymentMethod:'Visa / Card',sourceChannel:'Instagram',date:'2026-12-22'},
+    {id:'TX-903',type:'EXPENSE',profileId:'',clientName:'معمل دنتال لاب (خامات زيركون وإيماكس)',specialist:'',category:'Lab & Materials',amount:4200,paidAmount:4200,balanceDue:0,commissionPct:0,commissionAmount:0,paymentMethod:'Cash',sourceChannel:'',date:'2026-12-23'}
+  ],
+  socialLeads: [
+    {id:'SL-1',name:'م. شريف كامل',phone:'201099887766',channel:'Facebook',campaign:'إعلان زراعة الأسنان',interest:'استفسار عن زراعة 2 ضرس بالتقسيط',status:'NEW',profileId:''},
+    {id:'SL-2',name:'د. ياسمين فؤاد',phone:'201233445566',channel:'Instagram',campaign:'ريل قبل وبعد هوليوود سمايل',interest:'تبييض ليزر وفينير',status:'CONTACTED',profileId:''},
+    {id:'SL-3',name:'أ. محمود سامي',phone:'201554433221',channel:'WhatsApp',campaign:'عرض كشف مجاني',interest:'ألم ضرس العقل وحجز عاجل',status:'BOOKED',profileId:''}
+  ]
+};
+
+let state = loadState();
+let selectedPatientId = state.profiles[0]?.id || '';
+let editingTooth = null;
+let lang = 'ar';
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch{}
+  return JSON.parse(JSON.stringify(SEED));
+}
+function saveState(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+async function syncCloud(path, method='GET', body=null){
+  if(!API_BASE) return null;
+  try{
+    const res = await fetch(`${API_BASE}/api/tenants/${TENANT}/${path}`, {
+      method, headers:{'Content-Type':'application/json','x-owner-pin':'2026'},
+      body: body ? JSON.stringify(body) : undefined
+    });
+    if(res.ok){ document.getElementById('apiModePill').textContent = '🟢 Cloud API Synced (:3050)'; return await res.json(); }
+  }catch{}
+  return null;
+}
+
+// Role switching
+document.querySelectorAll('.role-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-' + btn.dataset.view).classList.add('active');
+    renderAll();
+  });
+});
+
+function toggleLang(){
+  lang = lang === 'ar' ? 'en' : 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+  document.querySelectorAll('[data-ar]').forEach(el=> el.textContent = el.dataset[lang]);
+}
+
+function renderDoctor(){
+  const q = (document.getElementById('docSearch')?.value || '').toLowerCase().trim();
+  const activeQ = state.queue.filter(x=>x.status !== 'DONE');
+  document.getElementById('docQueueCount').textContent = activeQ.length;
+  document.getElementById('docQueueList').innerHTML = activeQ.map(item=>`
+    <div class="patient-item ${item.profileId===selectedPatientId?'selected':''}" onclick="selectPatient('${item.profileId}')">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b>${item.patientName}</b>
+        <span class="badge ${item.status==='IN_CHAIR'?'b-green':'b-amber'}">${item.status==='IN_CHAIR'?'🪑 في الكرسي':'⏳ انتظار'}</span>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">${item.chair} · ${item.reason} · ${item.vitals}</div>
+    </div>
+  `).join('') || '<p style="font-size:12px;color:var(--muted)">لا يوجد مرضى في الانتظار حالياً.</p>';
+
+  const filtered = state.profiles.filter(p=> !q || p.fullName.toLowerCase().includes(q) || p.phone.includes(q));
+  document.getElementById('docPatientCount').textContent = filtered.length;
+  document.getElementById('docPatientList').innerHTML = filtered.map(p=>{
+    const lastV = p.visits[0]?.date || 'جديد';
+    return `<div class="patient-item ${p.id===selectedPatientId?'selected':''}" onclick="selectPatient('${p.id}')">
+      <div style="display:flex;justify-content:space-between"><b>${p.fullName}</b><span class="badge b-purple">${p.sourceChannel}</span></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:3px">📞 ${p.phone} · آخر زيارة: <b>${lastV}</b></div>
+    </div>`;
+  }).join('');
+
+  const p = state.profiles.find(x=>x.id===selectedPatientId) || state.profiles[0];
+  if(!p){ document.getElementById('docWorkspace').innerHTML='<div class="card">اختر مريضاً لعرض الملف الطبي</div>'; return; }
+  selectedPatientId = p.id;
+  const doneM = p.missions.filter(m=>m.status==='DONE').length;
+  const pct = p.missions.length ? Math.round((doneM/p.missions.length)*100) : 0;
+  const pInvoices = state.ledger.filter(l=>l.profileId===p.id && l.type==='INVOICE');
+  const due = pInvoices.reduce((s,x)=>s+Number(x.balanceDue||0),0);
+
+  const renderJaw = (arr) => arr.map(num=>{
+    const t = p.toothChart[String(num)] || {status:'healthy',note:''};
+    const meta = TOOTH_META[t.status] || TOOTH_META.healthy;
+    return `<div class="tooth ${meta.cls}" title="#${num}: ${meta.label} ${t.note?'- '+t.note:''}" onclick="openToothModal(${num})">
+      <div class="num">${num}</div><div class="ico">${meta.ico}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('docWorkspace').innerHTML = `
+    <div class="alert-bar">
+      <div>⚠️ <b>التنبيهات الطبية:</b> الحساسية: <b>${p.allergies}</b> · الأمراض المزمنة: <b>${p.chronicConditions}</b> · فصيلة الدم: <b>${p.bloodType||'-'}</b></div>
+      <div>🩺 العلامات الحيوية: <b>${p.vitals?.bp||'120/80'}</b> · 💰 متبقي حساب: <b style="color:${due>0?'#fbbf24':'#34d399'}">${due.toLocaleString()} EGP</b></div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>🦷 مخطط الأسنان التفاعلي (32-Tooth Dental Odontogram) — ${p.fullName}</span>
+        <button class="btn btn-sec btn-sm" onclick="printRx()">🖨️ طباعة روشتة PDF</button>
+      </h2>
+      <p style="font-size:11px;color:var(--muted);margin:0 0 10px">اضغط على أي سِنّ لتسجيل حالته (تسوس، عصب، طربوش، زراعة، مكتمل) وإضافة ملاحظة الطبيب.</p>
+      <div class="odo-wrap">
+        <div class="jaw-label"><span>الفك العلوي يمين (18–11)</span><span>الفك العلوي يسار (21–28)</span></div>
+        <div class="jaw">${renderJaw(UPPER_TEETH)}</div>
+        <div class="jaw-label"><span>الفك السفلي يمين (48–41)</span><span>الفك السفلي يسار (31–38)</span></div>
+        <div class="jaw">${renderJaw(LOWER_TEETH)}</div>
+        <div class="legend">
+          <span>🦷 سليم</span><span>🔴 تسوس</span><span>🟠 علاج عصب</span><span>👑 طربوش</span><span>🔩 زراعة</span><span>✅ مكتمل</span><span>⚫ مخلوع</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-eq">
+      <div class="card">
+        <h3><span>🎯 خطة العلاج وتقدم المراحل (Treatment Progress)</span><span class="badge b-green">${pct}% مكتمل</span></h3>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        ${p.missions.map(m=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px">
+            <div>
+              <b style="${m.status==='DONE'?'text-decoration:line-through;color:var(--muted)':''}">${m.title}</b>
+              <div style="font-size:11px;color:var(--muted)">${Number(m.cost).toLocaleString()} EGP</div>
+            </div>
+            <button class="btn btn-sm ${m.status==='DONE'?'btn-sec':'btn-primary'}" onclick="cycleMission('${m.id}')">${m.status}</button>
+          </div>
+        `).join('')}
+        <form onsubmit="addMission(event)" style="display:flex;gap:6px;margin-top:10px">
+          <input id="newMTitle" required placeholder="إضافة مرحلة علاج جديدة..." />
+          <input id="newMCost" type="number" placeholder="السعر" style="width:95px" value="1500" />
+          <button class="btn btn-primary btn-sm" type="submit">+</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>📝 تسجيل زيارة اليوم وملاحظات الطبيب والروشتة</h3>
+        <form onsubmit="addVisit(event)">
+          <div class="row">
+            <div><label>الإجراء المنفذ اليوم</label><input id="vProc" required placeholder="مثال: حشو كمبوزيت + تلميع" /></div>
+            <div><label>رقم السن / المنطقة</label><input id="vTooth" placeholder="مثال: #26" /></div>
+          </div>
+          <label>الملاحظات السريرية للطبيب (Clinical Notes)</label>
+          <textarea id="vNotes" required placeholder="تفاصيل ما تم عمله واستجابة المريض..."></textarea>
+          <div class="row">
+            <div><label>الروشتة / العلاج (Rx)</label><input id="vRx" placeholder="مضاد حيوي / مسكن..." /></div>
+            <div><label>الزيارة القادمة</label><input id="vNext" placeholder="بعد أسبوع للمتابعة" /></div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px;justify-content:center">💾 حفظ الزيارة في السجل الطبي</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📜 سجل الزيارات السابقة الكامل (آخر زيارة وما تم عمله)</h3>
+      ${p.visits.map(v=>`
+        <div class="visit-card">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+            <b>📅 ${v.date} — ${v.procedure} ${v.tooth?`(${v.tooth})`:''}</b>
+            <span class="badge b-blue">${v.specialist}</span>
+          </div>
+          <p style="margin:6px 0;font-size:12px;color:#cbd5e1">${v.clinicalNotes}</p>
+          <div style="font-size:11px;color:var(--accent)">💊 <b>الروشتة:</b> ${v.rx || '-'} &nbsp;|&nbsp; ⏭️ <b>القادم:</b> ${v.nextVisit || '-'}</div>
+        </div>
+      `).join('') || '<p style="font-size:12px;color:var(--muted)">لا توجد زيارات مسجلة بعد.</p>'}
+    </div>
+  `;
+}
+
+function selectPatient(id){ selectedPatientId = id; renderDoctor(); }
+function openToothModal(num){
+  editingTooth = String(num);
+  const p = state.profiles.find(x=>x.id===selectedPatientId);
+  const cur = p?.toothChart?.[editingTooth] || {status:'healthy',note:''};
+  document.getElementById('tmNum').textContent = '#' + editingTooth;
+  document.getElementById('tmStatus').value = cur.status;
+  document.getElementById('tmNote').value = cur.note || '';
+  document.getElementById('toothModal').classList.add('open');
+}
+function closeToothModal(){ document.getElementById('toothModal').classList.remove('open'); }
+function saveTooth(){
+  const p = state.profiles.find(x=>x.id===selectedPatientId);
+  if(!p || !editingTooth) return;
+  p.toothChart[editingTooth] = { status: tmStatus.value, note: tmNote.value.trim() };
+  saveState();
+  syncCloud(`profiles/${p.id}`, 'PATCH', { toothUpdate:{ tooth: editingTooth, status: tmStatus.value, note: tmNote.value.trim() } });
+  closeToothModal();
+  renderDoctor();
+}
+function cycleMission(id){
+  const p = state.profiles.find(x=>x.id===selectedPatientId);
+  const m = p?.missions.find(x=>x.id===id);
+  if(!m) return;
+  m.status = m.status === 'PLANNED' ? 'IN_PROGRESS' : (m.status === 'IN_PROGRESS' ? 'DONE' : 'PLANNED');
+  saveState(); renderDoctor();
+}
+function addMission(e){
+  e.preventDefault();
+  const p = state.profiles.find(x=>x.id===selectedPatientId);
+  if(!p) return;
+  p.missions.push({ id:'M-'+Date.now().toString().slice(-4), title:newMTitle.value.trim(), cost:Number(newMCost.value||0), status:'PLANNED' });
+  saveState(); renderDoctor();
+}
+function addVisit(e){
+  e.preventDefault();
+  const p = state.profiles.find(x=>x.id===selectedPatientId);
+  if(!p) return;
+  const visit = {
+    id:'V-'+Date.now().toString().slice(-4), date:new Date().toISOString().slice(0,10),
+    specialist:p.assignedSpecialist||'د. أحمد المنصوري', procedure:vProc.value.trim(),
+    tooth:vTooth.value.trim(), clinicalNotes:vNotes.value.trim(), rx:vRx.value.trim(), nextVisit:vNext.value.trim()
+  };
+  p.visits.unshift(visit);
+  saveState();
+  syncCloud(`profiles/${p.id}`, 'PATCH', { addVisit: visit });
+  renderDoctor();
+}
+function printRx(){
+  const p = state.profiles.find(x=>x.id===selectedPatientId);
+  if(!p) return;
+  const v = p.visits[0] || {procedure:'كشف عام', rx:'لا يوجد دواء مسجل', date:new Date().toISOString().slice(0,10)};
+  const w = window.open('','_blank','width=680,height=760');
+  w.document.write(`<html dir="rtl"><body style="font-family:system-ui;padding:30px;max-width:600px;margin:auto">
+    <div style="border-bottom:3px solid #10b981;padding-bottom:12px;margin-bottom:20px;display:flex;justify-content:space-between">
+      <div><h2 style="margin:0;color:#065f46">ClinicOS Pro — روشتة طبية رسمية (Rx)</h2><small>Powered by Nuvra — Smart Solutions Systems · +20 10 3954 2011</small></div>
+      <div><b>التاريخ:</b> ${v.date}</div>
+    </div>
+    <p><b>اسم المريض:</b> ${p.fullName} &nbsp;|&nbsp; <b>العمر:</b> ${p.age||'-'} &nbsp;|&nbsp; <b>الحساسية:</b> ${p.allergies}</p>
+    <p><b>الإجراء:</b> ${v.procedure} ${v.tooth||''}</p>
+    <div style="border:2px dashed #10b981;border-radius:12px;padding:18px;margin:20px 0;font-size:16px"><b>Rx / العلاج الموصوف:</b><br><br>${v.rx}</div>
+    <p><b>الزيارة القادمة:</b> ${v.nextVisit||'-'}</p>
+    <p style="margin-top:40px;text-align:left"><b>توقيع الطبيب:</b> ${p.assignedSpecialist}</p>
+    <script>window.print();<\/script>
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("clinic-os");</script>
+</body></html>`);
+}
+
+// 2. ASSISTANT VIEW
+function assistantAddPatient(e){
+  e.preventDefault();
+  const id = 'PT-' + Math.floor(100 + Math.random()*900);
+  const prof = {
+    id, fullName:asName.value.trim(), phone:asPhone.value.trim(), age:Number(asAge.value||30),
+    bloodType:asBlood.value, allergies:asAllergy.value.trim()||'لا يوجد', chronicConditions:asChronic.value.trim()||'لا يوجد',
+    assignedSpecialist:asDoc.value, sourceChannel:asChannel.value, vitals:{bp:asVitals.value.trim()},
+    toothChart:{}, missions:[], visits:[]
+  };
+  state.profiles.unshift(prof);
+  const qItem = { id:'Q-'+Date.now().toString().slice(-4), profileId:id, patientName:prof.fullName, phone:prof.phone, doctor:asDoc.value, chair:asChair.value, reason:asReason.value.trim(), vitals:asVitals.value.trim(), status:'WAITING' };
+  state.queue.push(qItem);
+  selectedPatientId = id;
+  saveState();
+  syncCloud('profiles', 'POST', prof);
+  syncCloud('queue', 'POST', qItem);
+  e.target.reset();
+  alert('✅ تم فتح ملف المريض وإرساله فوراً لشاشة الطبيب!');
+  renderAll();
+}
+function renderAssistant(){
+  document.getElementById('asQueueTotal').textContent = state.queue.length;
+  document.getElementById('asQueueTable').innerHTML = state.queue.map(q=>`
+    <div class="visit-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <div>
+        <b>${q.patientName}</b> <span class="badge ${q.status==='IN_CHAIR'?'b-green':q.status==='DONE'?'b-blue':'b-amber'}">${q.status}</span>
+        <div style="font-size:11px;color:var(--muted);margin-top:3px">${q.chair} · ${q.doctor} · ${q.reason} · ${q.vitals}</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-primary btn-sm" onclick="cycleQueue('${q.id}')">تغيير الحالة</button>
+        <a class="btn btn-sec btn-sm" target="_blank" href="https://wa.me/${q.phone.replace(/\D/g,'')}?text=${encodeURIComponent('أهلاً '+q.patientName+'، تذكير بموعدك اليوم في العيادة مع '+q.doctor)}">💬 تذكير واتساب</a>
+      </div>
+    </div>
+  `).join('');
+}
+function cycleQueue(id){
+  const q = state.queue.find(x=>x.id===id);
+  if(!q) return;
+  q.status = q.status==='WAITING' ? 'IN_CHAIR' : (q.status==='IN_CHAIR' ? 'DONE' : 'WAITING');
+  saveState(); renderAll();
+}
+
+// 3. ACCOUNTANT VIEW
+function renderAccountant(){
+  const sel = document.getElementById('invPatient');
+  sel.innerHTML = state.profiles.map(p=>`<option value="${p.id}">${p.fullName} (${p.sourceChannel})</option>`).join('');
+  let billed=0, collected=0, pending=0, expenses=0, comms=0;
+  state.ledger.forEach(l=>{
+    if(l.type==='INVOICE'){ billed+=+l.amount; collected+=+l.paidAmount; pending+=+l.balanceDue; comms+=+l.commissionAmount; }
+    else expenses+=+l.amount;
+  });
+  const net = collected - expenses - comms;
+  document.getElementById('finKpis').innerHTML = [
+    ['إجمالي الفواتير', billed.toLocaleString()+' EGP', '#60a5fa'],
+    ['التحصيل الفعلي (Cashbox)', collected.toLocaleString()+' EGP', '#34d399'],
+    ['أقساط متبقية (Receivables)', pending.toLocaleString()+' EGP', '#fbbf24'],
+    ['مصروفات المعمل والخامات', expenses.toLocaleString()+' EGP', '#f87171'],
+    ['عمولات الأطباء', comms.toLocaleString()+' EGP', '#c084fc'],
+    ['صافي ربح العيادة', net.toLocaleString()+' EGP', '#10b981']
+  ].map(([l,v,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v" style="color:${c}">${v}</div></div>`).join('');
+
+  document.getElementById('ledgerBody').innerHTML = state.ledger.map(l=>`
+    <tr>
+      <td>${l.date}</td>
+      <td><span class="badge ${l.type==='INVOICE'?'b-green':'b-red'}">${l.type==='INVOICE'?'فاتورة':'مصروف'}</span></td>
+      <td><b>${l.clientName}</b><div style="font-size:11px;color:var(--muted)">${l.category} · ${l.paymentMethod}</div></td>
+      <td>${l.specialist||'-'}</td>
+      <td>${Number(l.amount).toLocaleString()}</td>
+      <td style="color:#34d399"><b>${Number(l.paidAmount).toLocaleString()}</b></td>
+      <td style="color:${l.balanceDue>0?'#fbbf24':'var(--muted)'}"><b>${Number(l.balanceDue).toLocaleString()}</b></td>
+      <td style="color:#c084fc">${Number(l.commissionAmount||0).toLocaleString()}</td>
+      <td style="white-space:nowrap">
+        ${l.balanceDue>0?`<button class="btn btn-primary btn-sm" onclick="collectInstallment('${l.id}')">+ تحصيل قسط</button>`:''}
+        ${l.type==='INVOICE'?`<button class="btn btn-sec btn-sm" onclick="printInvoice('${l.id}')">🖨️ PDF</button>`:''}
+      </td>
+    </tr>
+  `).join('');
+}
+function addInvoice(e){
+  e.preventDefault();
+  const p = state.profiles.find(x=>x.id===invPatient.value) || {fullName:'مريض',sourceChannel:'Walk-in'};
+  const amt = Number(invAmount.value||0), paid = Number(invPaid.value||0), cp = Number(invComm.value||0);
+  const entry = {
+    id:'TX-'+Date.now().toString().slice(-4), type:'INVOICE', profileId:p.id, clientName:p.fullName,
+    specialist:invDoctor.value, category:invCategory.value.trim(), amount:amt, paidAmount:paid,
+    balanceDue:Math.max(0,amt-paid), commissionPct:cp, commissionAmount:Math.round((paid*cp)/100),
+    paymentMethod:invMethod.value, sourceChannel:p.sourceChannel||'Walk-in', date:new Date().toISOString().slice(0,10)
+  };
+  state.ledger.unshift(entry);
+  saveState(); syncCloud('ledger', 'POST', entry);
+  e.target.reset(); renderAll();
+}
+function addExpense(e){
+  e.preventDefault();
+  const amt = Number(expAmount.value||0);
+  const entry = {
+    id:'TX-'+Date.now().toString().slice(-4), type:'EXPENSE', profileId:'', clientName:expTitle.value.trim(),
+    specialist:'', category:'Lab & Materials', amount:amt, paidAmount:amt, balanceDue:0,
+    commissionPct:0, commissionAmount:0, paymentMethod:expMethod.value, sourceChannel:'', date:new Date().toISOString().slice(0,10)
+  };
+  state.ledger.unshift(entry);
+  saveState(); syncCloud('ledger', 'POST', entry);
+  e.target.reset(); renderAll();
+}
+function collectInstallment(id){
+  const l = state.ledger.find(x=>x.id===id);
+  if(!l) return;
+  const val = Number(prompt(`المبلغ المتبقي ${l.balanceDue} EGP — كم تم تحصيله الآن؟`, l.balanceDue) || 0);
+  if(val <= 0) return;
+  l.paidAmount = Math.min(l.amount, Number(l.paidAmount) + val);
+  l.balanceDue = Math.max(0, l.amount - l.paidAmount);
+  l.commissionAmount = Math.round((l.paidAmount * Number(l.commissionPct||0))/100);
+  saveState(); renderAll();
+}
+function printInvoice(id){
+  const l = state.ledger.find(x=>x.id===id);
+  if(!l) return;
+  const w = window.open('','_blank','width=640,height=680');
+  w.document.write(`<html dir="rtl"><body style="font-family:system-ui;padding:30px">
+    <h2 style="color:#065f46;border-bottom:2px solid #10b981;padding-bottom:10px">ClinicOS Pro — إيصال دفع وفاتورة علاج (${l.id})</h2>
+    <p><b>المريض:</b> ${l.clientName} | <b>التاريخ:</b> ${l.date}</p>
+    <p><b>الإجراء:</b> ${l.category} | <b>الطبيب:</b> ${l.specialist}</p>
+    <p><b>الإجمالي:</b> ${l.amount} EGP | <b>المدفوع:</b> ${l.paidAmount} EGP | <b>المتبقي:</b> ${l.balanceDue} EGP</p>
+    <p><b>طريقة الدفع:</b> ${l.paymentMethod}</p>
+    <script>window.print();<\/script>
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("clinic-os");</script>
+</body></html>`);
+}
+function exportFinanceCsv(){
+  const csv = 'ID,Date,Type,Client,Doctor,Category,Amount,Paid,BalanceDue,Commission,Method\n' +
+    state.ledger.map(l=>[l.id,l.date,l.type,l.clientName,l.specialist,l.category,l.amount,l.paidAmount,l.balanceDue,l.commissionAmount,l.paymentMethod].map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download = 'clinicos-accounting-report.csv'; a.click();
+}
+
+// 4. SOCIAL MEDIA HUB
+function renderSocial(){
+  const revByCh = {};
+  state.ledger.filter(l=>l.type==='INVOICE').forEach(l=> revByCh[l.sourceChannel||'Walk-in'] = (revByCh[l.sourceChannel||'Walk-in']||0) + Number(l.paidAmount||0));
+  document.getElementById('socialKpis').innerHTML = ['Facebook','Instagram','WhatsApp','Walk-in'].map(ch=>{
+    const cnt = state.socialLeads.filter(x=>x.channel===ch).length + state.profiles.filter(p=>p.sourceChannel===ch).length;
+    return `<div class="kpi"><div class="l">📣 قناة ${ch}</div><div class="v" style="color:var(--accent)">${(revByCh[ch]||0).toLocaleString()} EGP</div><div class="l">${cnt} عميل/مريض مسجل</div></div>`;
+  }).join('');
+
+  document.getElementById('socialBody').innerHTML = state.socialLeads.map(s=>`
+    <tr>
+      <td><b>${s.name}</b><div style="font-size:11px;color:var(--muted)">📞 ${s.phone}</div></td>
+      <td><span class="badge b-blue">${s.channel}</span></td>
+      <td>${s.campaign}</td>
+      <td>${s.interest}</td>
+      <td><span class="badge ${s.status==='CONVERTED'?'b-green':'b-amber'}">${s.status}</span></td>
+      <td style="white-space:nowrap">
+        ${s.status!=='CONVERTED'?`<button class="btn btn-primary btn-sm" onclick="convertSocial('${s.id}')">⚡ تحويل لملف مريض EHR</button>`:'<span class="badge b-green">✓ تم التحويل</span>'}
+        <a class="btn btn-sec btn-sm" target="_blank" href="https://wa.me/${s.phone.replace(/\D/g,'')}?text=${encodeURIComponent('أهلاً '+s.name+'! شكراً لتواصلك معنا عبر '+s.channel+'، يسعدنا حجز موعد الكشف لك.')}">💬 واتساب</a>
+      </td>
+    </tr>
+  `).join('');
+  buildSocialPost();
+}
+function addSocialLead(e){
+  e.preventDefault();
+  const lead = { id:'SL-'+Date.now().toString().slice(-4), name:slName.value.trim(), phone:slPhone.value.trim(), channel:slChannel.value, campaign:slCampaign.value.trim(), interest:slInterest.value.trim(), status:'NEW', profileId:'' };
+  state.socialLeads.unshift(lead);
+  saveState(); syncCloud('social-leads', 'POST', lead);
+  e.target.reset(); renderSocial();
+}
+function convertSocial(id){
+  const s = state.socialLeads.find(x=>x.id===id);
+  if(!s) return;
+  const pid = 'PT-' + Math.floor(100 + Math.random()*900);
+  state.profiles.unshift({
+    id:pid, fullName:s.name, phone:s.phone, age:30, bloodType:'', allergies:'يُستكمل عند الكشف',
+    chronicConditions:'لا يوجد', assignedSpecialist:'د. أحمد المنصوري', sourceChannel:s.channel,
+    vitals:{bp:'-'}, toothChart:{}, missions:[], visits:[]
+  });
+  state.queue.push({id:'Q-'+Date.now().toString().slice(-4),profileId:pid,patientName:s.name,phone:s.phone,doctor:'د. أحمد المنصوري',chair:'Chair 1',reason:s.interest||'حجز سوشيال ميديا',vitals:'جديد',status:'WAITING'});
+  s.status = 'CONVERTED'; s.profileId = pid;
+  selectedPatientId = pid;
+  saveState(); renderAll();
+  alert('✅ تم تحويل عميل السوشيال إلى ملف مريض EHR + قائمة الانتظار بنجاح!');
+}
+function buildSocialPost(){
+  const posts = {
+    implant:'🦷 استعد ابتسامتك وثقتك مع زراعة الأسنان الألمانية بدون ألم!\n✅ فحص رقمي ثلاثي الأبعاد + خطة علاج كاملة واضحة\n✅ متاح التقسيط المرن بدون فوائد\n👇 احجز موعدك أونلاين الآن أو اكتب "زراعة" في تعليق:\nhttps://nuvra-smart.vercel.app/clinic-os/',
+    whitening:'✨ ابتسامة ناصعة في جلسة واحدة (45 دقيقة فقط)!\nعرض تبييض الأسنان بالليزر + إزالة الجير والتلميع.\n👇 احجز ميعادك مباشرة من الرابط:\nhttps://nuvra-smart.vercel.app/clinic-os/',
+    ortho:'😁 تقويم الأسنان الشفاف أو المعدني مع متابعة شهرية دقيقة وتقسيط مريح!\n👇 اكتب "تقويم" في تعليق أو احجز كشفك فوراً:\nhttps://nuvra-smart.vercel.app/clinic-os/',
+    beforeafter:'🌟 شوف الفرق الحقيقي — حالة تجميل ابتسامة E-Max طبيعية 100% خلال جلستين فقط!\n👇 احجز استشارتك الآن:\nhttps://nuvra-smart.vercel.app/clinic-os/'
+  };
+  document.getElementById('promoOutput').value = posts[promoType.value] || posts.implant;
+}
+function copyPromo(){ navigator.clipboard.writeText(promoOutput.value); alert('✅ تم نسخ البوست!'); }
+function sharePromoWa(){ window.open('https://wa.me/?text=' + encodeURIComponent(promoOutput.value), '_blank'); }
+
+// 5. PUBLIC BOOKING
+function publicBook(e){
+  e.preventDefault();
+  const pid = 'PT-' + Math.floor(100 + Math.random()*900);
+  state.profiles.unshift({ id:pid, fullName:pbName.value.trim(), phone:pbPhone.value.trim(), age:30, bloodType:'', allergies:'يُستكمل عند الكشف', chronicConditions:'لا يوجد', assignedSpecialist:pbDoc.value, sourceChannel:'Website', vitals:{bp:'-'}, toothChart:{}, missions:[], visits:[] });
+  state.queue.push({ id:'Q-'+Date.now().toString().slice(-4), profileId:pid, patientName:pbName.value.trim(), phone:pbPhone.value.trim(), doctor:pbDoc.value, chair:'Chair 1', reason:`${pbService.value} (${pbDate.value} ${pbSlot.value})`, vitals:'حجز أونلاين', status:'WAITING' });
+  saveState(); renderAll();
+  alert('✅ تم تأكيد الحجز ونزل فوراً في شاشة الاستقبال والطبيب!');
+  e.target.reset();
+}
+
+function renderAll(){ renderDoctor(); renderAssistant(); renderAccountant(); renderSocial(); }
+document.getElementById('pbDate').value = new Date().toISOString().slice(0,10);
+renderAll();
+syncCloud('profiles');
+</script>
+
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("clinic-os");</script>
+</body>
+</html>

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShopFlow Pro — Nuvra Smart Solutions | Enterprise Commerce OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root{
+      --ivory:#FBF9F5; --surface:#FFFFFF; --subtle:#F4EFE6; --border:#E5DEC9;
+      --forest:#0F2E26; --forest-2:#174237; --forest-soft:rgba(15,46,38,.06);
+      --brass:#C5A059; --brass-light:#E3C788; --brass-soft:rgba(197,160,89,.14);
+      --ink:#10231E; --muted:#5A6D66; --ok:#0F766E; --warn:#B45309; --danger:#B91C1C;
+      --shadow-sm:0 2px 8px rgba(15,46,38,.04); --shadow-md:0 10px 30px rgba(15,46,38,.07);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--ivory);color:var(--ink);font-family:'Cairo','Inter',system-ui,sans-serif;min-height:100vh;display:flex;overflow-x:hidden}
+    /* Sidebar */
+    .sidebar{width:264px;flex-shrink:0;background:var(--forest);color:var(--ivory);display:flex;flex-direction:column;border-inline-end:2px solid var(--brass);position:sticky;top:0;height:100vh;z-index:30}
+    .sb-head{padding:20px 18px;border-bottom:1px solid rgba(197,160,89,.22);display:flex;align-items:center;gap:12px}
+    .sb-head img{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--brass);flex-shrink:0}
+    .sb-brand{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--ivory);line-height:1.1}
+    .sb-sub{font-size:10px;color:var(--brass-light);letter-spacing:.08em;font-weight:700;margin-top:2px}
+    .sb-nav{padding:14px 12px;flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+    .nav-group{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(227,199,136,.65);padding:10px 12px 4px;font-weight:800}
+    .nav-btn{width:100%;border:0;background:transparent;color:#CFE0DA;padding:10px 12px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;text-align:start}
+    .nav-btn .l{display:flex;align-items:center;gap:10px}
+    .nav-btn svg{width:17px;height:17px;opacity:.85}
+    .nav-btn:hover{background:rgba(255,255,255,.07);color:#fff}
+    .nav-btn.active{background:linear-gradient(135deg,var(--brass-light),var(--brass));color:var(--forest);box-shadow:0 4px 14px rgba(197,160,89,.28)}
+    .nav-btn.active svg{opacity:1}
+    .nav-pill{font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff}
+    .nav-btn.active .nav-pill{background:var(--forest);color:var(--brass-light)}
+    .sb-foot{padding:14px 16px;border-top:1px solid rgba(197,160,89,.2);font-size:11px;color:#A8C2B9;display:flex;align-items:center;justify-content:space-between}
+    /* Main Shell */
+    .main{flex:1;min-width:0;display:flex;flex-direction:column}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(251,249,245,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .tb-title h1{margin:0;font-size:18px;font-weight:800;color:var(--forest)}
+    .tb-title small{font-size:11px;color:var(--muted)}
+    .tb-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .content{padding:22px 24px 64px;max-width:1380px;width:100%;margin:0 auto}
+    .view{display:none;animation:fade .18s ease}
+    .view.active{display:block}
+    @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+    /* Buttons */
+    .btn{padding:8px 14px;border-radius:10px;border:0;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s;text-decoration:none}
+    .btn svg{width:15px;height:15px}
+    .btn-primary{background:var(--forest);color:var(--ivory);border:1px solid var(--brass)}
+    .btn-primary:hover{background:var(--forest-2)}
+    .btn-brass{background:linear-gradient(135deg,var(--brass-light),var(--brass));color:var(--forest)}
+    .btn-sec{background:var(--surface);color:var(--forest);border:1px solid var(--border)}
+    .btn-sec:hover{border-color:var(--brass);background:var(--subtle)}
+    .btn-danger{background:#FEF2F2;color:var(--danger);border:1px solid #FECACA}
+    .btn-sm{padding:6px 10px;font-size:11px;border-radius:8px}
+    /* Cards & KPIs */
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:20px}
+    .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+    .kpi::after{content:'';position:absolute;inset-block-start:0;inset-inline-start:0;width:4px;height:100%;background:var(--brass)}
+    .kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:700}
+    .kpi-ico{width:32px;height:32px;border-radius:9px;background:var(--subtle);color:var(--forest);display:grid;place-items:center}
+    .kpi-val{font-size:24px;font-weight:900;color:var(--forest);margin:8px 0 4px;font-family:'Inter','Cairo',sans-serif}
+    .kpi-sub{font-size:11px;color:var(--ok);font-weight:700}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm);margin-bottom:18px}
+    .card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+    .card-h h2{margin:0;font-size:15px;font-weight:800;color:var(--forest);display:flex;align-items:center;gap:8px}
+    .grid-2{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+    .grid-eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+    /* Storefront Product Cards */
+    .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+    .p-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:.18s}
+    .p-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--brass)}
+    .p-img{height:190px;background:var(--subtle);position:relative;overflow:hidden}
+    .p-img img{width:100%;height:100%;object-fit:cover;display:block}
+    .p-tag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(15,46,38,.9);color:var(--brass-light);font-size:10px;font-weight:800;padding:4px 9px;border-radius:99px;border:1px solid rgba(197,160,89,.5)}
+    .p-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .p-title{font-size:14px;font-weight:800;color:var(--forest);margin:0}
+    .chips{display:flex;gap:5px;flex-wrap:wrap}
+    .chip{font-size:10px;font-weight:700;padding:3px 8px;border-radius:7px;border:1px solid var(--border);background:var(--ivory);color:var(--ink);cursor:pointer}
+    .chip.sel{background:var(--forest);color:var(--ivory);border-color:var(--forest)}
+    .p-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px;border-top:1px solid var(--subtle)}
+    .price{font-size:16px;font-weight:900;color:var(--forest);font-family:'Inter','Cairo',sans-serif}
+    /* Badges & Tables */
+    .badge{font-size:10px;font-weight:800;padding:3px 9px;border-radius:99px;display:inline-flex;align-items:center;gap:4px}
+    .b-ok{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}
+    .b-warn{background:#FFFBEB;color:#92400E;border:1px solid #FDE68A}
+    .b-danger{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}
+    .b-forest{background:var(--forest);color:var(--brass-light)}
+    .b-brass{background:var(--brass-soft);color:#7C5D1F;border:1px solid rgba(197,160,89,.4)}
+    table{width:100%;border-collapse:collapse;font-size:12px}
+    th,td{padding:11px 10px;border-bottom:1px solid var(--subtle);text-align:start}
+    th{font-size:11px;color:var(--muted);font-weight:800;background:var(--ivory)}
+    tr:hover td{background:rgba(244,239,230,.45)}
+    /* Kanban */
+    .pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .col{background:var(--subtle);border:1px solid var(--border);border-radius:14px;padding:12px}
+    .col-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;font-weight:800;color:var(--forest)}
+    .o-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:var(--shadow-sm);font-size:12px}
+    /* Inputs */
+    label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin:10px 0 4px}
+    input,select,textarea{width:100%;padding:9px 12px;border-radius:9px;border:1px solid var(--border);background:var(--ivory);color:var(--ink);font-family:inherit;font-size:12px}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brass);background:#fff}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    /* Drawer & Modal */
+    .backdrop{position:fixed;inset:0;background:rgba(15,46,38,.45);backdrop-filter:blur(4px);z-index:60;display:none;justify-content:flex-end}
+    .backdrop.open{display:flex}
+    .drawer{width:420px;max-width:95vw;background:var(--surface);height:100%;padding:22px;overflow-y:auto;box-shadow:-12px 0 40px rgba(15,46,38,.18);display:flex;flex-direction:column}
+    /* Toast */
+    .toasts{position:fixed;bottom:20px;inset-inline-end:20px;z-index:90;display:flex;flex-direction:column;gap:8px}
+    .toast{background:var(--forest);color:var(--ivory);border:1px solid var(--brass);padding:11px 16px;border-radius:12px;font-size:12px;font-weight:700;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:8px;animation:fade .2s ease}
+    /* Chart */
+    .chart-wrap{height:210px;display:flex;align-items:flex-end;gap:12px;padding:18px 8px 6px;border-bottom:1px solid var(--border)}
+    .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+    .bars{display:flex;align-items:flex-end;gap:4px;height:155px;width:100%;justify-content:center}
+    .bar{width:18px;border-radius:6px 6px 2px 2px;transition:.3s}
+    .bar.rev{background:var(--forest)}
+    .bar.prof{background:var(--brass)}
+    .bar-lbl{font-size:10px;color:var(--muted);font-weight:700}
+    .mob-menu-btn{display:none}
+    @media(max-width:960px){.mob-menu-btn{display:inline-flex}.sidebar{position:fixed;inset-block:0;inset-inline-start:0;transform:translateX(100%);transition:.22s ease;box-shadow:0 0 40px rgba(0,0,0,.35)}[dir="ltr"] .sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0) !important}.grid-2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sb-head">
+    <img src="../nuvra-official-icon.png" alt="Nuvra" />
+    <div>
+      <div class="sb-brand">NUVRA</div>
+      <div class="sb-sub">ShopFlow Pro · 0% Fee OS</div>
+    </div>
+  </div>
+  <nav class="sb-nav">
+    <div class="nav-group" data-ar="التحكم والتقارير" data-en="Executive">التحكم والتقارير</div>
+    <button class="nav-btn active" data-view="overview"><span class="l"><i data-lucide="layout-dashboard"></i><span data-ar="لوحة القيادة والتحليلات" data-en="Analytics Overview">لوحة القيادة والتحليلات</span></span></button>
+    <button class="nav-btn" data-view="store"><span class="l"><i data-lucide="shopping-bag"></i><span data-ar="المتجر الحي للعملاء" data-en="Live Storefront">المتجر الحي للعملاء</span></span><span class="nav-pill" id="sbCartPill">0</span></button>
+
+    <div class="nav-group" data-ar="التشغيل والمخزون" data-en="Operations">التشغيل والمخزون</div>
+    <button class="nav-btn" data-view="orders"><span class="l"><i data-lucide="package-check"></i><span data-ar="الطلبات والشحن والمرتجعات" data-en="Orders & Waybills">الطلبات والشحن والمرتجعات</span></span><span class="nav-pill" id="sbOrderPill">0</span></button>
+    <button class="nav-btn" data-view="inventory"><span class="l"><i data-lucide="boxes"></i><span data-ar="المنتجات والمخزون (SKUs)" data-en="SKUs & Inventory">المنتجات والمخزون (SKUs)</span></span><span class="nav-pill" id="sbLowPill">0</span></button>
+    <button class="nav-btn" data-view="customers"><span class="l"><i data-lucide="users"></i><span data-ar="عملاء المتجر (CRM & LTV)" data-en="Customers LTV">عملاء المتجر (CRM &amp; LTV)</span></span></button>
+
+    <div class="nav-group" data-ar="المالية والنمو" data-en="Finance & Growth">المالية والنمو</div>
+    <button class="nav-btn" data-view="finance"><span class="l"><i data-lucide="landmark"></i><span data-ar="المحاسبة والأرباح (COGS)" data-en="Accounting & P&L">المحاسبة والأرباح (COGS)</span></span></button>
+    <button class="nav-btn" data-view="social"><span class="l"><i data-lucide="megaphone"></i><span data-ar="السوشيال والإعلانات" data-en="Social & Ads ROI">السوشيال والإعلانات</span></span></button>
+  </nav>
+  <div class="sb-foot">
+    <span>نوفرا للحلول الذكية</span>
+    <a href="https://nuvra-smart.vercel.app/" style="color:var(--brass-light);text-decoration:none;font-weight:800">← الموقع</a>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="tb-title" style="display:flex;align-items:center;gap:10px">
+      <button class="btn btn-sec btn-sm mob-menu-btn" onclick="document.querySelector('.sidebar').classList.toggle('open')"><i data-lucide="menu"></i></button>
+      <div><h1 id="pageHeading">لوحة القيادة والتحليلات — ShopFlow Pro</h1><small id="pageSub">0% عمولة مبيعات · تتبع لحظي للمخزون والأرباح والشحن</small></div>
+    </div>
+    <div class="tb-actions">
+      <button class="btn btn-sec btn-sm" onclick="openCartDrawer()"><i data-lucide="shopping-cart"></i><span data-ar="السلة" data-en="Bag">السلة</span> (<b id="tbCartCnt">0</b>)</button>
+      <button class="btn btn-primary btn-sm" onclick="openProdDrawer()"><i data-lucide="plus"></i><span data-ar="إضافة منتج" data-en="Add Product">إضافة منتج</span></button>
+      <button class="btn btn-sec btn-sm" onclick="toggleLang()" id="langBtn">EN</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- 1. ANALYTICS OVERVIEW -->
+    <section id="view-overview" class="view active">
+      <div class="kpi-grid" id="ovKpis"></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-h">
+            <h2><i data-lucide="bar-chart-3"></i> الإيرادات مقابل صافي الربح (آخر 7 أيام)</h2>
+            <div style="display:flex;gap:12px;font-size:11px;font-weight:700"><span style="color:var(--forest)">■ الإيرادات</span><span style="color:var(--brass)">■ صافي الربح</span></div>
+          </div>
+          <div class="chart-wrap" id="revChart"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2><i data-lucide="sparkles"></i> أداء قنوات السوشيال والمبيعات</h2></div>
+          <div id="channelBars"></div>
+          <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--subtle)">
+            <div style="font-size:12px;font-weight:800;color:var(--forest);margin-bottom:8px">تنبيهات المخزون الحرجة</div>
+            <div id="ovAlerts"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LIVE STOREFRONT -->
+    <section id="view-store" class="view">
+      <div class="card" style="padding:14px 18px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div class="chips" id="catFilters"></div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="stSearch" oninput="renderStore()" placeholder="ابحث بالاسم أو كود SKU..." style="width:230px" />
+            <button class="btn btn-brass btn-sm" onclick="openCartDrawer()"><i data-lucide="shopping-bag"></i> إتمام الطلب (<span id="stCartCnt">0</span>)</button>
+          </div>
+        </div>
+      </div>
+      <div class="prod-grid" id="storeGrid"></div>
+    </section>
+
+    <!-- 3. ORDERS, WAYBILLS & RETURNS -->
+    <section id="view-orders" class="view">
+      <div class="kpi-grid" id="ordKpis"></div>
+      <div class="pipe" id="ordPipe"></div>
+    </section>
+
+    <!-- 4. INVENTORY & SKUs -->
+    <section id="view-inventory" class="view">
+      <div class="card">
+        <div class="card-h">
+          <h2><i data-lucide="boxes"></i> إدارة المنتجات والمخزون وهامش الربح</h2>
+          <button class="btn btn-primary btn-sm" onclick="openProdDrawer()"><i data-lucide="plus"></i> منتج جديد</button>
+        </div>
+        <div style="overflow:auto">
+          <table>
+            <thead><tr><th>المنتج</th><th>SKU</th><th>سعر البيع</th><th>التكلفة COGS</th><th>هامش الربح</th><th>المخزون</th><th>إجراءات</th></tr></thead>
+            <tbody id="invBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CUSTOMERS CRM & LTV -->
+    <section id="view-customers" class="view">
+      <div class="card">
+        <div class="card-h"><h2><i data-lucide="users"></i> دليل عملاء المتجر والقيمة الدائمة (Customer LTV)</h2></div>
+        <div style="overflow:auto">
+          <table>
+            <thead><tr><th>العميل</th><th>الهاتف / العنوان</th><th>القناة</th><th>عدد الطلبات</th><th>إجمالي الإنفاق (LTV)</th><th>التصنيف</th><th>تواصل</th></tr></thead>
+            <tbody id="custBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ACCOUNTING & P&L -->
+    <section id="view-finance" class="view">
+      <div class="kpi-grid" id="finKpis"></div>
+      <div class="grid-eq">
+        <div class="card">
+          <div class="card-h"><h2><i data-lucide="receipt"></i> تسجيل مصروف تشغيلي (إعلانات · شحن · تغليف)</h2></div>
+          <form onsubmit="addExpense(event)">
+            <label>بيان المصروف</label><input id="exTitle" required placeholder="مثال: حملة إعلانات إنستجرام / أكياس تغليف فاخرة" />
+            <div class="row">
+              <div><label>المبلغ (EGP)</label><input id="exAmt" type="number" required value="1500" /></div>
+              <div><label>التصنيف</label><select id="exCat"><option>Meta &amp; TikTok Ads</option><option>Courier &amp; Packaging</option><option>Staff &amp; Operations</option></select></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:14px;justify-content:center">تسجيل المصروف وتحديث صافي الربح</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2><i data-lucide="file-spreadsheet"></i> تقارير المحاسبة والضرائب</h2><button class="btn btn-sec btn-sm" onclick="exportCsv()"><i data-lucide="download"></i> Export CSV</button></div>
+          <div id="expList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SOCIAL & ADS HUB -->
+    <section id="view-social" class="view">
+      <div class="grid-eq">
+        <div class="card">
+          <div class="card-h"><h2><i data-lucide="megaphone"></i> استوديو إعلانات المنتجات (FB / IG / WhatsApp)</h2></div>
+          <label>اختر المنتج</label><select id="socProd" onchange="genAd()"></select>
+          <label>نص الحملة الجاهز للنشر (بكود خصم NUVRA10)</label>
+          <textarea id="socText" style="min-height:130px"></textarea>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn btn-primary btn-sm" onclick="copyAd()"><i data-lucide="copy"></i> نسخ النص</button>
+            <button class="btn btn-sec btn-sm" onclick="shareAdWa()"><i data-lucide="message-circle"></i> مشاركة واتساب</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2><i data-lucide="trending-up"></i> مقارنة الوفر (ShopFlow 0% مقابل المنصات)</h2></div>
+          <p style="font-size:13px;color:var(--muted);line-height:1.8">بفضل نظام <b>ShopFlow Pro</b> من <b>نوفرا للحلول الذكية</b>، تحتفظ بـ <b>100% من أرباح مبيعاتك</b> مع بوليصة شحن A6 فورية وتتبع دقيق لتكلفة البضاعة والمرتجعات.</p>
+          <div id="savingsBox" style="background:var(--forest);color:var(--ivory);border-radius:14px;padding:18px;border:1px solid var(--brass)"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- SLIDE-OVER SHOPPING BAG & CHECKOUT DRAWER -->
+<div class="backdrop" id="cartBackdrop" onclick="if(event.target===this)closeDrawers()">
+  <div class="drawer">
+    <div class="card-h"><h2><i data-lucide="shopping-bag"></i> سلة المشتريات وإتمام الطلب</h2><button class="btn btn-sec btn-sm" onclick="closeDrawers()">✕</button></div>
+    <div id="drawerCartItems" style="flex:1;overflow-y:auto"></div>
+    <div style="display:flex;gap:6px;margin:12px 0">
+      <input id="couponIn" placeholder="كود الخصم (جرّب NUVRA10)" />
+      <button class="btn btn-sec btn-sm" onclick="applyCoupon()">تطبيق</button>
+    </div>
+    <div id="drawerTotals" style="background:var(--subtle);padding:12px;border-radius:10px;font-size:12px;margin-bottom:12px"></div>
+    <form onsubmit="checkoutOrder(event)">
+      <label>اسم العميل</label><input id="coName" required placeholder="الاسم بالكامل" />
+      <div class="row">
+        <div><label>رقم الواتساب</label><input id="coPhone" required placeholder="2010xxxxxxxx" /></div>
+        <div><label>مصدر العميل</label><select id="coCh"><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>WhatsApp</option></select></div>
+      </div>
+      <label>المحافظة والعنوان التفصيلي</label><input id="coAddr" required placeholder="القاهرة — التجمع الخامس..." />
+      <label>طريقة الدفع</label><select id="coPay"><option>COD (الدفع عند الاستلام)</option><option>InstaPay</option><option>Visa / MasterCard</option></select>
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:14px;justify-content:center"><i data-lucide="check-circle"></i> تأكيد الطلب وخصم المخزون</button>
+    </form>
+  </div>
+</div>
+
+<!-- SLIDE-OVER ADD PRODUCT DRAWER -->
+<div class="backdrop" id="prodBackdrop" onclick="if(event.target===this)closeDrawers()">
+  <div class="drawer">
+    <div class="card-h"><h2><i data-lucide="plus-circle"></i> إضافة منتج جديد للكتالوج</h2><button class="btn btn-sec btn-sm" onclick="closeDrawers()">✕</button></div>
+    <form onsubmit="addProduct(event)">
+      <label>اسم المنتج</label><input id="npName" required placeholder="جاكيت جلد إيطالي فاخر" />
+      <div class="row">
+        <div><label>كود SKU</label><input id="npSku" required placeholder="NV-JKT-05" /></div>
+        <div><label>القسم</label><select id="npCat"><option>ملابس فاخرة</option><option>ساعات وإكسسوارات</option><option>عطور</option><option>أحذية</option></select></div>
+      </div>
+      <div class="row-3">
+        <div><label>سعر البيع</label><input id="npPrice" type="number" required value="1850" /></div>
+        <div><label>التكلفة COGS</label><input id="npCost" type="number" required value="920" /></div>
+        <div><label>المخزون</label><input id="npStock" type="number" required value="20" /></div>
+      </div>
+      <label>المقاسات المتاحة (مفصولة بفاصلة)</label><input id="npSizes" value="M, L, XL" />
+      <label>رابط صورة المنتج (اختياري)</label><input id="npImg" placeholder="https://images.unsplash.com/..." />
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:16px;justify-content:center">حفظ المنتج ونشره بالمتجر</button>
+    </form>
+  </div>
+</div>
+
+<div class="toasts" id="toastHost"></div>
+
+<script>
+const KEY = 'nuvra_shopflow_v3';
+const SEED = {
+  products: [
+    {id:'P1',sku:'NV-HD-01',name:'هودي كشمير أوفر سايز — إصدار الشتاء',cat:'ملابس فاخرة',price:1350,cost:620,stock:22,sizes:['M','L','XL'],img:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80'},
+    {id:'P2',sku:'NV-WT-02',name:'ساعة كرونوغراف سويسرية — إطار ذهبي',cat:'ساعات وإكسسوارات',price:3850,cost:1950,stock:4,sizes:['40mm','42mm'],img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80'},
+    {id:'P3',sku:'NV-SN-03',name:'سنيكرز جلد طبيعي — أبيض كلاسيك',cat:'أحذية',price:1950,cost:980,stock:14,sizes:['41','42','43','44'],img:'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80'},
+    {id:'P4',sku:'NV-PF-04',name:'عطر عود رويال نيش 100 مل (EDP)',cat:'عطور',price:1650,cost:640,stock:3,sizes:['100ml','50ml'],img:'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80'},
+    {id:'P5',sku:'NV-BG-05',name:'حقيبة جلد طبيعي لرجال الأعمال',cat:'ساعات وإكسسوارات',price:2750,cost:1300,stock:9,sizes:['Standard'],img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80'},
+    {id:'P6',sku:'NV-GL-06',name:'نظارة شمسية بولارايزد — إطار تيتانيوم',cat:'ساعات وإكسسوارات',price:1450,cost:590,stock:17,sizes:['One Size'],img:'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80'}
+  ],
+  orders: [
+    {id:'NV-501',client:'م. أحمد الشهاوي',phone:'201001234567',addr:'القاهرة — التجمع الخامس',items:[{id:'P2',name:'ساعة كرونوغراف سويسرية',size:'42mm',qty:1,price:3850,cost:1950}],total:3850,cogs:1950,pay:'InstaPay',channel:'Instagram',status:'DELIVERED',date:'2026-12-24'},
+    {id:'NV-502',client:'أ. مريم طارق',phone:'201122334455',addr:'الإسكندرية — سموحة',items:[{id:'P1',name:'هودي كشمير أوفر سايز',size:'M',qty:2,price:1350,cost:620}],total:2700,cogs:1240,pay:'COD',channel:'Facebook',status:'SHIPPED',date:'2026-12-25'},
+    {id:'NV-503',client:'د. يوسف عادل',phone:'201299887766',addr:'الجيزة — الشيخ زايد',items:[{id:'P4',name:'عطر عود رويال نيش 100 مل',size:'100ml',qty:2,price:1650,cost:640}],total:3300,cogs:1280,pay:'Visa / MasterCard',channel:'TikTok',status:'PACKED',date:'2026-12-26'},
+    {id:'NV-504',client:'أ. كريم المنصوري',phone:'201551122334',addr:'القاهرة — المعادي',items:[{id:'P5',name:'حقيبة جلد طبيعي لرجال الأعمال',size:'Standard',qty:1,price:2750,cost:1300}],total:2750,cogs:1300,pay:'COD',channel:'WhatsApp',status:'NEW',date:'2026-12-27'}
+  ],
+  expenses: [
+    {id:'EX-1',title:'حملة إعلانات Meta & Instagram',amount:2200,cat:'Meta & TikTok Ads',date:'2026-12-24'},
+    {id:'EX-2',title:'تغليف فاخر وعلب براند نوفرا',amount:950,cat:'Courier & Packaging',date:'2026-12-25'}
+  ],
+  dailySeries: [
+    {d:'الأحد',rev:6400,prof:3100},{d:'الإثنين',rev:8200,prof:4150},{d:'الثلاثاء',rev:7500,prof:3600},
+    {d:'الأربعاء',rev:11400,prof:5800},{d:'الخميس',rev:13200,prof:6700},{d:'الجمعة',rev:9800,prof:4900},{d:'اليوم',rev:12600,prof:6830}
+  ]
+};
+
+let state = JSON.parse(localStorage.getItem(KEY) || JSON.stringify(SEED));
+let cart = [], discountPct = 0, activeCat = 'الكل', selectedSizes = {}, lang = 'ar';
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+
+function toast(msg){
+  const t = document.createElement('div'); t.className = 'toast';
+  t.innerHTML = `<i data-lucide="check-circle-2" style="width:16px;height:16px;color:#E3C788"></i><span>${msg}</span>`;
+  document.getElementById('toastHost').appendChild(t);
+  lucide.createIcons();
+  setTimeout(()=> t.remove(), 3200);
+}
+
+document.querySelectorAll('.nav-btn').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('.nav-btn,.view').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('view-' + btn.dataset.view).classList.add('active');
+  document.getElementById('pageHeading').textContent = btn.querySelector('.l span').textContent + ' — ShopFlow Pro';
+  document.querySelector('.sidebar').classList.remove('open');
+  renderAll();
+});
+
+function toggleLang(){
+  lang = lang === 'ar' ? 'en' : 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+  document.querySelectorAll('[data-ar]').forEach(el => el.textContent = el.dataset[lang]);
+}
+
+function openCartDrawer(){ document.getElementById('cartBackdrop').classList.add('open'); renderCart(); }
+function openProdDrawer(){ document.getElementById('prodBackdrop').classList.add('open'); }
+function closeDrawers(){ document.querySelectorAll('.backdrop').forEach(b => b.classList.remove('open')); }
+
+function renderOverview(){
+  const activeOrders = state.orders.filter(o => o.status !== 'RETURNED');
+  const rev = activeOrders.reduce((s,o) => s + o.total, 0);
+  const cogs = activeOrders.reduce((s,o) => s + o.cogs, 0);
+  const exp = state.expenses.reduce((s,e) => s + e.amount, 0);
+  const net = rev - cogs - exp;
+  const margin = rev ? Math.round((net / rev) * 100) : 0;
+
+  document.getElementById('ovKpis').innerHTML = [
+    ['إجمالي المبيعات (0% عمولة)', rev.toLocaleString() + ' EGP', '+18.4% مقارنة بالأسبوع الماضي', 'trending-up'],
+    ['صافي الربح الحقيقي', net.toLocaleString() + ' EGP', `هامش صافي ${margin}% بعد COGS والمصروفات`, 'wallet'],
+    ['الطلبات النشطة', activeOrders.length, `${state.orders.filter(o=>o.status==='NEW').length} جديد بانتظار التجهيز`, 'package'],
+    ['متوسط قيمة الطلب (AOV)', (activeOrders.length ? Math.round(rev/activeOrders.length) : 0).toLocaleString() + ' EGP', 'عائد مرتفع بدون عمولات وسطاء', 'award']
+  ].map(([l,v,s,ico]) => `<div class="kpi"><div class="kpi-top"><span>${l}</span><div class="kpi-ico"><i data-lucide="${ico}" style="width:16px;height:16px"></i></div></div><div class="kpi-val">${v}</div><div class="kpi-sub">${s}</div></div>`).join('');
+
+  const maxV = Math.max(...state.dailySeries.map(x => x.rev), 1);
+  document.getElementById('revChart').innerHTML = state.dailySeries.map(x => `
+    <div class="bar-col">
+      <div class="bars">
+        <div class="bar rev" style="height:${Math.max(12, Math.round((x.rev/maxV)*100))}%" title="إيرادات: ${x.rev.toLocaleString()} EGP"></div>
+        <div class="bar prof" style="height:${Math.max(10, Math.round((x.prof/maxV)*100))}%" title="صافي ربح: ${x.prof.toLocaleString()} EGP"></div>
+      </div>
+      <div class="bar-lbl">${x.d}</div>
+    </div>
+  `).join('');
+
+  const chs = ['Instagram','Facebook','TikTok','WhatsApp'];
+  document.getElementById('channelBars').innerHTML = chs.map(c => {
+    const val = activeOrders.filter(o => o.channel === c).reduce((s,o) => s + o.total, 0);
+    const pct = rev ? Math.round((val / rev) * 100) : 0;
+    return `<div style="margin-bottom:10px;font-size:12px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px"><b>${c}</b><span>${val.toLocaleString()} EGP (${pct}%)</span></div>
+      <div style="height:7px;background:var(--subtle);border-radius:99px;overflow:hidden"><div style="width:${Math.max(4,pct)}%;height:100%;background:linear-gradient(90deg,var(--forest),var(--brass))"></div></div>
+    </div>`;
+  }).join('');
+
+  const lows = state.products.filter(p => p.stock <= 5);
+  document.getElementById('sbLowPill').textContent = lows.length;
+  document.getElementById('ovAlerts').innerHTML = lows.map(p => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--subtle);font-size:12px">
+      <span><b>${p.name}</b> <span class="badge b-danger">متبقي ${p.stock}</span></span>
+      <button class="btn btn-sec btn-sm" onclick="restock('${p.id}')">+10 توريد</button>
+    </div>
+  `).join('') || '<span class="badge b-ok">كل المخزون في المستوى الآمن</span>';
+}
+
+function renderStore(){
+  const cats = ['الكل', ...new Set(state.products.map(p => p.cat))];
+  document.getElementById('catFilters').innerHTML = cats.map(c => `<button class="chip ${activeCat===c?'sel':''}" onclick="activeCat='${c}';renderStore()">${c}</button>`).join('');
+  const q = (document.getElementById('stSearch')?.value || '').toLowerCase();
+  document.getElementById('storeGrid').innerHTML = state.products
+    .filter(p => (activeCat === 'الكل' || p.cat === activeCat) && (!q || p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q)))
+    .map(p => {
+      const curSize = selectedSizes[p.id] || p.sizes[0];
+      return `<div class="p-card">
+        <div class="p-img"><img src="${p.img}" alt="${p.name}" loading="lazy" /><span class="p-tag">${p.cat} · ${p.stock} متاح</span></div>
+        <div class="p-body">
+          <div style="font-size:10px;color:var(--muted);font-weight:700">${p.sku}</div>
+          <h3 class="p-title">${p.name}</h3>
+          <div class="chips">${p.sizes.map(sz => `<span class="chip ${curSize===sz?'sel':''}" onclick="selectedSizes['${p.id}']='${sz}';renderStore()">${sz}</span>`).join('')}</div>
+          <div class="p-foot">
+            <div class="price">${p.price.toLocaleString()} <small style="font-size:11px;color:var(--muted)">EGP</small></div>
+            <button class="btn btn-primary btn-sm" ${p.stock<=0?'disabled':''} onclick="addToCart('${p.id}')"><i data-lucide="plus"></i> أضف للسلة</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+}
+
+function addToCart(id){
+  const p = state.products.find(x => x.id === id); if (!p || p.stock <= 0) return;
+  const sz = selectedSizes[p.id] || p.sizes[0];
+  const ex = cart.find(c => c.id === id && c.size === sz);
+  if (ex) ex.qty++; else cart.push({id:p.id, name:p.name, size:sz, price:p.price, cost:p.cost, qty:1});
+  renderCart();
+  toast(`تمت إضافة "${p.name}" (${sz}) للسلة`);
+}
+function applyCoupon(){
+  if (document.getElementById('couponIn').value.trim().toUpperCase() === 'NUVRA10') { discountPct = 10; toast('تم تطبيق كود خصم NUVRA10 (10%)'); }
+  else { discountPct = 0; toast('كود غير صحيح — جرّب NUVRA10'); }
+  renderCart();
+}
+function renderCart(){
+  const cnt = cart.reduce((s,c) => s + c.qty, 0);
+  ['sbCartPill','tbCartCnt','stCartCnt'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = cnt; });
+  document.getElementById('drawerCartItems').innerHTML = cart.map((c,i) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--subtle);font-size:12px">
+      <div><b>${c.name}</b><div style="color:var(--muted)">المقاس: ${c.size} × ${c.qty}</div></div>
+      <div style="display:flex;align-items:center;gap:8px"><b>${(c.price*c.qty).toLocaleString()} EGP</b><button class="btn btn-danger btn-sm" onclick="cart.splice(${i},1);renderCart()">✕</button></div>
+    </div>
+  `).join('') || '<p style="text-align:center;color:var(--muted);padding:24px 0;font-size:12px">السلة فارغة — اختر منتجاً من المتجر</p>';
+  const sub = cart.reduce((s,c) => s + c.price*c.qty, 0), disc = Math.round(sub*discountPct/100);
+  document.getElementById('drawerTotals').innerHTML = `المجموع: <b>${sub.toLocaleString()} EGP</b>${disc?`<br><span style="color:var(--ok)">خصم NUVRA10: -${disc.toLocaleString()} EGP</span>`:''}<br><span style="font-size:14px">الإجمالي: <b style="color:var(--forest)">${(sub-disc).toLocaleString()} EGP</b></span>`;
+}
+function checkoutOrder(e){
+  e.preventDefault(); if (!cart.length) return toast('أضف منتجاً للسلة أولاً');
+  const sub = cart.reduce((s,c) => s + c.price*c.qty, 0), disc = Math.round(sub*discountPct/100);
+  const cogs = cart.reduce((s,c) => s + c.cost*c.qty, 0);
+  cart.forEach(c => { const p = state.products.find(x => x.id === c.id); if (p) p.stock = Math.max(0, p.stock - c.qty); });
+  state.orders.unshift({
+    id:'NV-'+Date.now().toString().slice(-3), client:coName.value.trim(), phone:coPhone.value.trim(),
+    addr:coAddr.value.trim(), items:[...cart], total:sub-disc, cogs, pay:coPay.value, channel:coCh.value,
+    status:'NEW', date:new Date().toISOString().slice(0,10)
+  });
+  cart = []; discountPct = 0; save(); e.target.reset(); closeDrawers(); renderAll();
+  toast('تم تأكيد الطلب وخصم المخزون تلقائياً!');
+}
+
+function renderOrders(){
+  const stages = [['NEW','جديد','b-warn'],['PACKED','تم التغليف','b-brass'],['SHIPPED','مع شركة الشحن','b-forest'],['DELIVERED','تم التسليم','b-ok']];
+  document.getElementById('sbOrderPill').textContent = state.orders.filter(o=>o.status==='NEW').length;
+  document.getElementById('ordKpis').innerHTML = [
+    ['طلبات جديدة', state.orders.filter(o=>o.status==='NEW').length],
+    ['قيد الشحن', state.orders.filter(o=>o.status==='SHIPPED').length],
+    ['تم تسليمها', state.orders.filter(o=>o.status==='DELIVERED').length],
+    ['مرتجعات', state.orders.filter(o=>o.status==='RETURNED').length]
+  ].map(([l,v]) => `<div class="kpi"><div class="kpi-top"><span>${l}</span></div><div class="kpi-val">${v}</div></div>`).join('');
+
+  document.getElementById('ordPipe').innerHTML = stages.map(([st,lbl,bc]) => `
+    <div class="col">
+      <div class="col-h"><span>${lbl}</span><span class="badge ${bc}">${state.orders.filter(o=>o.status===st).length}</span></div>
+      ${state.orders.filter(o=>o.status===st).map(o => `
+        <div class="o-card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px"><b>${o.id} · ${o.client}</b><span class="badge b-brass">${o.channel}</span></div>
+          <div style="color:var(--muted);font-size:11px;margin-bottom:6px">${o.addr} · ${o.pay}</div>
+          <div style="font-weight:900;color:var(--forest);margin-bottom:8px">${o.total.toLocaleString()} EGP</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            ${st!=='DELIVERED'?`<button class="btn btn-primary btn-sm" onclick="advanceOrder('${o.id}')">المرحلة التالية</button>`:''}
+            <button class="btn btn-sec btn-sm" onclick="printWaybill('${o.id}')">بوليصة A6</button>
+            <button class="btn btn-danger btn-sm" onclick="returnOrder('${o.id}')">مرتجع</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+function advanceOrder(id){
+  const seq = ['NEW','PACKED','SHIPPED','DELIVERED'];
+  const o = state.orders.find(x => x.id === id); if (!o) return;
+  o.status = seq[Math.min(3, seq.indexOf(o.status) + 1)]; save(); renderAll();
+  toast(`تم تحديث الطلب ${id} إلى ${o.status}`);
+}
+function returnOrder(id){
+  const o = state.orders.find(x => x.id === id); if (!o || o.status === 'RETURNED') return;
+  o.status = 'RETURNED';
+  o.items.forEach(it => { const p = state.products.find(x => x.id === it.id); if (p) p.stock += it.qty; });
+  save(); renderAll();
+  toast(`تم تسجيل المرتجع ${id} وإعادة الكميات للمخزون تلقائياً`);
+}
+function printWaybill(id){
+  const o = state.orders.find(x => x.id === id); if (!o) return;
+  const w = window.open('','_blank','width=460,height=620');
+  w.document.write(`<html dir="rtl"><body style="font-family:system-ui;padding:20px;border:2px solid #0F2E26;margin:14px">
+    <div style="display:flex;justify-content:space-between;border-bottom:2px solid #C5A059;padding-bottom:10px">
+      <div><b style="font-size:18px;color:#0F2E26">NUVRA · ShopFlow Pro</b><br><small>بوليصة شحن A6</small></div>
+      <div style="font-size:20px;font-weight:900">${o.id}</div>
+    </div>
+    <p><b>المستلم:</b> ${o.client}<br><b>الهاتف:</b> ${o.phone}<br><b>العنوان:</b> ${o.addr}</p>
+    <p><b>المحتوى:</b> ${o.items.map(i=>`${i.name} (${i.size}) ×${i.qty}`).join('، ')}</p>
+    <div style="background:#0F2E26;color:#fff;padding:12px;text-align:center;font-size:18px;font-weight:800;margin:14px 0">التحصيل (${o.pay}): ${o.total.toLocaleString()} EGP</div>
+    <div style="text-align:center;font-family:monospace;letter-spacing:4px;font-size:14px">|||| ||| || ||||| ||| ${o.id} ||||</div>
+    <script>window.print();<\/script>
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("shop-flow");</script>
+</body></html>`);
+}
+
+function renderInventory(){
+  document.getElementById('invBody').innerHTML = state.products.map(p => {
+    const margin = Math.round(((p.price - p.cost) / p.price) * 100);
+    return `<tr>
+      <td style="display:flex;align-items:center;gap:10px"><img src="${p.img}" width="38" height="38" style="border-radius:8px;object-fit:cover" /><div><b>${p.name}</b><div style="font-size:10px;color:var(--muted)">${p.cat}</div></div></td>
+      <td><b>${p.sku}</b></td><td>${p.price.toLocaleString()} EGP</td><td>${p.cost.toLocaleString()} EGP</td>
+      <td><span class="badge b-ok">+${(p.price-p.cost).toLocaleString()} (${margin}%)</span></td>
+      <td><span class="badge ${p.stock<=5?'b-danger':'b-ok'}">${p.stock} قطعة</span></td>
+      <td><button class="btn btn-sec btn-sm" onclick="restock('${p.id}')">+10 توريد</button></td>
+    </tr>`;
+  }).join('');
+}
+function addProduct(e){
+  e.preventDefault();
+  state.products.unshift({
+    id:'P'+Date.now(), sku:npSku.value.trim(), name:npName.value.trim(), cat:npCat.value,
+    price:+npPrice.value, cost:+npCost.value, stock:+npStock.value,
+    sizes:npSizes.value.split(',').map(s=>s.trim()).filter(Boolean),
+    img:npImg.value.trim() || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80'
+  });
+  save(); e.target.reset(); closeDrawers(); renderAll(); toast('تم نشر المنتج الجديد بالمتجر بنجاح');
+}
+function restock(id){ const p = state.products.find(x => x.id === id); if (p) { p.stock += 10; save(); renderAll(); toast(`تم توريد +10 قطع لـ ${p.sku}`); } }
+
+function renderCustomers(){
+  const map = {};
+  state.orders.forEach(o => {
+    if (!map[o.phone]) map[o.phone] = {name:o.client, phone:o.phone, addr:o.addr, ch:o.channel, count:0, ltv:0};
+    if (o.status !== 'RETURNED') { map[o.phone].count++; map[o.phone].ltv += o.total; }
+  });
+  document.getElementById('custBody').innerHTML = Object.values(map).map(c => `
+    <tr>
+      <td><b>${c.name}</b></td><td>${c.phone}<div style="font-size:10px;color:var(--muted)">${c.addr}</div></td>
+      <td><span class="badge b-brass">${c.ch}</span></td><td><b>${c.count}</b></td>
+      <td style="font-weight:900;color:var(--forest)">${c.ltv.toLocaleString()} EGP</td>
+      <td><span class="badge ${c.ltv>=3000?'b-forest':'b-ok'}">${c.ltv>=3000?'VIP عميل':'عميل نشط'}</span></td>
+      <td><a class="btn btn-sec btn-sm" target="_blank" href="https://wa.me/${c.phone.replace(/\D/g,'')}?text=${encodeURIComponent('أهلاً '+c.name+'! شكراً لثقتك في متجرنا، إليك كود خصم NUVRA10 لطلبك القادم.')}">واتساب</a></td>
+    </tr>
+  `).join('');
+}
+
+function renderFinance(){
+  const active = state.orders.filter(o => o.status !== 'RETURNED');
+  const rev = active.reduce((s,o)=>s+o.total,0), cogs = active.reduce((s,o)=>s+o.cogs,0), exp = state.expenses.reduce((s,e)=>s+e.amount,0);
+  document.getElementById('finKpis').innerHTML = [
+    ['الإيرادات المحققة', rev.toLocaleString()+' EGP'],
+    ['تكلفة البضاعة (COGS)', cogs.toLocaleString()+' EGP'],
+    ['المصروفات التشغيلية', exp.toLocaleString()+' EGP'],
+    ['صافي الربح (Net Profit)', (rev-cogs-exp).toLocaleString()+' EGP']
+  ].map(([l,v])=>`<div class="kpi"><div class="kpi-top"><span>${l}</span></div><div class="kpi-val">${v}</div></div>`).join('');
+  document.getElementById('expList').innerHTML = state.expenses.map(e => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--subtle);font-size:12px"><div><b>${e.title}</b><div style="font-size:10px;color:var(--muted)">${e.cat} · ${e.date}</div></div><b style="color:var(--danger)">-${e.amount.toLocaleString()} EGP</b></div>`).join('');
+}
+function addExpense(e){
+  e.preventDefault();
+  state.expenses.unshift({id:'EX-'+Date.now(), title:exTitle.value.trim(), amount:+exAmt.value, cat:exCat.value, date:new Date().toISOString().slice(0,10)});
+  save(); e.target.reset(); renderAll(); toast('تم تسجيل المصروف وتحديث صافي الربح');
+}
+function exportCsv(){
+  const csv = 'OrderID,Date,Client,Channel,Status,Total,COGS,GrossProfit\n' + state.orders.map(o => [o.id,o.date,o.client,o.channel,o.status,o.total,o.cogs,o.total-o.cogs].join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download = 'nuvra-shopflow-accounting.csv'; a.click();
+  toast('تم تصدير تقرير المحاسبة CSV');
+}
+
+function renderSocial(){
+  document.getElementById('socProd').innerHTML = state.products.map(p => `<option value="${p.id}">${p.name} (${p.price.toLocaleString()} EGP)</option>`).join('');
+  genAd();
+  const rev = state.orders.filter(o=>o.status!=='RETURNED').reduce((s,o)=>s+o.total,0);
+  document.getElementById('savingsBox').innerHTML = `<div style="font-size:12px;color:var(--brass-light)">وفّرت على متجرك بفضل عمولة 0%</div><div style="font-size:28px;font-weight:900;margin:6px 0">${Math.round(rev*0.15).toLocaleString()} EGP</div><small style="color:#CFE0DA">مقارنة بعمولة 15% على المنصات والوسطاء</small>`;
+}
+function genAd(){
+  const p = state.products.find(x => x.id === socProd.value) || state.products[0]; if (!p) return;
+  socText.value = `✨ وصل حديثاً: ${p.name}\n✅ المقاسات المتاحة: ${p.sizes.join(' / ')}\n💎 السعر: ${p.price.toLocaleString()} جنيه فقط (استخدم كود NUVRA10 لخصم 10% إضافي)\n🚚 شحن سريع لكل المحافظات والدفع عند الاستلام أو InstaPay\n🔗 اطلب الآن مباشرة:\nhttps://nuvra-smart.vercel.app/shop-flow/`;
+}
+function copyAd(){ navigator.clipboard.writeText(socText.value); toast('تم نسخ نص الإعلان بنجاح'); }
+function shareAdWa(){ window.open('https://wa.me/?text=' + encodeURIComponent(socText.value), '_blank'); }
+
+function renderAll(){ renderOverview(); renderStore(); renderCart(); renderOrders(); renderInventory(); renderCustomers(); renderFinance(); renderSocial(); lucide.createIcons(); }
+renderAll();
+</script>
+
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("shop-flow");</script>
+</body>
+</html>

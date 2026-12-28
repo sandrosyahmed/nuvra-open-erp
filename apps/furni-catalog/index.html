@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FurniCatalog Pro by Nuvra — Smart Solutions — Furniture Showroom, Factory Production & Deposits OS</title>
+  <style>
+    :root{--bg:#060910;--panel:#0d1321;--card:#11192c;--border:#1e2b45;--text:#f1f5f9;--muted:#94a3b8;--accent:#10b981;--warn:#f59e0b;--blue:#3b82f6}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    header{position:sticky;top:0;z-index:40;background:rgba(6,9,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#d97706,#10b981);display:grid;place-items:center;font-weight:900;color:#fff}
+    .brand h1{margin:0;font-size:16px}.brand small{color:var(--muted);font-size:11px;display:block}
+    .role-bar{display:flex;flex-wrap:wrap;gap:6px;background:var(--panel);padding:5px;border-radius:12px;border:1px solid var(--border)}
+    .role-btn{border:0;background:transparent;color:var(--muted);padding:8px 13px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer}
+    .role-btn.active{background:linear-gradient(135deg,#d97706,#10b981);color:#fff}
+    .btn{padding:8px 13px;border-radius:9px;border:0;font-weight:700;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+    .btn-primary{background:linear-gradient(135deg,#10b981,#06b6d4);color:#022c22}.btn-sec{background:var(--card);color:#fff;border:1px solid var(--border)}.btn-sm{padding:5px 9px;font-size:11px;border-radius:7px}
+    main{max-width:1360px;margin:0 auto;padding:18px 20px 60px}.view{display:none}.view.active{display:block}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px}.kpi .v{font-size:22px;font-weight:800;margin-top:4px}.kpi .l{font-size:11px;color:var(--muted)}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px}
+    .card h2{margin:0 0 12px;font-size:15px}
+    .pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+    .col{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px}
+    .job{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;font-size:12px}
+    .badge{font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px}.b-green{background:rgba(16,185,129,.18);color:#34d399}.b-amber{background:rgba(245,158,11,.18);color:#fbbf24}
+    input,select{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:#fff;font-size:12px;font-family:inherit}
+    label{display:block;font-size:11px;color:var(--muted);margin:8px 0 4px;font-weight:700}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:start}
+  </style>
+  <link rel="stylesheet" href="../nuvra-theme.css" />
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo"><img src="../nuvra-official-icon.png" width="34" height="34" style="border-radius:7px;display:block" alt="Nuvra" /></div><div><h1>FurniCatalog Pro — Furniture Showroom &amp; Factory Production OS</h1><small>Custom Order Specs (Wood/Fabric/Size) · Factory Line (Carpentry→Upholstery→QC→Delivery) · Deposits Ledger</small></div></div>
+  <div class="role-bar">
+    <button class="role-btn active" data-view="factory">🏭 خط الإنتاج بالمصنع</button>
+    <button class="role-btn" data-view="showroom">🛋️ تفصيل طلب معرض جديد</button>
+    <button class="role-btn" data-view="accountant">💰 العربون والمتبقي عند التسليم</button>
+  </div>
+  <a class="btn btn-sec btn-sm" href="https://nuvra-smart.vercel.app/">← Nuvra</a>
+</header>
+<main>
+  <section id="view-factory" class="view active">
+    <div class="kpi-grid" id="fKpis"></div>
+    <div class="pipe" id="fPipe"></div>
+  </section>
+
+  <section id="view-showroom" class="view">
+    <div class="card" style="max-width:660px;margin:0 auto">
+      <h2>🛋️ تسجيل أمر تشغيل وتفصيل أثاث (Custom Order Spec)</h2>
+      <form onsubmit="addOrder(event)">
+        <div class="row"><div><label>اسم العميل</label><input id="foClient" required placeholder="مثال: أ. حازم فريد" /></div><div><label>رقم الواتساب</label><input id="foPhone" required placeholder="2010xxxxxxxx" /></div></div>
+        <div class="row"><div><label>القطعة / الغرفة</label><input id="foItem" required value="ركنة حرف L مودرن 320×240 سم" /></div><div><label>الخشب والقماش</label><input id="foSpec" value="زان أحمر روماني · كتان بيج فاتح" /></div></div>
+        <div class="row"><div><label>إجمالي العقد (EGP)</label><input id="foTotal" type="number" value="42000" /></div><div><label>العربون المدفوع (50%)</label><input id="foDep" type="number" value="21000" /></div></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;justify-content:center">🚀 إرسال أمر التشغيل لخط النجارة بالمصنع</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="view-accountant" class="view">
+    <div class="card">
+      <h2>💰 سجل عقود المعرض (العربون والمتبقي عند التسليم)</h2>
+      <table><thead><tr><th>رقم الأمر</th><th>العميل</th><th>القطعة والمواصفات</th><th>المرحلة</th><th>الإجمالي</th><th>العربون</th><th>المتبقي</th><th>عقد PDF</th></tr></thead><tbody id="foBody"></tbody></table>
+    </div>
+  </section>
+</main>
+<script>
+const KEY='axion_furni_pro_v2';
+const STAGES=['CARPENTRY','PAINTING','UPHOLSTERY','QC','DELIVERED'];
+const SEED={
+  jobs:[
+    {id:'FN-101',client:'م. أحمد سمير',phone:'201001122334',item:'غرفة نوم ماستر مودرن',spec:'زان أحمر · دهان دوكو أوف وايت',total:68000,dep:35000,stage:'UPHOLSTERY'},
+    {id:'FN-102',client:'أ. رانيا عادل',phone:'201122334455',item:'سفرة 8 كراسي + بوفيه',spec:'خشب أرو طبيعي · قطيفة زيتي',total:54000,dep:27000,stage:'CARPENTRY'},
+    {id:'FN-103',client:'د. محمود شوقي',phone:'201299887766',item:'أنتريه نيو كلاسيك',spec:'زان · كتان رمادي',total:46000,dep:46000,stage:'DELIVERED'}
+  ]
+};
+let state = JSON.parse(localStorage.getItem(KEY) || JSON.stringify(SEED));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+
+document.querySelectorAll('.role-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.role-btn,.view').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); document.getElementById('view-'+b.dataset.view).classList.add('active'); renderAll();
+});
+
+function renderFactory(){
+  const tot=state.jobs.reduce((s,j)=>s+j.total,0), dep=state.jobs.reduce((s,j)=>s+j.dep,0);
+  fKpis.innerHTML=[['أوامر تشغيل نشطة',state.jobs.filter(j=>j.stage!=='DELIVERED').length,'#fbbf24'],['إجمالي العقود',tot.toLocaleString()+' EGP','#60a5fa'],['العربون المحصل',dep.toLocaleString()+' EGP','#34d399'],['متبقي عند التسليم',(tot-dep).toLocaleString()+' EGP','#f87171']].map(([l,v,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v" style="color:${c}">${v}</div></div>`).join('');
+  fPipe.innerHTML = STAGES.map(st=>`
+    <div class="col">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>${st}</b><span class="badge b-amber">${state.jobs.filter(j=>j.stage===st).length}</span></div>
+      ${state.jobs.filter(j=>j.stage===st).map(j=>`
+        <div class="job">
+          <b>${j.id} — ${j.client}</b>
+          <div style="color:var(--accent);margin:3px 0">${j.item}</div>
+          <div style="color:var(--muted);font-size:11px;margin-bottom:6px">${j.spec}</div>
+          ${st!=='DELIVERED'?`<button class="btn btn-primary btn-sm" onclick="nextJob('${j.id}')">المرحلة التالية ←</button>`:'<span class="badge b-green">✓ تم التسليم</span>'}
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+function nextJob(id){ const j=state.jobs.find(x=>x.id===id); if(j){j.stage=STAGES[Math.min(4,STAGES.indexOf(j.stage)+1)]; save(); renderAll();} }
+function addOrder(e){ e.preventDefault(); state.jobs.unshift({id:'FN-'+Date.now().toString().slice(-3),client:foClient.value.trim(),phone:foPhone.value.trim(),item:foItem.value.trim(),spec:foSpec.value.trim(),total:+foTotal.value||0,dep:+foDep.value||0,stage:'CARPENTRY'}); save(); e.target.reset(); renderAll(); alert('✅ تم إرسال أمر التشغيل لخط النجارة!'); }
+function renderAcc(){
+  foBody.innerHTML = state.jobs.map(j=>`<tr><td><b>${j.id}</b></td><td>${j.client}</td><td>${j.item}<br><small style="color:var(--muted)">${j.spec}</small></td><td><span class="badge b-amber">${j.stage}</span></td><td>${j.total.toLocaleString()}</td><td style="color:#34d399">${j.dep.toLocaleString()}</td><td style="color:#fbbf24">${(j.total-j.dep).toLocaleString()}</td><td><button class="btn btn-sec btn-sm" onclick="printContract('${j.id}')">🖨️ PDF</button></td></tr>`).join('');
+}
+function printContract(id){
+  const j=state.jobs.find(x=>x.id===id); if(!j) return;
+  const w=window.open('','_blank','width=600,height=640');
+  w.document.write(`<html dir="rtl"><body style="font-family:system-ui;padding:28px"><h2>FurniCatalog Pro — عقد تصنيع وتسليم (${j.id})</h2><p><b>العميل:</b> ${j.client} | <b>القطعة:</b> ${j.item}</p><p><b>المواصفات:</b> ${j.spec}</p><p><b>الإجمالي:</b> ${j.total} EGP | <b>العربون:</b> ${j.dep} EGP | <b>المتبقي عند التسليم:</b> ${j.total-j.dep} EGP</p><script>window.print();<\/script>
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("furni-catalog");</script>
+</body></html>`);
+}
+function renderAll(){ renderFactory(); renderAcc(); }
+renderAll();
+</script>
+
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("furni-catalog");</script>
+</body>
+</html>

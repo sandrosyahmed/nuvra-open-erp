@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BuildQuote Pro by Nuvra — Smart Solutions — Interior Design, Site Milestones & BOQ Accounting OS</title>
+  <style>
+    :root{--bg:#060910;--panel:#0d1321;--card:#11192c;--border:#1e2b45;--text:#f1f5f9;--muted:#94a3b8;--accent:#10b981;--accent2:#f59e0b;--blue:#3b82f6;--danger:#ef4444}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    header{position:sticky;top:0;z-index:40;background:rgba(6,9,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#10b981);display:grid;place-items:center;font-weight:900;color:#022c22}
+    .brand h1{margin:0;font-size:16px}.brand small{color:var(--muted);font-size:11px;display:block}
+    .role-bar{display:flex;flex-wrap:wrap;gap:6px;background:var(--panel);padding:5px;border-radius:12px;border:1px solid var(--border)}
+    .role-btn{border:0;background:transparent;color:var(--muted);padding:8px 13px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer}
+    .role-btn.active{background:linear-gradient(135deg,#f59e0b,#10b981);color:#022c22}
+    .btn{padding:8px 13px;border-radius:9px;border:0;font-weight:700;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+    .btn-primary{background:linear-gradient(135deg,#10b981,#06b6d4);color:#022c22}.btn-sec{background:var(--card);color:#fff;border:1px solid var(--border)}.btn-sm{padding:5px 9px;font-size:11px;border-radius:7px}
+    main{max-width:1360px;margin:0 auto;padding:18px 20px 60px}.view{display:none}.view.active{display:block}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px}.kpi .v{font-size:22px;font-weight:800;margin-top:4px}.kpi .l{font-size:11px;color:var(--muted)}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px}
+    .card h2{margin:0 0 12px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+    .grid-eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+    .progress{background:#1e293b;border-radius:99px;height:10px;overflow:hidden;margin:8px 0}.fill{height:100%;background:linear-gradient(90deg,#f59e0b,#10b981)}
+    .ms-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px}
+    .badge{font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px}.b-green{background:rgba(16,185,129,.18);color:#34d399}.b-amber{background:rgba(245,158,11,.18);color:#fbbf24}.b-blue{background:rgba(59,130,246,.18);color:#60a5fa}
+    input,select,textarea{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:#fff;font-size:12px;font-family:inherit}
+    label{display:block;font-size:11px;color:var(--muted);margin:8px 0 4px;font-weight:700}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:start}
+  </style>
+  <link rel="stylesheet" href="../nuvra-theme.css" />
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo"><img src="../nuvra-official-icon.png" width="34" height="34" style="border-radius:7px;display:block" alt="Nuvra" /></div><div><h1>BuildQuote Pro — Interior Design, Site Engineer &amp; BOQ OS</h1><small>Site Milestones · Client BOQ / m² Estimator · Contractor Cost vs. Payments · Portfolio Social Hub</small></div></div>
+  <div class="role-bar">
+    <button class="role-btn active" data-view="engineer">👷 مهندس الموقع والمراحل</button>
+    <button class="role-btn" data-view="boq">📐 حاسبة المقايسة (BOQ / m²)</button>
+    <button class="role-btn" data-view="accountant">💰 مستخلصات ومصروفات الموقع</button>
+    <button class="role-btn" data-view="social">📣 معرض الأعمال والسوشيال</button>
+  </div>
+  <a class="btn btn-sec btn-sm" href="https://nuvra-smart.vercel.app/">← Nuvra</a>
+</header>
+<main>
+  <section id="view-engineer" class="view active">
+    <div class="kpi-grid" id="engKpis"></div>
+    <div class="grid-eq" id="projGrid"></div>
+  </section>
+
+  <section id="view-boq" class="view">
+    <div class="card" style="max-width:680px;margin:0 auto">
+      <h2>📐 حاسبة تكلفة التشطيب الفورية بالمتر (BOQ Estimator)</h2>
+      <div class="row">
+        <div><label>اسم العميل / المشروع</label><input id="bqName" placeholder="فيلا م. كريم — التجمع الخامس" value="شقة م. عمر — الشيخ زايد" /></div>
+        <div><label>المساحة بالمتر المربع (m²)</label><input id="bqArea" type="number" value="180" oninput="calcBoq()" /></div>
+      </div>
+      <div class="row">
+        <div><label>باقة التشطيب</label><select id="bqTier" onchange="calcBoq()"><option value="4500">اقتصادي (4,500 EGP/م²)</option><option value="7200" selected>سوبر لوكس (7,200 EGP/م²)</option><option value="11500">ألترا لوكس VIP (11,500 EGP/م²)</option></select></div>
+        <div><label>رقم الواتساب</label><input id="bqPhone" placeholder="2010xxxxxxxx" value="201009988776" /></div>
+      </div>
+      <div id="bqResult" style="background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:16px;margin:14px 0;text-align:center"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="createProjectFromBoq()">🚀 فتح مشروع جديد وإرساله لمهندس الموقع</button>
+        <button class="btn btn-sec" onclick="printBoq()">🖨️ طباعة مقايسة BOQ PDF</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-accountant" class="view">
+    <div class="kpi-grid" id="bqAccKpis"></div>
+    <div class="grid-eq">
+      <div class="card">
+        <h2>➕ تسجيل دفعة عميل أو مصروف مقاول/خامات</h2>
+        <form onsubmit="addSiteTx(event)">
+          <div class="row">
+            <div><label>المشروع</label><select id="txProj"></select></div>
+            <div><label>النوع</label><select id="txType"><option value="PAYMENT">💰 دفعة من العميل</option><option value="COST">🧱 مصروف خامات / مقاول</option></select></div>
+          </div>
+          <label>البيان</label><input id="txDesc" required placeholder="مثال: توريد سيراميك كليوباترا / دفعة سباكة وكهرباء" />
+          <label>المبلغ (EGP)</label><input id="txAmt" type="number" required value="45000" />
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;justify-content:center">💾 حفظ في حسابات المشروع</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>📊 سجل الدفعات والمصروفات</h2>
+        <table><thead><tr><th>المشروع</th><th>النوع</th><th>البيان</th><th>المبلغ</th></tr></thead><tbody id="txBody"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-social" class="view">
+    <div class="card">
+      <h2>📣 نشر تحديثات الموقع كـ Portfolio يجيب عملاء جدد من فيسبوك وإنستجرام</h2>
+      <textarea id="bqPromo" style="min-height:110px">🏗️ شوف مراحل تنفيذ أحدث مشاريعنا في التجمع الخامس — تشطيب ألترا لوكس تسليم مفتاح بجدول زمني ومقايسة واضحة!\n📐 احسب تكلفة تشطيب شقتك أو فيلتك في 10 ثواني من الحاسبة التفاعلية:\nhttps://nuvra-smart.vercel.app/build-quote/</textarea>
+      <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="navigator.clipboard.writeText(bqPromo.value);alert('✅ تم النسخ!')">📋 نسخ البوست</button>
+    </div>
+  </section>
+</main>
+<script>
+const KEY='axion_buildquote_pro_v2';
+const SEED={
+  projects:[
+    {id:'PRJ-1',name:'فيلا م. طارق — مدينتي',area:260,budget:1872000,paid:1100000,cost:740000,milestones:[
+      {name:'1. التكسير والمباني',done:true},{name:'2. تأسيس السباكة والكهرباء (MEP)',done:true},{name:'3. المحارة والجبسمبورد',done:true},{name:'4. السيراميك والبورسلين',done:false},{name:'5. الدهانات والتسليم النهائي',done:false}
+    ]},
+    {id:'PRJ-2',name:'مكتب شركة أفق — التجمع الخامس',area:140,budget:1008000,paid:600000,cost:380000,milestones:[
+      {name:'1. التصميم 3D والمقايسة',done:true},{name:'2. التكييف والكهرباء',done:true},{name:'3. القواطيع الزجاجية والجبس',done:false},{name:'4. الإضاءة والتسليم',done:false}
+    ]}
+  ],
+  txs:[{proj:'فيلا م. طارق — مدينتي',type:'PAYMENT',desc:'دفعة مرحلة السباكة والكهرباء',amt:400000},{proj:'فيلا م. طارق — مدينتي',type:'COST',desc:'خامات سلك السويدي ومواسير BR',amt:165000}]
+};
+let state = JSON.parse(localStorage.getItem(KEY) || JSON.stringify(SEED));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+
+document.querySelectorAll('.role-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.role-btn,.view').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); document.getElementById('view-'+b.dataset.view).classList.add('active'); renderAll();
+});
+
+function renderEng(){
+  const totB=state.projects.reduce((s,p)=>s+p.budget,0), totP=state.projects.reduce((s,p)=>s+p.paid,0), totC=state.projects.reduce((s,p)=>s+p.cost,0);
+  engKpis.innerHTML=[
+    ['مشاريع جارية الآن',state.projects.length,'#60a5fa'],
+    ['إجمالي العقود (BOQ)',totB.toLocaleString()+' EGP','#34d399'],
+    ['إجمالي الدفعات المحصلة',totP.toLocaleString()+' EGP','#10b981'],
+    ['هامش الربح الحالي',(totP-totC).toLocaleString()+' EGP','#fbbf24']
+  ].map(([l,v,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v" style="color:${c}">${v}</div></div>`).join('');
+
+  projGrid.innerHTML = state.projects.map(p=>{
+    const done=p.milestones.filter(m=>m.done).length, pct=Math.round((done/p.milestones.length)*100);
+    return `<div class="card">
+      <h2><span>🏗️ ${p.name} (${p.area} م²)</span><span class="badge b-green">${pct}% منجز</span></h2>
+      <div class="progress"><div class="fill" style="width:${pct}%"></div></div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:10px">العقد: <b>${p.budget.toLocaleString()}</b> · المحصل: <b style="color:#34d399">${p.paid.toLocaleString()}</b> · المصروفات: <b style="color:#f87171">${p.cost.toLocaleString()}</b></div>
+      ${p.milestones.map((m,i)=>`<div class="ms-row"><span style="${m.done?'text-decoration:line-through;color:var(--muted)':''}">${m.name}</span><button class="btn btn-sm ${m.done?'btn-sec':'btn-primary'}" onclick="toggleMs('${p.id}',${i})">${m.done?'✅ مكتمل':'تأكيد الإنجاز'}</button></div>`).join('')}
+    </div>`;
+  }).join('');
+}
+function toggleMs(pid,idx){ const p=state.projects.find(x=>x.id===pid); if(p){p.milestones[idx].done=!p.milestones[idx].done; save(); renderAll();} }
+
+function calcBoq(){
+  const area=+bqArea.value||0, rate=+bqTier.value||0, total=area*rate;
+  bqResult.innerHTML=`<div style="font-size:12px;color:var(--muted)">التكلفة التقديرية الشاملة (تصميم + خامات + إشراف هندسي)</div><div style="font-size:28px;font-weight:900;color:var(--accent);margin:6px 0">${total.toLocaleString()} EGP</div><div style="font-size:11px;color:var(--muted)">الدفعة الأولى (30%): ${Math.round(total*0.3).toLocaleString()} EGP · المدة المتوقعة: 60–75 يوم</div>`;
+}
+function createProjectFromBoq(){
+  const area=+bqArea.value||100, budget=area*(+bqTier.value||7200);
+  state.projects.unshift({id:'PRJ-'+Date.now().toString().slice(-3),name:bqName.value.trim(),area,budget,paid:Math.round(budget*0.3),cost:0,milestones:[{name:'1. الرفع المساحي والتصميم 3D',done:true},{name:'2. التكسير وتأسيس MEP',done:false},{name:'3. المحارة والجبسمبورد',done:false},{name:'4. الأرضيات والدهانات',done:false},{name:'5. التسليم النهائي',done:false}]});
+  save(); renderAll(); alert('✅ تم فتح المشروع وإرساله لمهندس الموقع!');
+}
+function printBoq(){
+  const total=(+bqArea.value||0)*(+bqTier.value||0);
+  const w=window.open('','_blank','width=620,height=640');
+  w.document.write(`<html dir="rtl"><body style="font-family:system-ui;padding:28px"><h2>BuildQuote Pro — عرض سعر ومقايسة تشطيب (BOQ)</h2><p><b>المشروع:</b> ${bqName.value} | <b>المساحة:</b> ${bqArea.value} م²</p><p><b>إجمالي المقايسة:</b> ${total.toLocaleString()} EGP</p><script>window.print();<\/script>
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("build-quote");</script>
+</body></html>`);
+}
+
+function renderAcc(){
+  txProj.innerHTML = state.projects.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+  const paid=state.projects.reduce((s,p)=>s+p.paid,0), cost=state.projects.reduce((s,p)=>s+p.cost,0);
+  bqAccKpis.innerHTML=[['إجمالي دفعات العملاء',paid.toLocaleString()+' EGP','#34d399'],['إجمالي مصروفات المواقع',cost.toLocaleString()+' EGP','#f87171'],['صافي السيولة',(paid-cost).toLocaleString()+' EGP','#10b981']].map(([l,v,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v" style="color:${c}">${v}</div></div>`).join('');
+  txBody.innerHTML = state.txs.map(t=>`<tr><td>${t.proj}</td><td><span class="badge ${t.type==='PAYMENT'?'b-green':'b-amber'}">${t.type==='PAYMENT'?'دفعة عميل':'مصروف'}</span></td><td>${t.desc}</td><td><b>${t.amt.toLocaleString()} EGP</b></td></tr>`).join('');
+}
+function addSiteTx(e){
+  e.preventDefault(); const p=state.projects.find(x=>x.id===txProj.value); if(!p) return;
+  const amt=+txAmt.value||0;
+  if(txType.value==='PAYMENT') p.paid+=amt; else p.cost+=amt;
+  state.txs.unshift({proj:p.name,type:txType.value,desc:txDesc.value.trim(),amt});
+  save(); e.target.reset(); renderAll();
+}
+function renderAll(){ renderEng(); calcBoq(); renderAcc(); }
+renderAll();
+</script>
+
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("build-quote");</script>
+</body>
+</html>

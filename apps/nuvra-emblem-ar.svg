@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <defs>
+    <linearGradient id="brass" x1="50" y1="40" x2="190" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DFC07A"/>
+      <stop offset="50%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#A6823E"/>
+    </linearGradient>
+  </defs>
+  <!-- Exact EMEA Interlocking Geometric Frame (Square + Chamfered Octagon) -->
+  <rect x="38" y="38" width="164" height="164" stroke="#0F2E26" stroke-width="5.5"/>
+  <polygon points="82,22 158,22 218,82 218,158 158,218 82,218 22,158 22,82" stroke="#0F2E26" stroke-width="5.5"/>
+
+  <!-- Authentic Ruq'ah (خط الرقعة) Calligraphic Noon (ن) — Tapered Reed-Pen Stroke -->
+  <path d="M161 98
+           C166 105, 169 116, 166 131
+           C162 151, 146 168, 121 171
+           C98 174, 80 163, 74 146
+           C70 135, 72 121, 79 112
+           C82 108, 86 109, 85 114
+           C82 123, 82 133, 87 142
+           C94 154, 108 159, 124 156
+           C142 153, 154 140, 155 123
+           C156 113, 153 106, 149 101
+           C147 98, 156 93, 161 98 Z"
+        fill="url(#brass)"/>
+
+  <!-- 4-Point Guiding Star replacing the Ruq'ah Noon Dot (نور / Clarity) -->
+  <path d="M122 72 C124 91 130 98 148 101 C130 104 124 111 122 130 C120 111 114 104 96 101 C114 98 120 91 122 72 Z" fill="url(#brass)"/>
+</svg>

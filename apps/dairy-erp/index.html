@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nuvra Dairy ERP — نظام مصانع الأجبان والألبان ومبيعات السيارات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root{
+      --ivory:#FBF9F5; --surface:#FFFFFF; --subtle:#F4EFE6; --border:#E5DEC9;
+      --forest:#0F2E26; --forest-2:#174237; --brass:#C5A059; --brass-light:#E3C788;
+      --ink:#10231E; --muted:#5A6D66; --ok:#0F766E; --warn:#B45309; --danger:#B91C1C;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--ivory);color:var(--ink);font-family:'Cairo','Inter',system-ui,sans-serif;min-height:100vh;display:flex;overflow-x:hidden}
+    body.sb-open{overflow:hidden}
+
+    /* Clean Z-Index Layer Stack:
+       Base content: 1 | Topbar: 40 | Desktop Sidebar: 50 |
+       Mobile Backdrop: 900 | Mobile Drawer Sidebar: 950 |
+       Account/PIN Modal: 1100 | Toasts: 1200 */
+
+    .sb-backdrop{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(15,46,38,.58);
+      backdrop-filter:blur(4px);
+      z-index:900;
+      opacity:0;
+      transition:opacity .22s ease;
+    }
+    .sb-backdrop.open{display:block;opacity:1}
+
+    .sidebar{
+      width:280px;
+      flex-shrink:0;
+      background:var(--forest);
+      color:var(--ivory);
+      display:flex;
+      flex-direction:column;
+      border-inline-end:2px solid var(--brass);
+      position:sticky;
+      top:0;
+      height:100vh;
+      z-index:50;
+    }
+    .sb-head{
+      padding:16px 16px 14px;
+      border-bottom:1px solid rgba(197,160,89,.25);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .sb-brand-wrap{display:flex;align-items:center;gap:11px;min-width:0}
+    .sb-head img{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--brass);flex-shrink:0}
+    .sb-brand{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;letter-spacing:.12em;line-height:1.1}
+    .sb-sub{font-size:10px;color:var(--brass-light);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:155px}
+    .sb-close{
+      display:none;
+      width:34px;height:34px;border-radius:9px;
+      border:1px solid rgba(197,160,89,.45);
+      background:rgba(255,255,255,.08);
+      color:var(--ivory);
+      align-items:center;justify-content:center;
+      cursor:pointer;flex-shrink:0;
+    }
+    .sb-close:hover{background:rgba(197,160,89,.25);color:#fff}
+
+    .pilot-tag{margin:10px 14px 0;background:rgba(197,160,89,.18);border:1px solid var(--brass);color:var(--brass-light);border-radius:10px;padding:7px 10px;font-size:11px;font-weight:800;text-align:center}
+    .acct-card{
+      margin:10px 14px 4px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(197,160,89,.32);
+      border-radius:11px;
+      padding:10px 12px;
+      font-size:11px;
+    }
+    .acct-card .acct-name{font-weight:800;color:#fff;font-size:12px;margin-bottom:2px}
+    .acct-card .acct-meta{color:#B8CFC7;display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}
+    .acct-card button{width:100%;justify-content:center}
+
+    .sb-nav{padding:10px 12px;flex:1;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+    .nav-btn{width:100%;border:0;background:transparent;color:#CFE0DA;padding:10px 12px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;text-align:start;transition:background .15s}
+    .nav-btn .l{display:flex;align-items:center;gap:10px}.nav-btn svg{width:17px;height:17px;flex-shrink:0}
+    .nav-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+    .nav-btn.active{background:linear-gradient(135deg,var(--brass-light),var(--brass));color:var(--forest)}
+    .nav-btn.locked{opacity:.45;cursor:not-allowed}
+    .sb-foot{padding:12px 16px;border-top:1px solid rgba(197,160,89,.2);font-size:11px;color:#A8C2B9;display:flex;justify-content:space-between;align-items:center}
+
+    .main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative;z-index:1}
+    .topbar{
+      position:sticky;top:0;z-index:40;
+      background:rgba(251,249,245,.96);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+      padding:12px 20px;
+      display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    }
+    .topbar h1{margin:0;font-size:16px;font-weight:900;color:var(--forest)}
+    .topbar small{font-size:11px;color:var(--muted);display:block}
+    .topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+    .content{padding:18px 20px 96px;max-width:1380px;width:100%;margin:0 auto}
+    .view{display:none}.view.active{display:block}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin-bottom:18px}
+    .kpi{background:#fff;border:1px solid var(--border);border-inline-start:4px solid var(--brass);border-radius:14px;padding:14px 15px}
+    .kpi small{font-size:11px;color:var(--muted);font-weight:700}.kpi b{font-size:22px;color:var(--forest);display:block;margin-top:5px}
+    .card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px}
+    .card-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+    .card-h h2{margin:0;font-size:15px;font-weight:800;color:var(--forest);display:flex;align-items:center;gap:8px}
+    .grid-eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+    .btn{padding:8px 14px;border-radius:10px;border:0;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:transform .12s,opacity .12s}
+    .btn:active{transform:scale(.98)}
+    .btn svg{width:15px;height:15px}
+    .btn-primary{background:var(--forest);color:var(--ivory);border:1px solid var(--brass)}
+    .btn-brass{background:linear-gradient(135deg,var(--brass-light),var(--brass));color:var(--forest)}
+    .btn-sec{background:#fff;color:var(--forest);border:1px solid var(--border)}
+    .btn-danger{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}
+    .btn-sm{padding:6px 10px;font-size:11px;border-radius:8px}
+    .badge{font-size:10px;font-weight:800;padding:3px 9px;border-radius:99px;display:inline-block}
+    .b-ok{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}
+    .b-warn{background:#FFFBEB;color:#92400E;border:1px solid #FDE68A}
+    .b-danger{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA}
+    .b-forest{background:var(--forest);color:var(--brass-light)}
+    label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin:8px 0 4px}
+    input,select{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--border);background:var(--ivory);color:var(--ink);font-family:inherit;font-size:12px}
+    input:focus,select:focus{outline:2px solid rgba(197,160,89,.45);border-color:var(--brass)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    table{width:100%;border-collapse:collapse;font-size:12px}
+    th,td{padding:10px 8px;border-bottom:1px solid var(--subtle);text-align:start}
+    th{background:var(--ivory);color:var(--muted);font-size:11px}
+
+    /* Account Connection & PIN Login Modal */
+    .modal-overlay{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(15,46,38,.72);
+      backdrop-filter:blur(6px);
+      z-index:1100;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+    }
+    .modal-overlay.open{display:flex}
+    .modal-card{
+      background:var(--ivory);
+      border:2px solid var(--brass);
+      border-radius:18px;
+      width:100%;
+      max-width:460px;
+      max-height:92vh;
+      overflow-y:auto;
+      box-shadow:0 24px 60px rgba(0,0,0,.35);
+      padding:22px;
+      position:relative;
+    }
+    .modal-close{
+      position:absolute;
+      top:14px;
+      inset-inline-end:14px;
+      width:32px;height:32px;border-radius:8px;
+      border:1px solid var(--border);
+      background:#fff;color:var(--forest);
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;
+    }
+    .modal-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+    .modal-brand img{width:46px;height:46px;border-radius:12px;border:2px solid var(--brass)}
+    .pin-hint{background:#fff;border:1px dashed var(--brass);border-radius:10px;padding:10px 12px;font-size:11px;color:var(--forest);margin:10px 0 14px;line-height:1.7}
+    .err-msg{color:var(--danger);font-size:12px;font-weight:700;margin-top:8px;display:none}
+
+    .toasts{position:fixed;bottom:74px;inset-inline-end:18px;z-index:1200;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+    .toast{background:var(--forest);color:var(--ivory);border:1px solid var(--brass);padding:10px 16px;border-radius:11px;font-size:12px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+
+    .mob-btn{display:none}
+    @media(max-width:960px){
+      .mob-btn{display:inline-flex}
+      .sb-close{display:inline-flex}
+      .sidebar{
+        position:fixed;
+        inset-block:0;
+        inset-inline-start:0;
+        width:min(300px,86vw);
+        z-index:950;
+        transform:translateX(105%);
+        transition:transform .24s cubic-bezier(.22,1,.36,1);
+        box-shadow:-12px 0 36px rgba(0,0,0,.35);
+      }
+      .sidebar.open{transform:translateX(0)}
+      .row,.row-3{grid-template-columns:1fr}
+      .topbar{padding:10px 14px}
+      .content{padding:14px 14px 96px}
+    }
+  </style>
+</head>
+<body>
+
+<div class="sb-backdrop" id="sbBackdrop" onclick="closeSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-head">
+    <div class="sb-brand-wrap">
+      <img src="../nuvra-official-icon.png" alt="Nuvra" />
+      <div>
+        <div class="sb-brand">NUVRA</div>
+        <div class="sb-sub" id="sbFactoryName">نظام مصانع الأجبان والألبان</div>
+      </div>
+    </div>
+    <button class="sb-close" type="button" onclick="closeSidebar()" aria-label="إغلاق القائمة"><i data-lucide="x"></i></button>
+  </div>
+
+  <div class="pilot-tag">★ حساب تجريبي مجاني (عميل #1 من 5)</div>
+
+  <div class="acct-card">
+    <div class="acct-name" id="acctBadgeName">غير متصل بحساب بعد</div>
+    <div class="acct-meta">
+      <span id="acctBadgeSlug">كود: dairy-pilot-1</span>
+      <span class="badge b-ok" id="acctBadgeRole">معاينة</span>
+    </div>
+    <button class="btn btn-brass btn-sm" type="button" onclick="openAuthModal()"><i data-lucide="key-round"></i> ربط / تبديل الحساب (PIN)</button>
+  </div>
+
+  <nav class="sb-nav">
+    <button class="nav-btn active" data-v="van"><span class="l"><i data-lucide="truck"></i><span>عربية التوزيع ومبيعات المحلات</span></span></button>
+    <button class="nav-btn" data-v="milk"><span class="l"><i data-lucide="droplets"></i><span>استلام اللبن الخام وفحص الدهن</span></span></button>
+    <button class="nav-btn" data-v="prod"><span class="l"><i data-lucide="factory"></i><span>تصنيع الجبن ومنتجات الألبان</span></span></button>
+    <button class="nav-btn" data-v="cold"><span class="l"><i data-lucide="snowflake"></i><span>ثلاجة التبريد وتواريخ الصلاحية</span></span></button>
+    <button class="nav-btn" data-v="shops"><span class="l"><i data-lucide="store"></i><span>حسابات المحلات والآجل (الذمم)</span></span></button>
+    <button class="nav-btn" data-v="settings"><span class="l"><i data-lucide="settings"></i><span>إعدادات المصنع والنسخ الاحتياطي</span></span></button>
+  </nav>
+  <div class="sb-foot"><span>نوفرا للحلول الذكية</span><a href="https://nuvra-smart.vercel.app/" style="color:var(--brass-light);text-decoration:none;font-weight:800">← الموقع</a></div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="btn btn-sec btn-sm mob-btn" type="button" onclick="toggleSidebar()" aria-label="فتح القائمة"><i data-lucide="menu"></i></button>
+      <div>
+        <h1 id="pgTitle">عربية التوزيع ومبيعات المحلات — Nuvra Dairy ERP</h1>
+        <small id="pgSub">تحميل العربية · بيع للمحلات كاش وآجل · تقفيل العهدة · استلام اللبن · تصنيع مشتقات الألبان</small>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-primary btn-sm" type="button" onclick="openAuthModal()"><i data-lucide="key-round"></i> <span id="topAuthBtn">تسجيل الدخول (PIN)</span></button>
+      <button class="btn btn-brass btn-sm" type="button" onclick="printVanReport()"><i data-lucide="printer"></i> طباعة عهدة العربية</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- 1. VAN SALES & SHOP DISTRIBUTION -->
+    <section id="view-van" class="view active">
+      <div class="kpi-grid" id="vanKpis"></div>
+      <div class="grid-eq">
+        <div class="card">
+          <div class="card-h"><h2><i data-lucide="package-plus"></i> 1. تحميل العربية صباحاً من الثلاجة (Van Load Sheet)</h2></div>
+          <form onsubmit="loadVan(event)">
+            <div class="row">
+              <div><label>المنتج (من ثلاجة المصنع)</label><select id="vlProd"></select></div>
+              <div><label>الكمية المحملة (كجم / علبة)</label><input id="vlQty" type="number" min="1" value="30" /></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;justify-content:center">تحميل على عهدة العربية #1</button>
+          </form>
+          <div style="margin-top:14px">
+            <div style="font-size:12px;font-weight:800;color:var(--forest);margin-bottom:6px">الحمولة الحالية على العربية #1 (عهدة المندوب):</div>
+            <div id="vanStockList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2><i data-lucide="shopping-cart"></i> 2. تسجيل بيعة لمحل / سوبر ماركت على خط السير</h2></div>
+          <form onsubmit="sellToShop(event)">
+            <div class="row">
+              <div><label>اسم المحل / السوبر ماركت</label><select id="vsShop"></select></div>
+              <div><label>المنتج (من حمولة العربية)</label><select id="vsProd" onchange="syncSellPrice()"></select></div>
+            </div>
+            <div class="row-3">
+              <div><label>الكمية المباعة</label><input id="vsQty" type="number" min="1" value="10" /></div>
+              <div><label>سعر الوحدة (جنيه)</label><input id="vsPrice" type="number" value="145" /></div>
+              <div><label>المدفوع كاش الآن</label><input id="vsPaid" type="number" value="1000" /></div>
+            </div>
+            <button type="submit" class="btn btn-brass" style="width:100%;margin-top:12px;justify-content:center">تأكيد البيعة + خصم من العربية + ترحيل الآجل للمحل</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2><i data-lucide="clipboard-check"></i> 3. سجل مبيعات العربية اليوم وتقفيل العهدة</h2></div>
+        <div style="overflow:auto">
+          <table><thead><tr><th>الفاتورة</th><th>المحل</th><th>المنتج</th><th>الكمية</th><th>الإجمالي</th><th>كاش محصل</th><th>آجل متبقي</th><th>إيصال واتساب</th></tr></thead><tbody id="vanSalesBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RAW MILK INTAKE & FAT TEST -->
+    <section id="view-milk" class="view">
+      <div class="kpi-grid" id="milkKpis"></div>
+      <div class="card">
+        <div class="card-h"><h2><i data-lucide="droplets"></i> استلام توريدة لبن خام + فحص نسبة الدهن (Lab Quality Check)</h2></div>
+        <form onsubmit="receiveMilk(event)" class="row-3">
+          <div><label>اسم المورد / المزرعة</label><input id="mkSup" required value="مزرعة البركة للألبان" /></div>
+          <div><label>الكمية باللتر / كجم</label><input id="mkQty" type="number" required value="500" /></div>
+          <div><label>سعر اللتر (جنيه)</label><input id="mkPrice" type="number" required value="26" /></div>
+          <div><label>نسبة الدهن (Fat %)</label><input id="mkFat" type="number" step="0.1" value="4.2" /></div>
+          <div><label>درجة الحرارة (°C)</label><input id="mkTemp" type="number" step="0.1" value="5.5" /></div>
+          <div style="display:flex;align-items:flex-end"><button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">اعتماد الجودة وإضافة لتانك اللبن</button></div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>سجل توريدات اللبن الخام وفحص الجودة</h2></div>
+        <div style="overflow:auto">
+          <table><thead><tr><th>التاريخ</th><th>المورد / المزرعة</th><th>الكمية (لتر)</th><th>نسبة الدهن</th><th>الحرارة</th><th>سعر اللتر</th><th>الإجمالي</th><th>الجودة</th></tr></thead><tbody id="milkBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DAIRY PRODUCTION BATCHES -->
+    <section id="view-prod" class="view">
+      <div class="card">
+        <div class="card-h"><h2><i data-lucide="factory"></i> تشغيل طبخة / باتش تصنيع جديد (يسحب من تانك اللبن الخام ويضيف للثلاجة)</h2></div>
+        <form onsubmit="runBatch(event)" class="row-3">
+          <div><label>المنتج (جبن وكل مشتقات اللبن)</label><select id="prRecipe"></select></div>
+          <div><label>كمية اللبن المستخدمة (لتر)</label><input id="prMilk" type="number" min="20" value="250" /></div>
+          <div><label>تاريخ الصلاحية (Expiry)</label><input id="prExp" type="date" required /></div>
+          <button type="submit" class="btn btn-primary" style="grid-column:span 3;justify-content:center">تسجيل الباتش وحساب التصافي (Yield) وإضافته للثلاجة</button>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>وصفات التصنيع والتصافي (جاهزة للتوسع في كل منتجات الألبان)</h2></div>
+        <div style="overflow:auto">
+          <table><thead><tr><th>المنتج</th><th>معدل التحويل (لتر لبن ← منتج)</th><th>تكلفة الوحدة التقديرية</th><th>سعر الجملة للمحلات</th><th>الربح / وحدة</th></tr></thead><tbody id="recBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. COLD STORAGE & EXPIRY LOTS -->
+    <section id="view-cold" class="view">
+      <div class="card">
+        <div class="card-h"><h2><i data-lucide="snowflake"></i> مخزون ثلاجة التبريد وتتبع الباتشات وتواريخ الصلاحية (FEFO)</h2></div>
+        <div style="overflow:auto">
+          <table><thead><tr><th>رقم الباتش (Lot)</th><th>المنتج</th><th>الكمية بالثلاجة</th><th>تاريخ الإنتاج</th><th>تاريخ الصلاحية</th><th>الحالة</th></tr></thead><tbody id="coldBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SHOPS & CREDIT (آجل) -->
+    <section id="view-shops" class="view">
+      <div class="card">
+        <div class="card-h"><h2><i data-lucide="store"></i> إضافة محل / سوبر ماركت جديد على خط السير</h2></div>
+        <form onsubmit="addShop(event)" class="row-3">
+          <input id="shName" required placeholder="اسم المحل / السوبر ماركت" />
+          <input id="shArea" required placeholder="المنطقة / خط السير" />
+          <input id="shPhone" required placeholder="رقم الواتساب (2010...)" />
+          <button type="submit" class="btn btn-primary" style="grid-column:span 3;justify-content:center">إضافة المحل لخط توزيع العربية</button>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>كشف حسابات المحلات والآجل المتبقي (تحصيل بضغطة زر)</h2></div>
+        <div style="overflow:auto">
+          <table><thead><tr><th>المحل</th><th>المنطقة</th><th>إجمالي المسحوبات</th><th>المدفوع</th><th>الآجل المتبقي</th><th>إجراء</th></tr></thead><tbody id="shopsBody"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FACTORY ACCOUNT SETTINGS & BACKUP -->
+    <section id="view-settings" class="view">
+      <div class="grid-eq">
+        <div class="card">
+          <div class="card-h"><h2><i data-lucide="building-2"></i> بيانات المصنع والحساب الخاص بك</h2></div>
+          <form onsubmit="saveFactoryProfile(event)">
+            <label>اسم المصنع (يظهر على الفواتير وتقفيل العهدة)</label>
+            <input id="setFactoryName" required placeholder="مثال: مصنع النور للأجبان والألبان" />
+            <div class="row">
+              <div><label>رقم واتساب المصنع</label><input id="setPhone" placeholder="2010xxxxxxxx" /></div>
+              <div><label>اسم سائق العربية / رقم السيارة</label><input id="setVanName" placeholder="العربية #1 — أ/ محمد" /></div>
+            </div>
+            <div class="row">
+              <div><label>الرمز السري الجديد للمالك (PIN)</label><input id="setOwnerPin" type="password" placeholder="اتركه فارغاً بدون تغيير" /></div>
+              <div><label>الرمز السري لسائق العربية</label><input id="setDriverPin" placeholder="1111" /></div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;justify-content:center">حفظ إعدادات المصنع</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2><i data-lucide="hard-drive-download"></i> رابط المصنع + النسخ الاحتياطي (موبايل / كمبيوتر)</h2></div>
+          <p style="font-size:12px;color:var(--muted);margin-top:0;line-height:1.7">
+            بيانات مصنعك محفوظة بشكل منفصل تماماً تحت كود المصنع <b id="setTenantCode">dairy-pilot-1</b> وتعمل حتى بدون إنترنت أثناء سير العربية.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button type="button" class="btn btn-brass" onclick="copyTenantLink()" style="justify-content:center"><i data-lucide="link"></i> نسخ رابط الدخول المباشر للمصنع / السائق</button>
+            <button type="button" class="btn btn-primary" onclick="exportBackup()" style="justify-content:center"><i data-lucide="download"></i> تحميل نسخة احتياطية كاملة (Backup JSON)</button>
+            <label class="btn btn-sec" style="justify-content:center;cursor:pointer;margin:0">
+              <i data-lucide="upload"></i> استعادة نسخة احتياطية من ملف (Restore)
+              <input type="file" accept=".json" onchange="importBackup(event)" style="display:none" />
+            </label>
+            <button type="button" class="btn btn-danger" onclick="clearDemoData()" style="justify-content:center"><i data-lucide="trash-2"></i> مسح البيانات التجريبية والبدء ببيانات مصنعي فاضية</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ACCOUNT CONNECTION & PIN LOGIN MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-card">
+    <button class="modal-close" type="button" onclick="closeAuthModal()" aria-label="إغلاق"><i data-lucide="x"></i></button>
+    <div class="modal-brand">
+      <img src="../nuvra-official-icon.png" alt="Nuvra" />
+      <div>
+        <div style="font-weight:900;font-size:16px;color:var(--forest)">تسجيل الدخول لحساب المصنع</div>
+        <div style="font-size:11px;color:var(--muted)">Nuvra Dairy ERP — Pilot Program (عميل #1 من 5 مجاناً)</div>
+      </div>
+    </div>
+
+    <div class="pin-hint">
+      <b>بيانات حسابك التجريبي المجاني (Pilot #1):</b><br>
+      • كود المصنع: <b>dairy-pilot-1</b><br>
+      • كود المالك (صلاحية كاملة): <b>2026</b> &nbsp;|&nbsp; كود السائق (العربية فقط): <b>1111</b>
+    </div>
+
+    <form onsubmit="connectAccount(event)">
+      <label>كود المصنع (Tenant Code)</label>
+      <input id="authSlug" required value="dairy-pilot-1" placeholder="dairy-pilot-1" />
+
+      <div class="row">
+        <div>
+          <label>الدور الوظيفي (Role)</label>
+          <select id="authRole">
+            <option value="owner">مالك المصنع (صلاحية كاملة)</option>
+            <option value="driver">سائق عربية التوزيع (البيع والتحميل)</option>
+            <option value="accountant">محاسب المصنع (الذمم والتقارير)</option>
+          </select>
+        </div>
+        <div>
+          <label>الرمز السري (PIN)</label>
+          <input id="authPin" type="password" inputmode="numeric" required placeholder="2026" />
+        </div>
+      </div>
+
+      <div class="err-msg" id="authErr">الرمز السري غير صحيح — تأكد من الكود (المالك: 2026 | السائق: 1111)</div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;margin-top:14px;padding:11px;justify-content:center;font-size:13px">
+        <i data-lucide="unlock"></i> دخول وربط حساب المصنع
+      </button>
+      <button type="button" class="btn btn-sec" onclick="closeAuthModal()" style="width:100%;margin-top:8px;justify-content:center">
+        متابعة المعاينة أولاً بدون تسجيل
+      </button>
+    </form>
+  </div>
+</div>
+
+<div class="toasts" id="toastHost"></div>
+
+<script>
+const SESSION_KEY = 'nuvra_dairy_session_v2';
+const RECIPES = [
+  {id:'CH-WHITE', name:'جبنة بيضاء دمياطي فاخرة (كجم)', milkPerUnit:4.8, unitCost:105, wholesale:145},
+  {id:'CH-BARAMILI', name:'جبنة براميلي بالفلفل (كجم)', milkPerUnit:5.5, unitCost:120, wholesale:170},
+  {id:'CH-ROUMI', name:'جبنة رومي قديم / وسط (كجم)', milkPerUnit:9.5, unitCost:195, wholesale:265},
+  {id:'CH-MOZZ', name:'جبنة موتزاريلا طبيعي 100% (كجم)', milkPerUnit:8.0, unitCost:175, wholesale:240},
+  {id:'DR-YOGURT', name:'زبادي بلدي طبيعي (كرتونة 12 كوب)', milkPerUnit:2.2, unitCost:58, wholesale:85},
+  {id:'DR-CREAM', name:'قشطة فلاحي طازجة (كجم)', milkPerUnit:10.0, unitCost:210, wholesale:290},
+  {id:'DR-GHEE', name:'زبدة / سمنة بلدي جاموسي (كجم)', milkPerUnit:18.0, unitCost:340, wholesale:450}
+];
+
+function makeSeed(slug){
+  return {
+    profile: {
+      slug: slug || 'dairy-pilot-1',
+      factoryName: 'مصنع الأجبان والألبان — Pilot #1',
+      phone: '',
+      vanName: 'العربية #1',
+      ownerPin: '2026',
+      driverPin: '1111',
+      accountantPin: '3333'
+    },
+    milkTankLiters: 850,
+    milkDeliveries: [
+      {date:'2026-12-26', sup:'مزرعة الخير للألبان', qty:600, fat:4.4, temp:5.0, price:26, total:15600},
+      {date:'2026-12-27', sup:'مزارع الوادي', qty:450, fat:4.1, temp:5.4, price:25.5, total:11475}
+    ],
+    coldStock: [
+      {lot:'LOT-2612-A', recId:'CH-WHITE', name:'جبنة بيضاء دمياطي فاخرة (كجم)', qty:160, prodDate:'2026-12-25', expDate:'2027-01-25'},
+      {lot:'LOT-2612-B', recId:'CH-ROUMI', name:'جبنة رومي قديم / وسط (كجم)', qty:75, prodDate:'2026-12-20', expDate:'2027-06-20'},
+      {lot:'LOT-2612-C', recId:'DR-YOGURT', name:'زبادي بلدي طبيعي (كرتونة 12 كوب)', qty:45, prodDate:'2026-12-27', expDate:'2027-01-03'}
+    ],
+    vanLoad: [
+      {recId:'CH-WHITE', name:'جبنة بيضاء دمياطي فاخرة (كجم)', loaded:80, sold:35},
+      {recId:'CH-ROUMI', name:'جبنة رومي قديم / وسط (كجم)', loaded:25, sold:10},
+      {recId:'DR-YOGURT', name:'زبادي بلدي طبيعي (كرتونة 12 كوب)', loaded:30, sold:18}
+    ],
+    shops: [
+      {id:'SH-1', name:'سوبر ماركت البركة', area:'خط وسط البلد', phone:'201001122334', totalBought:7725, paid:5500},
+      {id:'SH-2', name:'هايبر النور للأغذية', area:'خط التجمع / الحي الأول', phone:'201122334455', totalBought:4180, paid:4180},
+      {id:'SH-3', name:'أولاد حسن للبقالة', area:'خط المحطة', phone:'201299887766', totalBought:2900, paid:1500}
+    ],
+    vanSales: [
+      {id:'VS-101', shop:'سوبر ماركت البركة', phone:'201001122334', prod:'جبنة بيضاء دمياطي فاخرة (كجم)', qty:35, total:5075, paid:3500, due:1575},
+      {id:'VS-102', shop:'هايبر النور للأغذية', phone:'201122334455', prod:'جبنة رومي قديم / وسط (كجم)', qty:10, total:2650, paid:2650, due:0},
+      {id:'VS-103', shop:'أولاد حسن للبقالة', phone:'201299887766', prod:'زبادي بلدي طبيعي (كرتونة 12 كوب)', qty:18, total:1530, paid:1000, due:530}
+    ]
+  };
+}
+
+const urlTenant = new URLSearchParams(location.search).get('tenant');
+let session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null') || {
+  slug: urlTenant || 'dairy-pilot-1',
+  role: 'preview',
+  authenticated: false
+};
+if(urlTenant && urlTenant !== session.slug){
+  session.slug = urlTenant;
+  session.authenticated = false;
+}
+
+const storageKey = () => 'nuvra_dairy_erp_' + session.slug + '_v2';
+function loadState(){
+  const raw = localStorage.getItem(storageKey());
+  const s = raw ? JSON.parse(raw) : makeSeed(session.slug);
+  if(!s.profile) s.profile = makeSeed(session.slug).profile;
+  return s;
+}
+let state = loadState();
+const save = () => localStorage.setItem(storageKey(), JSON.stringify(state));
+
+function toast(m){
+  const d=document.createElement('div');
+  d.className='toast';
+  d.textContent=m;
+  toastHost.appendChild(d);
+  setTimeout(()=>d.remove(),3200);
+}
+
+/* Sidebar Drawer Controls (clean layers + backdrop + Escape) */
+function openSidebar(){
+  sidebar.classList.add('open');
+  sbBackdrop.classList.add('open');
+  document.body.classList.add('sb-open');
+}
+function closeSidebar(){
+  sidebar.classList.remove('open');
+  sbBackdrop.classList.remove('open');
+  document.body.classList.remove('sb-open');
+}
+function toggleSidebar(){
+  sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+}
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){ closeSidebar(); closeAuthModal(); }
+});
+
+/* Account Auth Modal Controls */
+function openAuthModal(){
+  closeSidebar();
+  authSlug.value = session.slug || 'dairy-pilot-1';
+  authPin.value = '';
+  authErr.style.display = 'none';
+  authModal.classList.add('open');
+  setTimeout(()=>authPin.focus(), 60);
+}
+function closeAuthModal(){
+  authModal.classList.remove('open');
+}
+authModal.addEventListener('click', e => {
+  if(e.target === authModal) closeAuthModal();
+});
+
+const ROLE_LABELS = { owner:'مالك المصنع', driver:'سائق التوزيع', accountant:'محاسب المصنع', preview:'وضع المعاينة' };
+const ROLE_ACCESS = {
+  owner: ['van','milk','prod','cold','shops','settings'],
+  driver: ['van','shops'],
+  accountant: ['van','milk','shops'],
+  preview: ['van','milk','prod','cold','shops','settings']
+};
+
+function connectAccount(e){
+  e.preventDefault();
+  const slug = (authSlug.value || 'dairy-pilot-1').trim().toLowerCase().replace(/[^a-z0-9-_]/g,'') || 'dairy-pilot-1';
+  const role = authRole.value;
+  const pin = authPin.value.trim();
+
+  // Load target tenant state to check its custom PINs
+  const prevSlug = session.slug;
+  session.slug = slug;
+  const targetState = loadState();
+  const validPin =
+    (role === 'owner' && (pin === targetState.profile.ownerPin || pin === '2026')) ||
+    (role === 'driver' && (pin === targetState.profile.driverPin || pin === '1111')) ||
+    (role === 'accountant' && (pin === targetState.profile.accountantPin || pin === '3333'));
+
+  if(!validPin){
+    session.slug = prevSlug;
+    authErr.style.display = 'block';
+    return;
+  }
+
+  session = { slug, role, authenticated: true };
+  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  state = targetState;
+  save();
+  closeAuthModal();
+  updateAccountUI();
+  renderAll();
+  toast(`تم ربط حساب ${state.profile.factoryName} (${ROLE_LABELS[role]}) بنجاح!`);
+}
+
+function updateAccountUI(){
+  const fn = state.profile.factoryName || 'مصنع الأجبان والألبان';
+  sbFactoryName.textContent = fn;
+  acctBadgeName.textContent = fn;
+  acctBadgeSlug.textContent = 'كود: ' + session.slug;
+  acctBadgeRole.textContent = session.authenticated ? ROLE_LABELS[session.role] : 'معاينة';
+  topAuthBtn.textContent = session.authenticated ? `${ROLE_LABELS[session.role]} (${session.slug})` : 'تسجيل الدخول (PIN)';
+
+  const allowed = ROLE_ACCESS[session.role] || ROLE_ACCESS.owner;
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    const ok = allowed.includes(b.dataset.v);
+    b.classList.toggle('locked', !ok);
+  });
+
+  setFactoryName.value = state.profile.factoryName || '';
+  setPhone.value = state.profile.phone || '';
+  setVanName.value = state.profile.vanName || 'العربية #1';
+  setDriverPin.value = state.profile.driverPin || '1111';
+  setTenantCode.textContent = session.slug;
+}
+
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{
+  const allowed = ROLE_ACCESS[session.role] || ROLE_ACCESS.owner;
+  if(!allowed.includes(b.dataset.v)){
+    toast('هذا القسم متاح للمالك فقط — سجّل دخول بكود المالك 2026');
+    return;
+  }
+  document.querySelectorAll('.nav-btn,.view').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('view-'+b.dataset.v).classList.add('active');
+  pgTitle.textContent = b.querySelector('.l span').textContent + ' — ' + (state.profile.factoryName || 'Nuvra Dairy ERP');
+  closeSidebar();
+  renderAll();
+});
+
+function syncSellPrice(){
+  const rec = RECIPES.find(r=>r.id===vsProd.value);
+  if(rec) vsPrice.value = rec.wholesale;
+}
+
+function renderVan(){
+  const totSales = state.vanSales.reduce((s,x)=>s+x.total,0);
+  const totCash = state.vanSales.reduce((s,x)=>s+x.paid,0);
+  const totDue = state.vanSales.reduce((s,x)=>s+x.due,0);
+  const remItems = state.vanLoad.reduce((s,x)=>s+Math.max(0,x.loaded-x.sold),0);
+  vanKpis.innerHTML = [
+    ['إجمالي مبيعات العربية اليوم', totSales.toLocaleString()+' جنيه'],
+    ['الكاش المحصل في عهدة المندوب', totCash.toLocaleString()+' جنيه'],
+    ['الآجل المسجل على المحلات اليوم', totDue.toLocaleString()+' جنيه'],
+    ['المتبقي على العربية الآن', remItems + ' وحدة/كجم']
+  ].map(([l,v])=>`<div class="kpi"><small>${l}</small><b>${v}</b></div>`).join('');
+
+  vlProd.innerHTML = RECIPES.map(r=>`<option value="${r.id}">${r.name}</option>`).join('');
+  vsShop.innerHTML = state.shops.length
+    ? state.shops.map(s=>`<option value="${s.id}">${s.name} (${s.area})</option>`).join('')
+    : '<option value="">أضف محل أولاً من قسم حسابات المحلات</option>';
+  vsProd.innerHTML = state.vanLoad.length
+    ? state.vanLoad.map(v=>`<option value="${v.recId}">${v.name} — متاح: ${Math.max(0,v.loaded-v.sold)}</option>`).join('')
+    : '<option value="">قم بتحميل العربية أولاً</option>';
+  syncSellPrice();
+
+  vanStockList.innerHTML = state.vanLoad.length ? state.vanLoad.map(v=>{
+    const rem = Math.max(0, v.loaded - v.sold);
+    return `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--subtle);font-size:12px"><span><b>${v.name}</b></span><span>محمّل: ${v.loaded} · مباع: ${v.sold} · <span class="badge ${rem>5?'b-ok':'b-warn'}">متبقي: ${rem}</span></span></div>`;
+  }).join('') : '<div style="font-size:12px;color:var(--muted)">لا توجد حمولة على العربية بعد.</div>';
+
+  vanSalesBody.innerHTML = state.vanSales.length ? state.vanSales.map(s=>`
+    <tr><td><b>${s.id}</b></td><td>${s.shop}</td><td>${s.prod}</td><td><b>${s.qty}</b></td><td>${s.total.toLocaleString()}</td><td style="color:var(--ok)"><b>${s.paid.toLocaleString()}</b></td><td style="color:${s.due>0?'var(--warn)':'var(--muted)'}"><b>${s.due.toLocaleString()}</b></td>
+    <td><a class="btn btn-sec btn-sm" target="_blank" href="https://wa.me/${s.phone}?text=${encodeURIComponent('فاتورة توريد من '+state.profile.factoryName+':\nرقم: '+s.id+'\nالصنف: '+s.prod+' × '+s.qty+'\nالإجمالي: '+s.total+' جنيه\nالمدفوع: '+s.paid+' جنيه | المتبقي آجل: '+s.due+' جنيه')}">واتساب</a></td></tr>
+  `).join('') : '<tr><td colspan="8" style="text-align:center;color:var(--muted)">لا توجد مبيعات مسجلة اليوم بعد.</td></tr>';
+}
+
+function loadVan(e){
+  e.preventDefault();
+  const rec = RECIPES.find(r=>r.id===vlProd.value); const qty = +vlQty.value||10;
+  const ex = state.vanLoad.find(v=>v.recId===rec.id);
+  if(ex) ex.loaded += qty; else state.vanLoad.push({recId:rec.id, name:rec.name, loaded:qty, sold:0});
+  const lot = state.coldStock.find(c=>c.recId===rec.id); if(lot) lot.qty = Math.max(0, lot.qty - qty);
+  save(); renderAll(); toast(`تم تحميل ${qty} من ${rec.name} على ${state.profile.vanName}`);
+}
+
+function sellToShop(e){
+  e.preventDefault();
+  const sh = state.shops.find(s=>s.id===vsShop.value);
+  const v = state.vanLoad.find(x=>x.recId===vsProd.value);
+  if(!sh || !v){ toast('تأكد من إضافة محل وتحميل منتج على العربية أولاً'); return; }
+  const qty = +vsQty.value||1, price = +vsPrice.value||100, total = qty * price, paid = Math.min(total, +vsPaid.value||0), due = total - paid;
+  v.sold += qty;
+  sh.totalBought += total; sh.paid += paid;
+  state.vanSales.unshift({id:'VS-'+Date.now().toString().slice(-3), shop:sh.name, phone:sh.phone, prod:v.name, qty, total, paid, due});
+  save(); renderAll(); toast(`تم تسجيل البيعة لـ ${sh.name} (${paid} كاش + ${due} آجل)`);
+}
+
+function printVanReport(){
+  const totCash = state.vanSales.reduce((s,x)=>s+x.paid,0), totDue = state.vanSales.reduce((s,x)=>s+x.due,0);
+  const w = window.open('','_blank','width=620,height=680');
+  w.document.write(`<html dir="rtl"><body style="font-family:system-ui;padding:26px;color:#0F2E26"><h2 style="border-bottom:2px solid #C5A059;padding-bottom:10px">${state.profile.factoryName} — كشف تقفيل عهدة ${state.profile.vanName}</h2><p><b>كود الحساب:</b> ${session.slug} &nbsp;|&nbsp; <b>التاريخ:</b> ${new Date().toLocaleDateString('ar-EG')}</p><p><b>إجمالي الكاش المطلوب توريده للخزينة:</b> ${totCash.toLocaleString()} جنيه</p><p><b>إجمالي الآجل على المحلات:</b> ${totDue.toLocaleString()} جنيه</p><h3>جرد المتبقي على العربية:</h3><ul>${state.vanLoad.map(v=>`<li>${v.name}: محمل ${v.loaded} − مباع ${v.sold} = <b>متبقي ${Math.max(0,v.loaded-v.sold)}</b></li>`).join('')}</ul><script>window.print();<\/script></body></html>`);
+}
+
+function renderMilk(){
+  const totL = state.milkDeliveries.reduce((s,m)=>s+m.qty,0), totC = state.milkDeliveries.reduce((s,m)=>s+m.total,0);
+  milkKpis.innerHTML = [
+    ['رصيد تانك اللبن الخام الآن', state.milkTankLiters.toLocaleString()+' لتر'],
+    ['إجمالي التوريدات المسجلة', totL.toLocaleString()+' لتر'],
+    ['قيمة مشتريات اللبن', totC.toLocaleString()+' جنيه']
+  ].map(([l,v])=>`<div class="kpi"><small>${l}</small><b>${v}</b></div>`).join('');
+  milkBody.innerHTML = state.milkDeliveries.map(m=>`<tr><td>${m.date}</td><td><b>${m.sup}</b></td><td>${m.qty} لتر</td><td><span class="badge ${m.fat>=3.8?'b-ok':'b-warn'}">${m.fat}%</span></td><td>${m.temp}°C</td><td>${m.price}</td><td><b>${m.total.toLocaleString()} جنيه</b></td><td><span class="badge b-ok">✓ مطابق</span></td></tr>`).join('');
+}
+function receiveMilk(e){
+  e.preventDefault(); const qty=+mkQty.value||100, price=+mkPrice.value||25;
+  state.milkTankLiters += qty;
+  state.milkDeliveries.unshift({date:new Date().toISOString().slice(0,10), sup:mkSup.value.trim(), qty, fat:+mkFat.value, temp:+mkTemp.value, price, total:qty*price});
+  save(); renderAll(); toast(`تم استلام ${qty} لتر لبن خام وإضافتها لتانك التبريد`);
+}
+
+function renderProd(){
+  prRecipe.innerHTML = RECIPES.map(r=>`<option value="${r.id}">${r.name} (كل ${r.milkPerUnit} لتر = 1 وحدة)</option>`).join('');
+  recBody.innerHTML = RECIPES.map(r=>`<tr><td><b>${r.name}</b></td><td>${r.milkPerUnit} لتر لبن</td><td>${r.unitCost} جنيه</td><td>${r.wholesale} جنيه</td><td><span class="badge b-ok">+${r.wholesale-r.unitCost} جنيه</span></td></tr>`).join('');
+}
+function runBatch(e){
+  e.preventDefault();
+  const r = RECIPES.find(x=>x.id===prRecipe.value); const milk = +prMilk.value||100;
+  const produced = Math.round(milk / r.milkPerUnit);
+  state.milkTankLiters = Math.max(0, state.milkTankLiters - milk);
+  state.coldStock.unshift({lot:'LOT-'+Date.now().toString().slice(-4), recId:r.id, name:r.name, qty:produced, prodDate:new Date().toISOString().slice(0,10), expDate:prExp.value});
+  save(); renderAll(); toast(`تم تصنيع ${produced} من ${r.name} وإضافتها لثلاجة التبريد!`);
+}
+
+function renderCold(){
+  const today = new Date().toISOString().slice(0,10);
+  coldBody.innerHTML = state.coldStock.map(c=>{
+    const days = Math.round((new Date(c.expDate) - new Date(today)) / 86400000);
+    return `<tr><td><b>${c.lot}</b></td><td>${c.name}</td><td><b>${c.qty}</b></td><td>${c.prodDate}</td><td>${c.expDate}</td><td><span class="badge ${days<=10?'b-danger':'b-ok'}">${days<=10?'⚠️ ينتهي خلال '+days+' يوم (أولوية توزيع)':'صالح ('+days+' يوم)'}</span></td></tr>`;
+  }).join('');
+}
+
+function renderShops(){
+  shopsBody.innerHTML = state.shops.map(s=>{
+    const due = Math.max(0, s.totalBought - s.paid);
+    return `<tr><td><b>${s.name}</b></td><td>${s.area}</td><td>${s.totalBought.toLocaleString()} جنيه</td><td style="color:var(--ok)">${s.paid.toLocaleString()} جنيه</td><td style="color:${due>0?'var(--danger)':'var(--muted)'}"><b>${due.toLocaleString()} جنيه</b></td><td>${due>0?`<button class="btn btn-primary btn-sm" onclick="collectShop('${s.id}')">تحصيل الآجل</button>`:'<span class="badge b-ok">خالص</span>'}</td></tr>`;
+  }).join('');
+}
+function addShop(e){ e.preventDefault(); state.shops.unshift({id:'SH-'+Date.now(), name:shName.value.trim(), area:shArea.value.trim(), phone:shPhone.value.trim(), totalBought:0, paid:0}); save(); e.target.reset(); renderAll(); toast('تمت إضافة المحل لخط توزيع العربية'); }
+function collectShop(id){ const s=state.shops.find(x=>x.id===id); if(s){ s.paid=s.totalBought; save(); renderAll(); toast(`تم تحصيل كامل الآجل من ${s.name}`); } }
+
+/* Settings & Backup */
+function saveFactoryProfile(e){
+  e.preventDefault();
+  state.profile.factoryName = setFactoryName.value.trim() || state.profile.factoryName;
+  state.profile.phone = setPhone.value.trim();
+  state.profile.vanName = setVanName.value.trim() || 'العربية #1';
+  if(setOwnerPin.value.trim()) state.profile.ownerPin = setOwnerPin.value.trim();
+  if(setDriverPin.value.trim()) state.profile.driverPin = setDriverPin.value.trim();
+  setOwnerPin.value = '';
+  save(); updateAccountUI(); toast('تم حفظ بيانات المصنع والرموز السرية بنجاح!');
+}
+function copyTenantLink(){
+  const url = `${location.origin}${location.pathname}?tenant=${encodeURIComponent(session.slug)}`;
+  navigator.clipboard?.writeText(url);
+  toast('تم نسخ رابط المصنع: ' + url);
+}
+function exportBackup(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `nuvra-${session.slug}-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast('تم تحميل ملف النسخة الاحتياطية بنجاح');
+}
+function importBackup(e){
+  const file = e.target.files?.[0]; if(!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const parsed = JSON.parse(r.result);
+      if(!parsed.profile) throw new Error('bad');
+      state = parsed; save(); updateAccountUI(); renderAll();
+      toast('تمت استعادة بيانات المصنع من النسخة الاحتياطية!');
+    }catch{ toast('ملف النسخة الاحتياطية غير صالح'); }
+  };
+  r.readAsText(file);
+}
+function clearDemoData(){
+  state.milkTankLiters = 0; state.milkDeliveries = []; state.coldStock = []; state.vanLoad = []; state.shops = []; state.vanSales = [];
+  save(); renderAll(); toast('تم مسح البيانات التجريبية — حسابك جاهز الآن لبيانات مصنعك الفعلية!');
+}
+
+const d = new Date(); d.setDate(d.getDate()+30);
+document.getElementById('prExp').value = d.toISOString().slice(0,10);
+
+function renderAll(){ renderVan(); renderMilk(); renderProd(); renderCold(); renderShops(); lucide.createIcons(); }
+updateAccountUI();
+renderAll();
+// Open PIN login gate automatically on first visit if not yet authenticated
+if(!session.authenticated) setTimeout(openAuthModal, 350);
+</script>
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("dairy-erp");</script>
+</body>
+</html>

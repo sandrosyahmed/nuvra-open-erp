@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <meta name="theme-color" content="#060910" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23060910'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M32 14L14 50h8l4-9h12l4 9h8L32 14zm-3 21l3-7 3 7h-6z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <meta property="og:site_name" content="Nuvra | نوفرا للحلول الذكية" />
+  <meta property="og:url" content="https://nuvra-smart.vercel.app/" />
+  <meta property="og:title" content="Nuvra — 12 Smart Business Systems, Online Stores &amp; SaaS" />
+  <meta property="og:description" content="12 ready-to-launch industry web apps, e-commerce stores, SaaS CRM, WhatsApp automation &amp; 0 EGP/yr Edge hosting. Delivered in 24–48h." />
+  <meta property="og:image" content="https://nuvra-smart.vercel.app/og-nuvra.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nuvra Systems","url":"https://nuvra-smart.vercel.app/","logo":"https://nuvra-smart.vercel.app/og-nuvra.svg","contactPoint":{"@type":"ContactPoint","telephone":"+201039542011","contactType":"sales"}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; overflow-x: hidden; }
+    .en-font { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; }
+    .glass-card { background: linear-gradient(145deg, rgba(30,41,59,0.55), rgba(15,23,42,0.88)); backdrop-filter: blur(14px); border: 1px solid rgba(148,163,184,0.16); }
+    .faq-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .faq-item.open .faq-body { max-height: 220px; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+  </style>
+  <title>Nuvra | نوفرا للحلول الذكية — شركة تطوير الأنظمة والمواقع والأتمتة</title>
+<style>/* Nuvra Style 4 Main Override */
+body{background-color:#FBF9F5 !important;background-image:url(nuvra-pattern.svg) !important;background-size:160px 160px !important;color:#0F2E26 !important}
+header,nav{background:rgba(15,46,38,0.97) !important;color:#FBF9F5 !important;border-bottom:2px solid #C5A059 !important}
+header .text-white, nav .text-white, header a, nav a{color:#FBF9F5 !important}
+header .text-emerald-400, nav .text-emerald-400{color:#DFC07A !important}
+header .text-slate-400, nav .text-slate-400{color:#C8D8D2 !important}
+main h1,main h2,main h3,main .text-white,section h1,section h2,section h3,section .text-white{color:#0F2E26 !important}
+main .text-slate-100,main .text-slate-200,main .text-slate-300,section .text-slate-100,section .text-slate-200,section .text-slate-300{color:#1E3A32 !important}
+main .text-slate-400,section .text-slate-400{color:#4B635B !important}
+.glass-card,.card,.plan-card,.demo-card{background:#FFFFFF !important;border:1px solid #E4DCCB !important;color:#0F2E26 !important;box-shadow:0 8px 24px rgba(15,46,38,0.06) !important}
+.bg-emerald-500,.bg-emerald-400{background:linear-gradient(135deg,#0F2E26,#18473B) !important;color:#FBF9F5 !important;border:1px solid #C5A059 !important}
+.text-emerald-400,.text-emerald-300{color:#9E7A36 !important}
+.border-slate-700,.border-white\/10,.border-white\/20{border-color:#0F2E26 !important}
+section a.border, section button.border{color:#0F2E26 !important;background:#FFFFFF !important;border:1.5px solid #0F2E26 !important}
+section .bg-slate-800, section .bg-slate-900, section .bg-slate-950, main .bg-slate-800, main .bg-slate-900, main .bg-slate-950, main .bg-white\/5, main .bg-white\/10, section .bg-white\/5, section .bg-white\/10{background:#FFFFFF !important;color:#0F2E26 !important;border:1px solid #D8CEBC !important}
+section .bg-slate-800:hover, section .bg-slate-900:hover, main .bg-slate-800:hover{background:#F6F2EA !important;border-color:#C5A059 !important}
+section input, section select, section textarea, main input, main select, main textarea{background:#FFFFFF !important;color:#0F2E26 !important;border:1px solid #D8CEBC !important}
+section .bg-emerald-500, section .bg-emerald-400, section a.bg-emerald-500, section button.bg-emerald-500, main button.bg-emerald-500, button.active{background:linear-gradient(135deg,#0F2E26,#18473B) !important;color:#FBF9F5 !important;border:1.5px solid #C5A059 !important}
+footer{background:#0F2E26 !important;color:#FBF9F5 !important;border-top:2px solid #C5A059 !important}
+footer .text-white,footer .text-slate-300,footer .text-slate-400{color:#E8E2D5 !important}
+.fixed.bottom-0,.sticky-bar{background:#0F2E26 !important;border-top:2px solid #C5A059 !important}
+.fixed.bottom-0 .text-white,.fixed.bottom-0 a,.fixed.bottom-0 button{color:#FBF9F5 !important}
+</style>
+</head>
+<body class="bg-[#060910] text-slate-100 antialiased">
+  <header class="sticky top-0 z-50 bg-[#060910]/90 backdrop-blur border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-400/40 flex items-center justify-center shadow-lg shadow-emerald-500/10">
+          <img src="nuvra-official-icon.png" width="42" height="42" style="border-radius:10px;border:1.5px solid #C5A059;display:block" alt="Nuvra" />
+        </div>
+        <div>
+          <div class="font-black text-base md:text-lg text-emerald-400 leading-tight">Nuvra</div>
+          <div class="text-[11px] text-slate-400" data-ar="نوفرا للحلول الذكية" data-en="Smart Business Software & Automation">نوفرا للحلول الذكية</div>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-bold text-slate-300">
+        <a href="#services" class="hover:text-emerald-400 transition" data-ar="الخدمات" data-en="Services">الخدمات</a>
+        <a href="#solutions" class="hover:text-emerald-400 transition" data-ar="معرض المشاريع (12)" data-en="Solutions (12)">معرض المشاريع (12)</a>
+        <a href="#process" class="hover:text-emerald-400 transition" data-ar="آلية العمل" data-en="How We Work">آلية العمل</a>
+        <a href="#pricing" class="hover:text-emerald-400 transition" data-ar="الباقات" data-en="Pricing">الباقات</a>
+        <a href="#quote" class="hover:text-emerald-400 transition" data-ar="احسب تكلفتك" data-en="Quote Calculator">احسب تكلفتك</a>
+        <a href="#faq" class="hover:text-emerald-400 transition" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button id="langBtn" onclick="toggleLang()" class="px-3 py-1.5 rounded-xl border border-slate-700 text-xs font-bold hover:border-slate-500 transition">EN</button>
+        <a href="https://wa.me/201039542011" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs md:text-sm font-black transition" dir="ltr">💬 +20 10 3954 2011</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Corporate Hero + 4-Stat Bar -->
+  <section class="py-14 md:py-20 px-4 text-center max-w-5xl mx-auto hero-stagger">
+    <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold mb-5" data-ar="شركة Nuvra — هندسة البرمجيات والأتمتة الذكية" data-en="Nuvra — Software Engineering & Business Automation">شركة Nuvra — هندسة البرمجيات والأتمتة الذكية</span>
+    <h1 class="text-3xl md:text-5xl font-black text-white leading-tight mb-5" data-ar="نبني أنظمة أعمال، مواقع حجز، وأتمتة واتساب تضاعف مبيعاتك" data-en="We Build Business Systems, Booking Apps & WhatsApp Automation That Convert">نبني أنظمة أعمال، مواقع حجز، وأتمتة واتساب تضاعف مبيعاتك</h1>
+    <p class="text-slate-400 text-sm md:text-base max-w-2xl mx-auto mb-8" data-ar="حلول برمجية متكاملة للشركات والعيادات والفنادق والعقارات والمطاعم — تسليم خلال 24–48 ساعة واستضافة Cloudflare Edge مجانية 0 جنيه سنوياً." data-en="Turnkey software for clinics, hotels, real estate, restaurants & service brands — delivered in 24–48h with 0 EGP/yr Cloudflare Edge hosting.">حلول برمجية متكاملة للشركات والعيادات والفنادق والعقارات والمطاعم — تسليم خلال 24–48 ساعة واستضافة Cloudflare Edge مجانية 0 جنيه سنوياً.</p>
+    <div class="flex flex-wrap justify-center gap-3 mb-12">
+      <a href="#solutions" class="px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-black transition" data-ar="استعرض الـ 12 مشروعاً حياً ←" data-en="Explore 12 Live Projects →">استعرض الـ 12 مشروعاً حياً ←</a>
+      <a href="#quote" class="px-6 py-3 rounded-2xl border border-slate-700 hover:border-emerald-400 text-white text-sm font-bold transition" data-ar="احسب تكلفة مشروعك الآن" data-en="Calculate Custom Quote">احسب تكلفة مشروعك الآن</a>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+      <div class="glass-card rounded-2xl p-5">
+        <div class="text-2xl font-black text-emerald-400">12</div>
+        <div class="text-xs text-slate-300 mt-1" data-ar="أنظمة صناعية جاهزة" data-en="Productized Systems">أنظمة صناعية جاهزة</div>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <div class="text-2xl font-black text-emerald-400">24–48h</div>
+        <div class="text-xs text-slate-300 mt-1" data-ar="سرعة التنفيذ والتسليم" data-en="Fast Custom Delivery">سرعة التنفيذ والتسليم</div>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <div class="text-2xl font-black text-emerald-400">0 EGP/yr</div>
+        <div class="text-xs text-slate-300 mt-1" data-ar="استضافة Cloudflare Edge" data-en="Cloudflare Edge Hosting">استضافة Cloudflare Edge</div>
+      </div>
+      <div class="glass-card rounded-2xl p-5">
+        <div class="text-2xl font-black text-emerald-400" dir="ltr">+20 10 3954 2011</div>
+        <div class="text-xs text-slate-300 mt-1" data-ar="دعم ومبيعات واتساب مباشر" data-en="Direct WhatsApp Support">دعم ومبيعات واتساب مباشر</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Company Services -->
+  <section id="services" class="py-16 border-t border-slate-800 bg-slate-950/50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="text-2xl md:text-3xl font-black text-white mb-3" data-ar="خدمات نوفرا للحلول الذكية" data-en="Nuvra Services">خدمات نوفرا للحلول الذكية</h2>
+        <p class="text-xs md:text-sm text-slate-400" data-ar="نصمم ونطور ونربط أدوات التحول الرقمي لعملك بدون تعقيد أو مصاريف سيرفرات شهرية." data-en="We design, engineer, and connect digital tools for your business without monthly server overhead.">نصمم ونطور ونربط أدوات التحول الرقمي لعملك بدون تعقيد أو مصاريف سيرفرات شهرية.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card rounded-3xl p-6">
+          <div class="text-2xl mb-3">⚡</div>
+          <h3 class="text-base font-black text-white mb-2" data-ar="أنظمة ويب وحجز مخصصة" data-en="Custom Web & Booking Systems">أنظمة ويب وحجز مخصصة</h3>
+          <p class="text-xs text-slate-400 leading-relaxed" data-ar="حاسبات تسعير، منيو QR، حجز مواعيد، وكتالوجات تفاعلية مع لوحة تحكم للمالك." data-en="Price calculators, QR menus, appointment booking & interactive catalogs with owner dashboards.">حاسبات تسعير، منيو QR، حجز مواعيد، وكتالوجات تفاعلية مع لوحة تحكم للمالك.</p>
+        </div>
+        <div class="glass-card rounded-3xl p-6">
+          <div class="text-2xl mb-3">🤖</div>
+          <h3 class="text-base font-black text-white mb-2" data-ar="أتمتة واتساب و CRM ذكي" data-en="WhatsApp Automation & CRM">أتمتة واتساب و CRM ذكي</h3>
+          <p class="text-xs text-slate-400 leading-relaxed" data-ar="ردود فورية ذكية، تحويل الطلبات والحجوزات لواتساب، ومتابعة العملاء آلياً بدون تكاليف AI." data-en="Instant smart replies, direct order routing to WhatsApp, and automated CRM follow-ups with zero AI credits.">ردود فورية ذكية، تحويل الطلبات والحجوزات لواتساب، ومتابعة العملاء آلياً بدون تكاليف AI.</p>
+        </div>
+        <div class="glass-card rounded-3xl p-6">
+          <div class="text-2xl mb-3">📍</div>
+          <h3 class="text-base font-black text-white mb-2" data-ar="مواقع سريعة و Google Maps SEO" data-en="High-Converting Sites & Maps SEO">مواقع سريعة و Google Maps SEO</h3>
+          <p class="text-xs text-slate-400 leading-relaxed" data-ar="ربط موقعك بخريطة جوجل مابس وتحسين الظهور في البحث لجذب عملاء يوميين في منطقتك." data-en="Link your site directly to Google Maps and optimize local search visibility to capture daily leads.">ربط موقعك بخريطة جوجل مابس وتحسين الظهور في البحث لجذب عملاء يوميين في منطقتك.</p>
+        </div>
+        <div class="glass-card rounded-3xl p-6">
+          <div class="text-2xl mb-3">🛡️</div>
+          <h3 class="text-base font-black text-white mb-2" data-ar="بنية Cloudflare Edge مجانية" data-en="Zero-Cost Cloudflare Edge">بنية Cloudflare Edge مجانية</h3>
+          <p class="text-xs text-slate-400 leading-relaxed" data-ar="سرعة تحميل فائقة، شهادة أمان SSL، واستضافة سحابية مجانية 0 جنيه سنوياً." data-en="Blazing-fast global CDN, SSL security, and 0 EGP/yr cloud hosting architecture.">سرعة تحميل فائقة، شهادة أمان SSL، واستضافة سحابية مجانية 0 جنيه سنوياً.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 Live Projects Showcase -->
+  <section id="solutions" class="py-16 max-w-7xl mx-auto px-4">
+    <!-- CEO Founder Pilot Program Banner -->
+    <div class="mb-10 p-5 md:p-6 rounded-3xl border-2 flex flex-col md:flex-row items-start md:items-center justify-between gap-4" style="background:linear-gradient(135deg,#0F2E26,#174237);border-color:#C5A059;color:#FBF9F5">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold mb-2" style="background:rgba(197,160,89,.2);color:#E3C788;border:1px solid #C5A059" data-ar="★ برنامج الشركاء الأوائل — Founder Pilot Program" data-en="★ Founder Pilot Program — Limited Slots">★ برنامج الشركاء الأوائل — Founder Pilot Program</div>
+        <h3 class="text-lg md:text-2xl font-black" style="color:#FBF9F5" data-ar="أول 5 عملاء مجاناً بالكامل لكل نظام من أنظمة نوفرا" data-en="First 5 Clients 100% FREE on Every Nuvra System">أول 5 عملاء مجاناً بالكامل لكل نظام من أنظمة نوفرا</h3>
+        <p class="text-xs md:text-sm mt-1" style="color:#CFE0DA" data-ar="نمنح أول 5 شركات/مصانع/عيادات في كل قطاع حساباً مجانياً شاملاً منظومة الـ ISO-ERP الكاملة والتخصيص باسم نشاطك. (مصانع الألبان: تم تفعيل عميل #1 من 5 — متبقي 4 أماكن مجانية)" data-en="We grant the first 5 businesses in each industry a 100% free full ISO-ERP account branded to their business. (Dairy ERP: 1/5 active — 4 free slots left)">نمنح أول 5 شركات/مصانع/عيادات في كل قطاع حساباً مجانياً شاملاً منظومة الـ ISO-ERP الكاملة والتخصيص باسم نشاطك. (مصانع الألبان: تم تفعيل عميل #1 من 5 — متبقي 4 أماكن مجانية)</p>
+      </div>
+      <a href="https://wa.me/201039542011?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%86%D9%88%D9%81%D8%B1%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D8%AD%D8%B3%D8%A7%D8%A8%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%20%D8%B6%D9%85%D9%86%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1" target="_blank" class="shrink-0 px-5 py-3 rounded-2xl text-xs md:text-sm font-black transition" style="background:linear-gradient(135deg,#E3C788,#C5A059);color:#0F2E26" data-ar="احجز حسابك المجاني عبر واتساب ←" data-en="Claim Free Pilot Slot →">احجز حسابك المجاني عبر واتساب ←</a>
+    </div>
+
+    <div class="text-center max-w-3xl mx-auto mb-8">
+      <h2 class="text-2xl md:text-4xl font-black text-white mb-3" data-ar="معرض المشاريع والحلول الحية (14 نظاماً + مصانع + SaaS)" data-en="Live Projects, Manufacturing ERPs &amp; SaaS Solutions (14 Apps)">معرض المشاريع والحلول الحية (14 نظاماً + مصانع + SaaS)</h2>
+      <p class="text-xs md:text-sm text-slate-400 mb-6" data-ar="اضغط على أي مشروع لتجربة النظام بالكامل مباشرة أو اضغط 👁️ معاينة لمشاهدته فوراً." data-en="Click any project to test live or tap 👁️ Preview for instant Desktop/Mobile view.">اضغط على أي مشروع لتجربة النظام بالكامل مباشرة أو اضغط 👁️ معاينة لمشاهدته فوراً.</p>
+      <div class="max-w-md mx-auto mb-5">
+        <input id="hubSearch" type="text" oninput="searchHub(this.value)" placeholder="🔍 ابحث عن مجالك (مصنع، ألبان، أجبان، متجر، عيادة، فندق، مطعم، عقارات...)" class="w-full px-4 py-2.5 rounded-2xl bg-slate-900 border border-slate-700 text-xs text-white focus:border-emerald-400 outline-none" />
+      </div>
+      <div class="flex flex-wrap justify-center gap-2">
+        <button onclick="filterHub('all',this)" class="f-btn px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black" data-ar="الكل (14)" data-en="All (14)">الكل (14)</button>
+        <button onclick="filterHub('manufacturing',this)" class="f-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold" data-ar="مصانع وتوزيع (ERP)" data-en="Manufacturing &amp; Van ERP">مصانع وتوزيع (ERP)</button>
+        <button onclick="filterHub('saas',this)" class="f-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold" data-ar="متاجر إلكترونية و SaaS" data-en="E-Commerce &amp; SaaS">متاجر إلكترونية و SaaS</button>
+        <button onclick="filterHub('medical',this)" class="f-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold" data-ar="عيادات وتجميل" data-en="Medical & Beauty">عيادات وتجميل</button>
+        <button onclick="filterHub('hospitality',this)" class="f-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold" data-ar="فنادق ومطاعم" data-en="Hotels & Food">فنادق ومطاعم</button>
+        <button onclick="filterHub('realestate',this)" class="f-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold" data-ar="عقارات وأثاث وتشطيب" data-en="Real Estate & Build">عقارات وأثاث وتشطيب</button>
+        <button onclick="filterHub('retail',this)" class="f-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold" data-ar="جيم وسيارات وأكاديميات" data-en="Gym, Auto & Edu">جيم وسيارات وأكاديميات</button>
+      </div>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div data-cat="manufacturing" class="hub-card group p-6 rounded-3xl glass-card hover:border-amber-400 transition flex flex-col justify-between" style="border:2px solid #C5A059">
+        <div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-amber-500 mb-2"><span>مصانع الأجبان والألبان والتوزيع</span><span>★ مجاني (متبقي 4/5)</span></div>
+          <h3 class="text-xl font-black text-white group-hover:text-amber-300 transition">Nuvra Dairy &amp; Van ERP</h3>
+          <p class="text-xs text-slate-400 mt-2">استلام اللبن الخام وفحص الدهن + تصنيع الجبن ومشتقات الألبان + صلاحية الثلاجة + عربية التوزيع كاش وآجل</p>
+        </div>
+        <div class="mt-5 flex items-center justify-between gap-2 text-xs font-black">
+          <a href="./dairy-erp/" class="text-emerald-400 hover:underline" data-ar="افتح النظام الحي ←" data-en="Launch Live →">افتح النظام الحي ←</a>
+          <button type="button" onclick="openPreview('./dairy-erp/','Nuvra Dairy ERP')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold" data-ar="👁️ معاينة" data-en="👁️ Preview">👁️ معاينة</button>
+        </div>
+      </div>
+      <div data-cat="manufacturing" class="hub-card group p-6 rounded-3xl glass-card hover:border-emerald-400 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-emerald-400 mb-2"><span>المصانع وخطوط الإنتاج (ISO-ERP)</span><span>★ مجاني لأول 5 مصانع</span></div>
+          <h3 class="text-xl font-black text-white group-hover:text-emerald-300 transition">FactoryOS Pro</h3>
+          <p class="text-xs text-slate-400 mt-2">أوامر تشغيل + جداول مكونات BOM + تخطيط MRP + فحص جودة ISO + قيود محاسبية IFRS</p>
+        </div>
+        <div class="mt-5 flex items-center justify-between gap-2 text-xs font-black">
+          <a href="./factory-os/" class="text-emerald-400 hover:underline" data-ar="افتح النظام الحي ←" data-en="Launch Live →">افتح النظام الحي ←</a>
+          <button type="button" onclick="openPreview('./factory-os/','FactoryOS Pro')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold" data-ar="👁️ معاينة" data-en="👁️ Preview">👁️ معاينة</button>
+        </div>
+      </div>
+      <div data-cat="saas" class="hub-card group p-6 rounded-3xl glass-card hover:border-emerald-400 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-emerald-400 mb-2"><span>المتاجر الإلكترونية</span><span>3,500–8,000 EGP</span></div>
+          <h3 class="text-xl font-black text-white group-hover:text-emerald-300 transition">ShopFlow</h3>
+          <p class="text-xs text-slate-400 mt-2">متجر إلكتروني كامل + سلة + كوبونات + واتساب</p>
+        </div>
+        <div class="mt-5 flex items-center justify-between gap-2 text-xs font-black">
+          <a href="./shop-flow/" class="text-emerald-400 hover:underline" data-ar="افتح النظام الحي ←" data-en="Launch Live →">افتح النظام الحي ←</a>
+          <button type="button" onclick="openPreview('./shop-flow/','ShopFlow')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold" data-ar="👁️ معاينة" data-en="👁️ Preview">👁️ معاينة</button>
+        </div>
+      </div>
+      <div data-cat="saas" class="hub-card group p-6 rounded-3xl glass-card hover:border-cyan-400 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-cyan-400 mb-2"><span>أنظمة SaaS و CRM</span><span>4,500–12,000 EGP</span></div>
+          <h3 class="text-xl font-black text-white group-hover:text-cyan-300 transition">PulseCRM</h3>
+          <p class="text-xs text-slate-400 mt-2">إدارة عملاء + صفقات + فواتير VAT واتساب</p>
+        </div>
+        <div class="mt-5 flex items-center justify-between gap-2 text-xs font-black">
+          <a href="./crm-pulse/" class="text-cyan-400 hover:underline" data-ar="افتح النظام الحي ←" data-en="Launch Live →">افتح النظام الحي ←</a>
+          <button type="button" onclick="openPreview('./crm-pulse/','PulseCRM')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold" data-ar="👁️ معاينة" data-en="👁️ Preview">👁️ معاينة</button>
+        </div>
+      </div>
+      <div data-cat="medical" class="hub-card group p-6 rounded-3xl glass-card hover:border-emerald-400 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-emerald-400 mb-2"><span>العيادات ومراكز الأسنان</span><span>3,500–7,000 EGP</span></div>
+          <h3 class="text-xl font-black text-white group-hover:text-emerald-300 transition">ClinicOS</h3>
+          <p class="text-xs text-slate-400 mt-2">حجز مواعيد + قبل وبعد + لوحة إدارة</p>
+        </div>
+        <div class="mt-5 flex items-center justify-between gap-2 text-xs font-black">
+          <a href="./clinic-os/" class="text-emerald-400 hover:underline" data-ar="افتح النظام الحي ←" data-en="Launch Live →">افتح النظام الحي ←</a>
+          <button type="button" onclick="openPreview('./clinic-os/','ClinicOS')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold" data-ar="👁️ معاينة" data-en="👁️ Preview">👁️ معاينة</button>
+        </div>
+      </div>
+      <div data-cat="hospitality" class="hub-card group p-6 rounded-3xl glass-card hover:border-cyan-400 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-cyan-400 mb-2"><span>الفنادق والمنتجعات</span><span>5,000–12,000 EGP</span></div>
+          <h3 class="text-xl font-black text-white group-hover:text-cyan-300 transition">DirectStay</h3>
+          <p class="text-xs text-slate-400 mt-2">حجز بدون عمولة + حاسبة الليالي + لوحة إدارة</p>
+        </div>
+        <div class="mt-5 flex items-center justify-between gap-2 text-xs font-black">
+          <a href="./direct-stay/" class="text-cyan-400 hover:underline" data-ar="افتح النظام الحي ←" data-en="Launch Live →">افتح النظام الحي ←</a>
+          <button type="button" onclick="openPreview('./direct-stay/','DirectStay')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold" data-ar="👁️ معاينة" data-en="👁️ Preview">👁️ معاينة</button>
+        </div>
+      </div>
+      <div data-cat="realestate" class="hub-card group p-6 rounded-3xl glass-card hover:border-amber-400 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-amber-400 mb-2"><span>العقارات والمطورين</span><span>5,000–15,000 EGP</span></div>
+          <h3 class="text-xl font-black text-white group-hover:text-amber-300 transition">PropDesk</h3>
+          <p class="text-xs text-slate-400 mt-2">وحدات + حاسبة المقدم والأقساط + لوحة إدارة</p>
+        </div>
+        <div class="mt-5 flex items-center justify-between gap-2 text-xs font-black">
+          <a href="./prop-desk/" class="text-amber-400 hover:underline" data-ar="افتح النظام الحي ←" data-en="Launch Live →">افتح النظام الحي ←</a>
+          <button type="button" onclick="openPreview('./prop-desk/','PropDesk')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold" data-ar="👁️ معاينة" data-en="👁️ Preview">👁️ معاينة</button>
+        </div>
+      </div>
+      <div data-cat="realestate" class="hub-card group p-6 rounded-3xl glass-card hover:border-amber-400 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-amber-400 mb-2"><span>معارض ومصانع الأثاث</span><span>4,000–10,000 EGP</span></div>
+          <h3 class="text-xl font-black text-white group-hover:text-amber-300 transition">FurniCatalog</h3>
+          <p class="text-xs text-slate-400 mt-2">كتالوج تفاعلي + تسعير وتصدير + لوحة إدارة</p>
+        </div>
+        <div class="mt-5 flex items-center justify-between gap-2 text-xs font-black">
+          <a href="./furni-catalog/" class="text-amber-400 hover:underline" data-ar="افتح النظام الحي ←" data-en="Launch Live →">افتح النظام الحي ←</a>
+          <button type="button" onclick="openPreview('./furni-catalog/','FurniCatalog')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold" data-ar="👁️ معاينة" data-en="👁️ Preview">👁️ معاينة</button>
+        </div>
+      </div>
+      <div data-cat="hospitality" class="hub-card group p-6 rounded-3xl glass-card hover:border-orange-400 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-orange-400 mb-2"><span>المطاعم والكافيهات</span><span>2,500–5,000 EGP</span></div>
+          <h3 class="text-xl font-black text-white group-hover:text-orange-300 transition">MenuFlow</h3>
+          <p class="text-xs text-slate-400 mt-2">منيو QR + سلة طلبات حية + لوحة إدارة</p>
+        </div>
+        <div class="mt-5 flex items-center justify-between gap-2 text-xs font-black">
+          <a href="./menu-flow/" class="text-orange-400 hover:underline" data-ar="افتح النظام الحي ←" data-en="Launch Live →">افتح النظام الحي ←</a>
+          <button type="button" onclick="openPreview('./menu-flow/','MenuFlow')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold" data-ar="👁️ معاينة" data-en="👁️ Preview">👁️ معاينة</button>
+        </div>
+      </div>
+      <div data-cat="retail" class="hub-card group p-6 rounded-3xl glass-card hover:border-red-400 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-red-400 mb-2"><span>الجيمات والأكاديميات</span><span>3,000–6,000 EGP</span></div>
+          <h3 class="text-xl font-black text-white group-hover:text-red-300 transition">FitPass</h3>
+          <p class="text-xs text-slate-400 mt-2">حاسبة BMI + تمرينة مجانية + لوحة إدارة</p>
+        </div>
+        <div class="mt-5 flex items-center justify-between gap-2 text-xs font-black">
+          <a href="./fit-pass/" class="text-red-400 hover:underline" data-ar="افتح النظام الحي ←" data-en="Launch Live →">افتح النظام الحي ←</a>
+          <button type="button" onclick="openPreview('./fit-pass/','FitPass')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold" data-ar="👁️ معاينة" data-en="👁️ Preview">👁️ معاينة</button>
+        </div>
+      </div>
+      <div data-cat="realestate" class="hub-card group p-6 rounded-3xl glass-card hover:border-orange-400 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-orange-400 mb-2"><span>التشطيبات والمقاولات</span><span>4,000–9,000 EGP</span></div>
+          <h3 class="text-xl font-black text-white group-hover:text-orange-300 transition">BuildQuote</h3>
+          <p class="text-xs text-slate-400 mt-2">حاسبة تشطيب بالمتر + معاينة + لوحة إدارة</p>
+        </div>
+        <div class="mt-5 flex items-center justify-between gap-2 text-xs font-black">
+          <a href="./build-quote/" class="text-orange-400 hover:underline" data-ar="افتح النظام الحي ←" data-en="Launch Live →">افتح النظام الحي ←</a>
+          <button type="button" onclick="openPreview('./build-quote/','BuildQuote')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold" data-ar="👁️ معاينة" data-en="👁️ Preview">👁️ معاينة</button>
+        </div>
+      </div>
+      <div data-cat="medical" class="hub-card group p-6 rounded-3xl glass-card hover:border-rose-400 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-rose-400 mb-2"><span>البيوتي سنتر والسبا</span><span>2,500–5,000 EGP</span></div>
+          <h3 class="text-xl font-black text-white group-hover:text-rose-300 transition">GlowBook</h3>
+          <p class="text-xs text-slate-400 mt-2">اختيار خدمات + باقات عرائس + لوحة إدارة</p>
+        </div>
+        <div class="mt-5 flex items-center justify-between gap-2 text-xs font-black">
+          <a href="./glow-book/" class="text-rose-400 hover:underline" data-ar="افتح النظام الحي ←" data-en="Launch Live →">افتح النظام الحي ←</a>
+          <button type="button" onclick="openPreview('./glow-book/','GlowBook')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold" data-ar="👁️ معاينة" data-en="👁️ Preview">👁️ معاينة</button>
+        </div>
+      </div>
+      <div data-cat="retail" class="hub-card group p-6 rounded-3xl glass-card hover:border-sky-400 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-sky-400 mb-2"><span>تأجير وصيانة السيارات</span><span>3,500–8,000 EGP</span></div>
+          <h3 class="text-xl font-black text-white group-hover:text-sky-300 transition">AutoHub</h3>
+          <p class="text-xs text-slate-400 mt-2">أسطول سيارات + حاسبة الأيام + لوحة إدارة</p>
+        </div>
+        <div class="mt-5 flex items-center justify-between gap-2 text-xs font-black">
+          <a href="./auto-hub/" class="text-sky-400 hover:underline" data-ar="افتح النظام الحي ←" data-en="Launch Live →">افتح النظام الحي ←</a>
+          <button type="button" onclick="openPreview('./auto-hub/','AutoHub')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold" data-ar="👁️ معاينة" data-en="👁️ Preview">👁️ معاينة</button>
+        </div>
+      </div>
+      <div data-cat="retail" class="hub-card group p-6 rounded-3xl glass-card hover:border-indigo-400 transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-indigo-400 mb-2"><span>الحضانات والأكاديميات</span><span>3,500–7,000 EGP</span></div>
+          <h3 class="text-xl font-black text-white group-hover:text-indigo-300 transition">EduEnroll</h3>
+          <p class="text-xs text-slate-400 mt-2">دليل برامج + استمارة تسجيل + لوحة إدارة</p>
+        </div>
+        <div class="mt-5 flex items-center justify-between gap-2 text-xs font-black">
+          <a href="./edu-enroll/" class="text-indigo-400 hover:underline" data-ar="افتح النظام الحي ←" data-en="Launch Live →">افتح النظام الحي ←</a>
+          <button type="button" onclick="openPreview('./edu-enroll/','EduEnroll')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold" data-ar="👁️ معاينة" data-en="👁️ Preview">👁️ معاينة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Work (3 Steps) -->
+  <section id="process" class="py-16 border-t border-slate-800 bg-slate-950/50">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-black text-center text-white mb-10" data-ar="كيف نستلم ونطلق مشروعك في 3 خطوات؟" data-en="How We Launch Your System in 3 Steps">كيف نستلم ونطلق مشروعك في 3 خطوات؟</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-3xl p-7">
+          <div class="text-xs font-black text-emerald-400 mb-2">01 / SCOPE</div>
+          <h3 class="text-lg font-black text-white mb-2" data-ar="اختر النظام وأرسل بياناتك" data-en="Pick Your System & Share Details">اختر النظام وأرسل بياناتك</h3>
+          <p class="text-xs text-slate-400 leading-relaxed" data-ar="اختر أحد الأنظمة الـ 10 أو اطلب حلاً مخصصاً، وأرسل اللوجو والصور والأسعار عبر الواتساب." data-en="Pick one of our 10 industry systems or request a custom build, and send your logo, photos & prices via WhatsApp.">اختر أحد الأنظمة الـ 10 أو اطلب حلاً مخصصاً، وأرسل اللوجو والصور والأسعار عبر الواتساب.</p>
+        </div>
+        <div class="glass-card rounded-3xl p-7">
+          <div class="text-xs font-black text-emerald-400 mb-2">02 / BUILD</div>
+          <h3 class="text-lg font-black text-white mb-2" data-ar="تخصيص الهوية والربط الآلي" data-en="Brand Customization & Integration">تخصيص الهوية والربط الآلي</h3>
+          <p class="text-xs text-slate-400 leading-relaxed" data-ar="نخصص التصميم بألوان علامتك التجارية ونربطه برقم الواتساب وخرائط جوجل ولوحة التحكم." data-en="We customize the UI to your brand colors and wire WhatsApp routing, Google Maps & admin previews.">نخصص التصميم بألوان علامتك التجارية ونربطه برقم الواتساب وخرائط جوجل ولوحة التحكم.</p>
+        </div>
+        <div class="glass-card rounded-3xl p-7">
+          <div class="text-xs font-black text-emerald-400 mb-2">03 / LAUNCH</div>
+          <h3 class="text-lg font-black text-white mb-2" data-ar="الإطلاق خلال 24–48 ساعة" data-en="Go Live in 24–48 Hours">الإطلاق خلال 24–48 ساعة</h3>
+          <p class="text-xs text-slate-400 leading-relaxed" data-ar="نطلق الموقع على Cloudflare Edge مع دومين .com وSSL وتدريب سريع لفريقك." data-en="We deploy on Cloudflare Edge with .com domain, SSL security, and team onboarding.">نطلق الموقع على Cloudflare Edge مع دومين .com وSSL وتدريب سريع لفريقك.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive ROI & Commission Savings Calculator -->
+  <section id="roi" class="py-14 border-t border-slate-800 bg-slate-950/60">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="glass-card rounded-3xl p-7 md:p-9">
+        <div class="text-center mb-6">
+          <h2 class="text-2xl md:text-3xl font-black text-white mb-2" data-ar="احسب كام بتخسر سنوياً في العمولات والاستضافة" data-en="Calculate How Much You Save Annually With Nuvra">احسب كام بتخسر سنوياً في العمولات والاستضافة</h2>
+          <p class="text-xs text-slate-400" data-ar="حرك المؤشر لترى المبلغ الذي سيبقى في جيبك كل سنة عند التحول لنظام Nuvra بدون عمولات." data-en="Slide to see how much stays in your pocket every year with 0% commission &amp; 0 hosting fees.">حرك المؤشر لترى المبلغ الذي سيبقى في جيبك كل سنة عند التحول لنظام Nuvra بدون عمولات.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6 mb-6 text-xs">
+          <div>
+            <div class="flex justify-between font-bold text-slate-300 mb-2"><span data-ar="عدد الحجوزات / الطلبات شهرياً" data-en="Monthly Bookings / Orders">عدد الحجوزات / الطلبات شهرياً</span><span id="roiOrdVal" class="text-emerald-400">60</span></div>
+            <input id="roiOrd" type="range" min="10" max="500" step="10" value="60" oninput="updateROI()" class="w-full accent-emerald-500" />
+          </div>
+          <div>
+            <div class="flex justify-between font-bold text-slate-300 mb-2"><span data-ar="عمولة المنصة الحالية (%)" data-en="Current Platform Commission (%)">عمولة المنصة الحالية (%)</span><span id="roiComVal" class="text-emerald-400">15%</span></div>
+            <input id="roiCom" type="range" min="5" max="30" step="1" value="15" oninput="updateROI()" class="w-full accent-emerald-500" />
+          </div>
+        </div>
+        <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <div class="text-xs text-slate-300" data-ar="توفيرك السنوي المتوقع مع Nuvra (عمولات + استضافة):" data-en="Estimated Annual Savings with Nuvra (Commissions + Hosting):">توفيرك السنوي المتوقع مع Nuvra (عمولات + استضافة):</div>
+            <div id="roiSave" class="text-3xl font-black text-emerald-400">57,600 EGP / yr</div>
+          </div>
+          <a href="#quote" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition" data-ar="احجز نظامك الآن وابدأ التوفير ←" data-en="Start Saving Now →">احجز نظامك الآن وابدأ التوفير ←</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Nuvra vs Traditional Agencies & Marketplaces -->
+  <section class="py-14 border-t border-slate-800 bg-slate-950/40">
+    <div class="max-w-5xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-black text-center text-white mb-8" data-ar="لماذا يختار أصحاب الأعمال Nuvra بدلاً من الشركات التقليدية؟" data-en="Why Businesses Choose Nuvra Over Traditional Agencies &amp; Marketplaces">لماذا يختار أصحاب الأعمال Nuvra بدلاً من الشركات التقليدية؟</h2>
+      <div class="grid md:grid-cols-2 gap-6 text-xs md:text-sm">
+        <div class="glass-card rounded-3xl p-7 border-2 border-emerald-500/70">
+          <div class="font-black text-emerald-400 text-base mb-4">✅ Nuvra (نوفرا للحلول الذكية)</div>
+          <ul class="space-y-2.5 text-slate-200">
+            <li data-ar="⚡ تسليم كامل خلال 24–48 ساعة فقط" data-en="⚡ Full custom launch in 24–48 hours">⚡ تسليم كامل خلال 24–48 ساعة فقط</li>
+            <li data-ar="💸 0 مصاريف استضافة سنوية (Cloudflare Edge + SSL)" data-en="💸 0/yr hosting fees (Cloudflare Edge + SSL)">💸 0 مصاريف استضافة سنوية (Cloudflare Edge + SSL)</li>
+            <li data-ar="🔓 0% عمولة على الحجوزات والطلبات (واتساب مباشر)" data-en="🔓 0% commission on bookings &amp; orders (Direct WhatsApp)">🔓 0% عمولة على الحجوزات والطلبات (واتساب مباشر)</li>
+            <li data-ar="🌍 عربي + إنجليزي + تسعير محلي لمصر والخليج والعالم" data-en="🌍 Bilingual AR/EN + local currency pricing across MENA &amp; Global">🌍 عربي + إنجليزي + تسعير محلي لمصر والخليج والعالم</li>
+          </ul>
+        </div>
+        <div class="glass-card rounded-3xl p-7 border border-slate-800 opacity-85">
+          <div class="font-black text-rose-400 text-base mb-4" data-ar="❌ الشركات التقليدية ومنصات الوساطة" data-en="❌ Traditional Agencies &amp; Commission Apps">❌ الشركات التقليدية ومنصات الوساطة</div>
+          <ul class="space-y-2.5 text-slate-400">
+            <li data-ar="⏳ تستغرق 3 إلى 6 أسابيع للتسليم" data-en="⏳ 3 to 6 weeks slow delivery">⏳ تستغرق 3 إلى 6 أسابيع للتسليم</li>
+            <li data-ar="💳 اشتراكات استضافة وصيانة شهرية وسنوية مرتفعة" data-en="💳 Expensive recurring monthly hosting &amp; maintenance fees">💳 اشتراكات استضافة وصيانة شهرية وسنوية مرتفعة</li>
+            <li data-ar="📉 عمولات 15%–30% على كل حجز أو طلب عميل" data-en="📉 15%–30% commission cut on every single customer order">📉 عمولات 15%–30% على كل حجز أو طلب عميل</li>
+            <li data-ar="🔒 بيانات عملائك مملوكة للمنصة وليس لنشاطك" data-en="🔒 Platform owns your customers instead of your brand">🔒 بيانات عملائك مملوكة للمنصة وليس لنشاطك</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparent 3-Tier Pricing + Multi-Currency Switcher -->
+  <section id="pricing" class="py-16 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-black text-center text-white mb-3" data-ar="باقات مرنة: امتلاك كامل أو اشتراك SaaS شهري/سنوي" data-en="Flexible Plans: One-Time Ownership or Monthly / Yearly SaaS">باقات مرنة: امتلاك كامل أو اشتراك SaaS شهري/سنوي</h2>
+      <p class="text-xs text-slate-400 text-center mb-5" data-ar="اختر نظام الدفع (دفع مرة واحدة أو اشتراك شهري/سنوي) وعملة بلدك:" data-en="Choose billing mode (One-Time, Monthly, or Yearly SaaS) and your local currency:">اختر نظام الدفع (دفع مرة واحدة أو اشتراك شهري/سنوي) وعملة بلدك:</p>
+      <div class="flex flex-wrap justify-center gap-2 mb-5">
+        <button onclick="setBilling('onetime',this)" class="bill-btn px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black" data-ar="💳 دفع مرة واحدة (امتلاك)" data-en="💳 One-Time Ownership">💳 دفع مرة واحدة (امتلاك)</button>
+        <button onclick="setBilling('monthly',this)" class="bill-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold" data-ar="🔄 اشتراك شهري (SaaS)" data-en="🔄 Monthly SaaS">🔄 اشتراك شهري (SaaS)</button>
+        <button onclick="setBilling('yearly',this)" class="bill-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold" data-ar="🎁 اشتراك سنوي (شهرين مجاناً)" data-en="🎁 Yearly SaaS (2 Months Free)">🎁 اشتراك سنوي (شهرين مجاناً)</button>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2 mb-10">
+        <button onclick="setCurrency('EGP',this)" class="cur-btn px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black">🇪🇬 EGP</button>
+        <button onclick="setCurrency('SAR',this)" class="cur-btn px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">🇸🇦 SAR</button>
+        <button onclick="setCurrency('AED',this)" class="cur-btn px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">🇦🇪 AED</button>
+        <button onclick="setCurrency('KWD',this)" class="cur-btn px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">🇰🇼 KWD</button>
+        <button onclick="setCurrency('QAR',this)" class="cur-btn px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">🇶🇦 QAR</button>
+        <button onclick="setCurrency('LYD',this)" class="cur-btn px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">🇱🇾 LYD</button>
+        <button onclick="setCurrency('JOD',this)" class="cur-btn px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">🇯🇴 JOD</button>
+        <button onclick="setCurrency('USD',this)" class="cur-btn px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">🌍 USD</button>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-3xl p-7"><div class="text-xs font-bold text-slate-400">Startup / Starter</div><div id="pStarter" class="text-3xl font-black text-white my-2">2,500 EGP</div><p class="text-xs text-slate-400 mb-5" data-ar="تخصيص كامل بصوركم وأسعاركم + عربي/إنجليزي + استضافة Cloudflare مجانية 0 سنوياً." data-en="Full branding + AR/EN + 0/yr Cloudflare hosting.">تخصيص كامل بصوركم وأسعاركم + عربي/إنجليزي + استضافة Cloudflare مجانية 0 سنوياً.</p><a id="lStarter" href="https://wa.me/201039542011?text=Startup%202500%20EGP" target="_blank" class="block text-center py-3 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 font-black text-xs transition" data-ar="اطلب باقة Startup" data-en="Order Startup">اطلب باقة Startup</a></div>
+        <div class="glass-card rounded-3xl p-7 border-2 border-emerald-500"><div class="text-xs font-bold text-emerald-400">Pro (الأكثر طلباً)</div><div id="pPro" class="text-3xl font-black text-white my-2">4,500 EGP</div><p class="text-xs text-slate-300 mb-5" data-ar="كل مميزات Startup + دومين .com لأول سنة + ربط بخرائط جوجل + 3 شهور تعديلات مجانية." data-en="All Startup features + .com domain Year 1 + Google Maps sync + 3 months updates.">كل مميزات Startup + دومين .com لأول سنة + ربط بخرائط جوجل + 3 شهور تعديلات مجانية.</p><a id="lPro" href="https://wa.me/201039542011?text=Pro%204500%20EGP" target="_blank" class="block text-center py-3 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs" data-ar="اطلب باقة Pro ←" data-en="Order Pro →">اطلب باقة Pro ←</a></div>
+        <div class="glass-card rounded-3xl p-7"><div class="text-xs font-bold text-amber-400">Global Growth &amp; Enterprise</div><div id="pEnt" class="text-3xl font-black text-white my-2">7,500+ EGP</div><p class="text-xs text-slate-400 mb-5" data-ar="نظام مخصص بالكامل بقاعدة بيانات ولوحة تحكم وأتمتة حجز وطلبات على الواتساب + تهيئة SEO." data-en="Custom database, admin dashboard, WhatsApp order automation &amp; SEO setup.">نظام مخصص بالكامل بقاعدة بيانات ولوحة تحكم وأتمتة حجز وطلبات على الواتساب + تهيئة SEO.</p><a id="lEnt" href="https://wa.me/201039542011?text=Global%20Enterprise%207500%20EGP" target="_blank" class="block text-center py-3 rounded-xl bg-slate-800 hover:bg-amber-500 hover:text-slate-950 font-black text-xs transition" data-ar="تواصل للتفاصيل" data-en="Contact Sales">تواصل للتفاصيل</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Custom Quote Calculator -->
+  <section id="quote" class="py-16 border-t border-slate-800 bg-slate-950/60">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="glass-card rounded-3xl p-7 md:p-10">
+        <div class="text-center mb-8">
+          <h2 class="text-2xl md:text-3xl font-black text-white mb-2" data-ar="احسب تكلفة مشروعك وأرسلها للواتساب فوراً" data-en="Interactive Project Quote Calculator">احسب تكلفة مشروعك وأرسلها للواتساب فوراً</h2>
+          <p class="text-xs text-slate-400" data-ar="حدد نوع نشاطك والباقة والإضافات لتحصل على تقدير فوري بدون أي تكاليف مخفية." data-en="Select your industry, package & add-ons for an instant transparent estimate.">حدد نوع نشاطك والباقة والإضافات لتحصل على تقدير فوري بدون أي تكاليف مخفية.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 mb-5">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5" data-ar="اسم النشاط / الشركة" data-en="Business / Company Name">اسم النشاط / الشركة</label>
+            <input id="qBiz" type="text" placeholder="مثال: عيادة النور / فندق السلام" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:border-emerald-400 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5" data-ar="المجال / النظام" data-en="Industry / Solution">المجال / النظام</label>
+            <select id="qInd" onchange="updateQuote()" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:border-emerald-400 outline-none">
+              <option value="ShopFlow (متجر إلكتروني)">ShopFlow — متجر إلكتروني وسلة واتساب</option>
+              <option value="PulseCRM (نظام SaaS)">PulseCRM — نظام SaaS لإدارة العملاء والفواتير</option>
+              <option value="ClinicOS (عيادات)">ClinicOS — عيادات ومراكز طبية</option>
+              <option value="DirectStay (فنادق)">DirectStay — فنادق وشاليهات</option>
+              <option value="PropDesk (عقارات)">PropDesk — عقارات وتطوير</option>
+              <option value="FurniCatalog (أثاث)">FurniCatalog — أثاث ومعارض</option>
+              <option value="MenuFlow (مطاعم)">MenuFlow — مطاعم وكافيهات</option>
+              <option value="FitPass (جيم)">FitPass — جيم ولياقة</option>
+              <option value="BuildQuote (مقاولات)">BuildQuote — تشطيبات ومقاولات</option>
+              <option value="GlowBook (تجميل)">GlowBook — بيوتي سنتر وسبا</option>
+              <option value="AutoHub (سيارات)">AutoHub — سيارات وصيانة</option>
+              <option value="EduEnroll (أكاديميات)">EduEnroll — أكاديميات وحضانات</option>
+              <option value="Custom System (نظام خاص)">Custom System — نظام خاص بالكامل</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-5">
+          <label class="block text-xs font-bold text-slate-300 mb-1.5" data-ar="اختر الباقة" data-en="Select Package">اختر الباقة</label>
+          <select id="qPkg" onchange="updateQuote()" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:border-emerald-400 outline-none">
+            <option value="starter">Startup — 2,500 EGP (تخصيص + عربي/إنجليزي + استضافة مجانية)</option>
+            <option value="pro" selected>Pro — 4,500 EGP (+ دومين .com سنة + خرائط جوجل + 3 شهور تعديلات)</option>
+            <option value="ent">Global Enterprise — 7,500 EGP (+ لوحة تحكم + أتمتة واتساب + SEO)</option>
+          </select>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3 mb-6 text-xs">
+          <label class="flex items-center gap-2 p-3 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer">
+            <input type="checkbox" class="q-addon accent-emerald-500" value="0" data-label="أتمتة ردود واتساب" onchange="updateQuote()" />
+            <span id="aLbl0">أتمتة ردود واتساب (+1,500 EGP)</span>
+          </label>
+          <label class="flex items-center gap-2 p-3 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer">
+            <input type="checkbox" class="q-addon accent-emerald-500" value="1" data-label="تهيئة Google Maps SEO" onchange="updateQuote()" />
+            <span id="aLbl1">تهيئة Google SEO (+1,000 EGP)</span>
+          </label>
+          <label class="flex items-center gap-2 p-3 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer">
+            <input type="checkbox" class="q-addon accent-emerald-500" value="2" data-label="حاسبة/كتالوج متقدم" onchange="updateQuote()" />
+            <span id="aLbl2">حاسبة/كتالوج إضافي (+1,200 EGP)</span>
+          </label>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+          <div>
+            <div class="text-xs text-slate-300" data-ar="التقدير الإجمالي (دفع مرة واحدة · استضافة 0 جنيه/سنة):" data-en="Estimated Total (One-time · 0 EGP/yr hosting):">التقدير الإجمالي (دفع مرة واحدة · استضافة 0 جنيه/سنة):</div>
+            <div id="qTotal" class="text-3xl font-black text-emerald-400">4,500 EGP</div>
+          </div>
+          <button onclick="sendQuoteWA()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition" data-ar="أرسل العرض للواتساب الآن ←" data-en="Send Quote to WhatsApp →">أرسل العرض للواتساب الآن ←</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section id="faq" class="py-16 border-t border-slate-800">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-black text-center text-white mb-8" data-ar="الأسئلة الشائعة" data-en="Frequently Asked Questions">الأسئلة الشائعة</h2>
+      <div class="space-y-3">
+        <div class="faq-item glass-card rounded-2xl p-5 cursor-pointer" onclick="this.classList.toggle('open')">
+          <div class="flex items-center justify-between font-bold text-sm text-white"><span data-ar="هل توجد أي مصاريف شهرية أو سنوية للاستضافة؟" data-en="Are there any monthly or annual hosting fees?">هل توجد أي مصاريف شهرية أو سنوية للاستضافة؟</span><span class="faq-icon text-emerald-400 text-lg transition">+</span></div>
+          <div class="faq-body text-xs text-slate-400 mt-2 leading-relaxed" data-ar="لا، نستضيف موقعك على شبكة Cloudflare Edge المجانية بسرعة فائقة وSSL بدون أي اشتراك شهري. التكلفة السنوية الوحيدة هي تجديد الدومين (.com) إن رغبت به (~600–700 ج.م/سنة)." data-en="No. Your site runs on Cloudflare Edge with SSL for 0 EGP/yr. The only optional annual cost is renewing a custom .com domain (~600–700 EGP/yr).">لا، نستضيف موقعك على شبكة Cloudflare Edge المجانية بسرعة فائقة وSSL بدون أي اشتراك شهري. التكلفة السنوية الوحيدة هي تجديد الدومين (.com) إن رغبت به (~600–700 ج.م/سنة).</div>
+        </div>
+        <div class="faq-item glass-card rounded-2xl p-5 cursor-pointer" onclick="this.classList.toggle('open')">
+          <div class="flex items-center justify-between font-bold text-sm text-white"><span data-ar="كم يستغرق تجهيز وتسليم النظام الخاص بي؟" data-en="How fast is delivery?">كم يستغرق تجهيز وتسليم النظام الخاص بي؟</span><span class="faq-icon text-emerald-400 text-lg transition">+</span></div>
+          <div class="faq-body text-xs text-slate-400 mt-2 leading-relaxed" data-ar="خلال 24 إلى 48 ساعة فقط من استلام اللوجو والصور والأسعار للأنظمة الجاهزة، ومن 3 إلى 5 أيام للأنظمة المخصصة بالكامل." data-en="24 to 48 hours for our 10 industry systems once we receive your logo, photos & pricing, and 3–5 days for fully custom enterprise builds.">خلال 24 إلى 48 ساعة فقط من استلام اللوجو والصور والأسعار للأنظمة الجاهزة، ومن 3 إلى 5 أيام للأنظمة المخصصة بالكامل.</div>
+        </div>
+        <div class="faq-item glass-card rounded-2xl p-5 cursor-pointer" onclick="this.classList.toggle('open')">
+          <div class="flex items-center justify-between font-bold text-sm text-white"><span data-ar="ما هي طريقة الدفع المتاحة؟" data-en="How do payments work?">ما هي طريقة الدفع المتاحة؟</span><span class="faq-icon text-emerald-400 text-lg transition">+</span></div>
+          <div class="faq-body text-xs text-slate-400 mt-2 leading-relaxed" data-ar="50% عند تأكيد البدء و50% بعد معاينة النسخة الحية والموافقة عليها. متاح الدفع عبر InstaPay أو Vodafone Cash." data-en="50% upon kickoff and 50% after you review and approve the live system. Accepted via InstaPay or Vodafone Cash.">50% عند تأكيد البدء و50% بعد معاينة النسخة الحية والموافقة عليها. متاح الدفع عبر InstaPay أو Vodafone Cash.</div>
+        </div>
+        <div class="faq-item glass-card rounded-2xl p-5 cursor-pointer" onclick="this.classList.toggle('open')">
+          <div class="flex items-center justify-between font-bold text-sm text-white"><span data-ar="هل يمكن تعديل الألوان والأسعار وإضافة خدمات لاحقاً؟" data-en="Can we customize colors, prices, and features later?">هل يمكن تعديل الألوان والأسعار وإضافة خدمات لاحقاً؟</span><span class="faq-icon text-emerald-400 text-lg transition">+</span></div>
+          <div class="faq-body text-xs text-slate-400 mt-2 leading-relaxed" data-ar="بالتأكيد! باقات Pro و Growth تشمل 3 شهور تعديلات مجانية لتحديث الأسعار والصور والعروض في أي وقت." data-en="Yes! Pro & Growth packages include 3 months of free updates for your prices, photos, and offers.">بالتأكيد! باقات Pro و Growth تشمل 3 شهور تعديلات مجانية لتحديث الأسعار والصور والعروض في أي وقت.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Business Impact & Case Studies -->
+  <section class="py-14 border-t border-slate-800 bg-slate-950/50">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-black text-center text-white mb-8" data-ar="نتائج حقيقية مع عملائنا (قبل وبعد Nuvra)" data-en="Real Business Impact (Before &amp; After Nuvra)">نتائج حقيقية مع عملائنا (قبل وبعد Nuvra)</h2>
+      <div class="grid md:grid-cols-3 gap-5 text-xs">
+        <div class="glass-card rounded-3xl p-6"><div class="text-emerald-400 font-black text-xl mb-1">-20% عمولات</div><div class="font-bold text-white mb-2">الفنادق والشاليهات (DirectStay)</div><p class="text-slate-400 leading-relaxed">«تحوّل 65% من الحجوزات للرابط المباشر بدون عمولة منصات وبرد فوري على واتساب.»</p></div>
+        <div class="glass-card rounded-3xl p-6"><div class="text-cyan-400 font-black text-xl mb-1">3× طلبات أسرع</div><div class="font-bold text-white mb-2">المتاجر الإلكترونية (ShopFlow)</div><p class="text-slate-400 leading-relaxed">«العميل يختار المنتجات ويطبق كوبون الخصم ويؤكد طلبه على واتساب في 30 ثانية بدون اشتراك شهري.»</p></div>
+        <div class="glass-card rounded-3xl p-6"><div class="text-amber-400 font-black text-xl mb-1">0 EGP/yr استضافة</div><div class="font-bold text-white mb-2">العيادات والشركات (ClinicOS &amp; PulseCRM)</div><p class="text-slate-400 leading-relaxed">«وفرنا 4,500 جنيه سنوياً استضافة مع حجز مواعيد وفواتير تلقائية بضغطة زر.»</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Demo Preview Modal -->
+  <div id="previewModal" class="fixed inset-0 z-[70] hidden bg-black/85 backdrop-blur-sm p-3 md:p-6 flex flex-col">
+    <div class="flex items-center justify-between gap-3 bg-slate-900 border border-slate-700 rounded-t-2xl px-4 py-3">
+      <div class="font-black text-emerald-400 text-sm" id="prevTitle">Live Preview</div>
+      <div class="flex items-center gap-2 text-xs">
+        <button onclick="setPrevSize('100%')" class="px-3 py-1 rounded-lg bg-slate-800 text-white font-bold">💻 Desktop</button>
+        <button onclick="setPrevSize('390px')" class="px-3 py-1 rounded-lg bg-slate-800 text-white font-bold">📱 Mobile</button>
+        <a id="prevOpenNew" href="#" target="_blank" class="px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black">فتح كامل ↗</a>
+        <button onclick="closePreview()" class="px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-black">✕</button>
+      </div>
+    </div>
+    <div class="flex-1 bg-slate-950 border-x border-b border-slate-700 rounded-b-2xl flex justify-center overflow-hidden">
+      <iframe id="prevFrame" src="" style="width:100%;height:100%;border:0;transition:width .25s ease;background:#060910"></iframe>
+    </div>
+  </div>
+
+  <!-- 0-Credit Ask Nuvra Interactive Concierge -->
+  <div id="askBox" class="fixed bottom-20 left-5 z-[60] hidden w-80 max-w-[90vw] bg-slate-900 border border-emerald-500/40 rounded-2xl shadow-2xl overflow-hidden text-xs">
+    <div class="bg-emerald-500/15 px-4 py-3 flex items-center justify-between border-b border-slate-800">
+      <span class="font-black text-emerald-400">🤖 مساعد Nuvra الفوري</span>
+      <button onclick="document.getElementById('askBox').classList.add('hidden')" class="text-slate-400 hover:text-white">✕</button>
+    </div>
+    <div id="askLog" class="p-3 space-y-2 max-h-56 overflow-y-auto text-slate-200">
+      <div class="p-2.5 rounded-xl bg-slate-800">أهلاً بك! اختر سؤالاً أو اكتب استفسارك وسأرد عليك فوراً:</div>
+    </div>
+    <div class="p-2.5 border-t border-slate-800 flex flex-wrap gap-1.5">
+      <button onclick="askNuvra('الأسعار')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 font-bold">💰 الأسعار</button>
+      <button onclick="askNuvra('متجر إلكتروني')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 font-bold">🛒 متجر إلكتروني</button>
+      <button onclick="askNuvra('SaaS')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 font-bold">⚡ نظام SaaS</button>
+      <button onclick="askNuvra('مدة التسليم')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 font-bold">⏱️ مدة التسليم</button>
+    </div>
+  </div>
+
+  <!-- Sticky Mobile Bottom Action Bar -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#060910]/95 backdrop-blur border-t border-slate-800 p-2.5 flex gap-2">
+    <a href="https://wa.me/201039542011?text=Hello%20Nuvra!" target="_blank" class="flex-1 text-center py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">💬 اطلب نظامك واتساب</a>
+    <a href="#quote" class="px-4 py-2.5 rounded-xl bg-slate-800 text-white font-bold text-xs">🧮 احسب السعر</a>
+  </div>
+
+  <footer class="py-8 pb-20 md:pb-8 border-t border-slate-800 text-center text-xs text-slate-500">© 2026 Nuvra (نوفرا للحلول الذكية) · WhatsApp: +20 10 3954 2011 · Zero-Cost Edge Architecture</footer>
+  <button onclick="document.getElementById('askBox').classList.toggle('hidden')" aria-label="Ask Nuvra" class="hidden md:flex fixed bottom-5 left-5 z-50 items-center gap-2 px-4 py-3 rounded-full bg-slate-900 border border-emerald-500/50 hover:bg-slate-800 text-emerald-300 font-black text-xs shadow-2xl transition">
+    <span>🤖</span><span data-ar="اسأل Nuvra" data-en="Ask Nuvra">اسأل Nuvra</span>
+  </button>
+  <a href="https://wa.me/201039542011?text=Hello%20Nuvra!" target="_blank" aria-label="Chat on WhatsApp" class="hidden md:flex fixed bottom-5 right-5 z-50 items-center gap-2 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-2xl shadow-emerald-500/30 transition">
+    <span>💬</span><span data-ar="تحدث معنا واتساب" data-en="Chat on WhatsApp">تحدث معنا واتساب</span>
+  </a>
+  <script>
+    let lang = 'ar';
+    function toggleLang() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.body.classList.toggle('en-font', lang === 'en');
+      const btn = document.getElementById('langBtn');
+      if (btn) btn.textContent = lang === 'ar' ? 'EN' : 'عربي';
+      document.querySelectorAll('[data-ar]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+    }
+    if (window.gsap) {
+      if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+      gsap.from('.hero-stagger > *', { y: 20, opacity: 0, duration: 0.65, stagger: 0.08, ease: 'power3.out' });
+    }
+    function filterHub(cat, btn){
+      document.querySelectorAll('.f-btn').forEach(b=>{b.classList.remove('bg-emerald-500','text-slate-950');b.classList.add('bg-slate-800','text-slate-200');});
+      btn.classList.add('bg-emerald-500','text-slate-950'); btn.classList.remove('bg-slate-800','text-slate-200');
+      document.querySelectorAll('.hub-card').forEach(c=>c.style.display=(cat==='all'||c.dataset.cat===cat)?'flex':'none');
+    }
+    function searchHub(q){
+      const s = String(q || '').toLowerCase().trim();
+      document.querySelectorAll('.hub-card').forEach(c=>{
+        c.style.display = (!s || c.textContent.toLowerCase().includes(s)) ? 'flex' : 'none';
+      });
+    }
+    function updateROI(){
+      const ord = Number(document.getElementById('roiOrd')?.value || 60);
+      const com = Number(document.getElementById('roiCom')?.value || 15);
+      if (document.getElementById('roiOrdVal')) document.getElementById('roiOrdVal').textContent = ord;
+      if (document.getElementById('roiComVal')) document.getElementById('roiComVal').textContent = com + '%';
+      const avgOrder = { EGP: 500, SAR: 120, AED: 120, KWD: 10, QAR: 120, LYD: 120, JOD: 20, USD: 35 }[activeCur] || 500;
+      const hostingYr = { EGP: 3600, SAR: 720, AED: 720, KWD: 60, QAR: 720, LYD: 720, JOD: 140, USD: 240 }[activeCur] || 3600;
+      const annual = Math.round(ord * avgOrder * (com / 100) * 12 + hostingYr);
+      if (document.getElementById('roiSave')) document.getElementById('roiSave').textContent = annual.toLocaleString('en-US') + ' ' + activeCur + ' / yr';
+    }
+    const CURRENCIES = {
+      EGP: { starter: 2500, pro: 4500, ent: 7500, mStarter: 350, mPro: 650, mEnt: 1200, addons: [1500, 1000, 1200] },
+      SAR: { starter: 490,  pro: 990,  ent: 1950, mStarter: 79,  mPro: 149, mEnt: 290,  addons: [300,  200,  250]  },
+      AED: { starter: 490,  pro: 990,  ent: 1950, mStarter: 79,  mPro: 149, mEnt: 290,  addons: [300,  200,  250]  },
+      KWD: { starter: 39,   pro: 79,   ent: 155,  mStarter: 7,   mPro: 14,  mEnt: 25,   addons: [25,   15,   20]   },
+      QAR: { starter: 490,  pro: 990,  ent: 1950, mStarter: 79,  mPro: 149, mEnt: 290,  addons: [300,  200,  250]  },
+      LYD: { starter: 490,  pro: 990,  ent: 1950, mStarter: 79,  mPro: 149, mEnt: 290,  addons: [300,  200,  250]  },
+      JOD: { starter: 89,   pro: 179,  ent: 350,  mStarter: 15,  mPro: 29,  mEnt: 55,   addons: [55,   35,   45]   },
+      USD: { starter: 120,  pro: 250,  ent: 490,  mStarter: 19,  mPro: 39,  mEnt: 79,   addons: [80,   50,   60]   }
+    };
+    let activeCur = 'EGP';
+    let activeBilling = 'onetime';
+    function getPlanPrices(c){
+      if (activeBilling === 'monthly') return { s: c.mStarter, p: c.mPro, e: c.mEnt, suffix: '/mo', label: 'Monthly SaaS' };
+      if (activeBilling === 'yearly')  return { s: c.mStarter * 10, p: c.mPro * 10, e: c.mEnt * 10, suffix: '/yr', label: 'Yearly SaaS (2 mo free)' };
+      return { s: c.starter, p: c.pro, e: c.ent, suffix: '', label: 'One-Time Ownership' };
+    }
+    function setBilling(mode, btn){
+      activeBilling = mode;
+      document.querySelectorAll('.bill-btn').forEach(b=>{b.classList.remove('bg-emerald-500','text-slate-950','font-black');b.classList.add('bg-slate-800','text-slate-200','font-bold');});
+      if(btn){btn.classList.add('bg-emerald-500','text-slate-950','font-black');btn.classList.remove('bg-slate-800','text-slate-200','font-bold');}
+      setCurrency(activeCur);
+    }
+    function setCurrency(code, btn){
+      activeCur = code;
+      const c = CURRENCIES[code];
+      const bp = getPlanPrices(c);
+      if(btn){
+        document.querySelectorAll('.cur-btn').forEach(b=>{b.classList.remove('bg-emerald-500','text-slate-950','font-black');b.classList.add('bg-slate-800','text-slate-200','font-bold');});
+        btn.classList.add('bg-emerald-500','text-slate-950','font-black');btn.classList.remove('bg-slate-800','text-slate-200','font-bold');
+      }
+      document.getElementById('pStarter').textContent = bp.s.toLocaleString('en-US') + ' ' + code + bp.suffix;
+      document.getElementById('pPro').textContent = bp.p.toLocaleString('en-US') + ' ' + code + bp.suffix;
+      document.getElementById('pEnt').textContent = bp.e.toLocaleString('en-US') + '+ ' + code + bp.suffix;
+      document.getElementById('lStarter').href = `https://wa.me/201039542011?text=${encodeURIComponent('Startup (' + bp.label + ') ' + bp.s + ' ' + code + bp.suffix)}`;
+      document.getElementById('lPro').href = `https://wa.me/201039542011?text=${encodeURIComponent('Pro (' + bp.label + ') ' + bp.p + ' ' + code + bp.suffix)}`;
+      document.getElementById('lEnt').href = `https://wa.me/201039542011?text=${encodeURIComponent('Enterprise (' + bp.label + ') ' + bp.e + ' ' + code + bp.suffix)}`;
+      const sel = document.getElementById('qPkg');
+      sel.options[0].text = `Startup (${bp.label}) — ${bp.s.toLocaleString('en-US')} ${code}${bp.suffix}`;
+      sel.options[1].text = `Pro (${bp.label}) — ${bp.p.toLocaleString('en-US')} ${code}${bp.suffix}`;
+      sel.options[2].text = `Enterprise (${bp.label}) — ${bp.e.toLocaleString('en-US')} ${code}${bp.suffix}`;
+      document.getElementById('aLbl0').textContent = `أتمتة ردود واتساب (+${c.addons[0].toLocaleString('en-US')} ${code})`;
+      document.getElementById('aLbl1').textContent = `تهيئة Google SEO (+${c.addons[1].toLocaleString('en-US')} ${code})`;
+      document.getElementById('aLbl2').textContent = `حاسبة/كتالوج إضافي (+${c.addons[2].toLocaleString('en-US')} ${code})`;
+      updateQuote();
+      updateROI();
+    }
+    function updateQuote(){
+      const c = CURRENCIES[activeCur];
+      const bp = getPlanPrices(c);
+      const pkgKey = document.getElementById('qPkg').value || 'pro';
+      let total = pkgKey === 'starter' ? bp.s : pkgKey === 'ent' ? bp.e : bp.p;
+      document.querySelectorAll('.q-addon:checked').forEach(cb => total += c.addons[Number(cb.value)] || 0);
+      document.getElementById('qTotal').textContent = total.toLocaleString('en-US') + ' ' + activeCur + bp.suffix;
+      return total;
+    }
+    function sendQuoteWA(){
+      const biz = (document.getElementById('qBiz').value || 'مشروع جديد').trim();
+      const ind = document.getElementById('qInd').value;
+      const pkg = document.getElementById('qPkg').selectedOptions[0].text;
+      const addons = Array.from(document.querySelectorAll('.q-addon:checked')).map(c => c.dataset.label).join(' + ') || 'بدون إضافات';
+      const total = updateQuote().toLocaleString('en-US');
+      const msg = `مرحباً Nuvra!\nأرغب في طلب عرض سعر:\n• النشاط: ${biz}\n• النظام: ${ind}\n• الباقة: ${pkg}\n• الإضافات: ${addons}\n• التقدير الإجمالي: ${total} ${activeCur}`;
+      window.open('https://wa.me/201039542011?text=' + encodeURIComponent(msg), '_blank');
+    }
+    function openPreview(url, title){
+      document.getElementById('prevTitle').textContent = '⚡ ' + title + ' — Live Preview';
+      document.getElementById('prevFrame').src = url;
+      document.getElementById('prevOpenNew').href = url;
+      document.getElementById('previewModal').classList.remove('hidden');
+    }
+    function closePreview(){ document.getElementById('previewModal').classList.add('hidden'); document.getElementById('prevFrame').src = ''; }
+    function setPrevSize(w){ document.getElementById('prevFrame').style.width = w; }
+    function askNuvra(q){
+      const map = {
+        'الأسعار': 'الباقات تبدأ من 2,500 EGP (Startup) و 4,500 EGP (Pro مع دومين .com سنة) — دفع مرة واحدة و 0 استضافة سنوياً.',
+        'متجر إلكتروني': 'نظام ShopFlow يمنحك متجراً إلكترونياً كاملاً بسلة وكوبونات خصم وطلبات واتساب بـ 0% عمولة مبيعات!',
+        'SaaS': 'نظام PulseCRM يجهز لك لوحة إدارة عملاء وفواتير VAT أوتوماتيك بدون اشتراكات شهرية لكل موظف.',
+        'مدة التسليم': 'التسليم خلال 24 إلى 48 ساعة فقط مع تخصيص كامل بلوجو وألوان نشاطك.'
+      };
+      const log = document.getElementById('askLog');
+      log.innerHTML += `<div class="p-2 rounded-xl bg-emerald-500/15 text-emerald-300 text-left font-bold">${q}</div><div class="p-2.5 rounded-xl bg-slate-800">${map[q] || 'تواصل معنا على واتساب وسنرد عليك فوراً!'} <a href="https://wa.me/201039542011?text=${encodeURIComponent(q)}" target="_blank" class="underline text-emerald-400 font-bold block mt-1">تأكيد عبر واتساب ↗</a></div>`;
+      log.scrollTop = log.scrollHeight;
+    }
+    (function autoDetectCurrency(){
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const map = { 'Africa/Cairo':'EGP', 'Asia/Riyadh':'SAR', 'Asia/Dubai':'AED', 'Asia/Kuwait':'KWD', 'Asia/Qatar':'QAR', 'Africa/Tripoli':'LYD', 'Asia/Amman':'JOD' };
+        const detected = map[tz] || (tz.startsWith('Africa/') || tz.startsWith('Asia/') ? 'EGP' : 'USD');
+        const btn = Array.from(document.querySelectorAll('.cur-btn')).find(b => b.textContent.includes(detected));
+        if (detected !== 'EGP' && btn) setCurrency(detected, btn);
+      } catch {}
+    })();
+  </script>
+</body>
+</html>

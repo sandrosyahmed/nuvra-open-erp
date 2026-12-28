@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DFC07A"/>
+      <stop offset="50%" stop-color="#C5A059"/>
+      <stop offset="100%" stop-color="#A6823E"/>
+    </linearGradient>
+  </defs>
+  <!-- Warm Ivory Executive Canvas -->
+  <rect width="1200" height="630" fill="#FBF9F5"/>
+  <!-- Deep Forest Emerald Left Architectural Panel -->
+  <rect width="460" height="630" fill="#0F2E26"/>
+  <!-- Signature EMEA Interlocking Geometric Corner Watermarks -->
+  <rect x="780" y="-60" width="480" height="480" stroke="#0F2E26" stroke-width="2" opacity="0.06"/>
+  <polygon points="880,-100 1160,-100 1300,40 1300,320 1160,460 880,460 740,320 740,40" stroke="#C5A059" stroke-width="2" opacity="0.16"/>
+
+  <!-- Emblem inside Emerald Panel -->
+  <g transform="translate(110, 195)">
+    <rect x="38" y="38" width="164" height="164" stroke="url(#brass)" stroke-width="5"/>
+    <polygon points="82,22 158,22 218,82 218,158 158,218 82,218 22,158 22,82" stroke="url(#brass)" stroke-width="5" opacity="0.85"/>
+    <path d="M84 166 V74 H95 L114 102" stroke="url(#brass)" stroke-width="11"/>
+    <path d="M126 138 L145 166 H156 V74" stroke="url(#brass)" stroke-width="11"/>
+    <path d="M72 74 H100 M72 166 H98 M142 74 H168" stroke="url(#brass)" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M120 90 C122 110 128 117 146 120 C128 123 122 130 120 150 C118 130 112 123 94 120 C112 117 118 110 120 90 Z" fill="url(#brass)"/>
+  </g>
+
+  <!-- Right Typography -->
+  <text x="530" y="210" fill="#0F2E26" font-family="Georgia, serif" font-size="84" font-weight="700" letter-spacing="14">NUVRA</text>
+  <text x="534" y="256" fill="#C5A059" font-family="system-ui, sans-serif" font-size="22" font-weight="800" letter-spacing="8">SMART SOLUTIONS</text>
+  <text x="534" y="325" fill="#0F2E26" font-family="system-ui, sans-serif" font-size="34" font-weight="800">نوفرا للحلول الذكية</text>
+  <line x1="534" y1="360" x2="1080" y2="360" stroke="#C5A059" stroke-width="2" opacity="0.5"/>
+  <text x="534" y="415" fill="#475B54" font-family="system-ui, sans-serif" font-size="24" font-weight="600">12 Zero-to-End Industry Operating Systems</text>
+  <text x="534" y="455" fill="#475B54" font-family="system-ui, sans-serif" font-size="21">Role-Based Views · Full Accounting · Social Hub · 0% Commission</text>
+  <rect x="534" y="495" width="330" height="52" rx="12" fill="#0F2E26"/>
+  <text x="699" y="528" fill="#FBF9F5" font-family="system-ui, sans-serif" font-size="19" font-weight="700" text-anchor="middle">EMEA · 24–48H LAUNCH</text>
+</svg>

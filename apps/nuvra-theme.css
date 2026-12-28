@@ -1,0 +1,103 @@
+/* Nuvra — Smart Solutions (نوفرا للحلول الذكية) | Official Style 4 EMEA Executive Theme */
+:root {
+  --bg: #FBF9F5 !important;
+  --panel: #FFFFFF !important;
+  --card: #F6F2EA !important;
+  --border: #E4DCCB !important;
+  --text: #0F2E26 !important;
+  --muted: #556861 !important;
+  --accent: #0F2E26 !important;
+  --accent2: #C5A059 !important;
+  --warn: #B47B2B !important;
+  --danger: #B91C1C !important;
+  --blue: #1D4ED8 !important;
+  --purple: #6D28D9 !important;
+}
+
+body {
+  background-color: #FBF9F5 !important;
+  background-image: url('../nuvra-pattern.svg') !important;
+  background-size: 160px 160px !important;
+  color: #0F2E26 !important;
+}
+
+header {
+  background: rgba(15, 46, 38, 0.97) !important;
+  border-bottom: 2px solid #C5A059 !important;
+  color: #FBF9F5 !important;
+}
+header h1, header .brand h1 { color: #FBF9F5 !important; font-family: Georgia, 'Times New Roman', serif !important; letter-spacing: 0.4px; }
+header small, header .brand small { color: #DFC07A !important; }
+header .logo {
+  background: #FBF9F5 !important;
+  border: 1.5px solid #C5A059 !important;
+  padding: 2px !important;
+  overflow: hidden;
+}
+header .role-bar {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(197, 160, 89, 0.35) !important;
+}
+header .role-btn { color: #D7E2DE !important; }
+header .role-btn:hover { color: #FFFFFF !important; background: rgba(197, 160, 89, 0.16) !important; }
+header .role-btn.active {
+  background: linear-gradient(135deg, #DFC07A, #C5A059) !important;
+  color: #0F2E26 !important;
+  font-weight: 800 !important;
+}
+header .btn-sec, header .pill {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #FBF9F5 !important;
+  border: 1px solid rgba(197, 160, 89, 0.45) !important;
+}
+
+.card, .kpi, .modal {
+  background: #FFFFFF !important;
+  border: 1px solid #E4DCCB !important;
+  box-shadow: 0 8px 24px rgba(15, 46, 38, 0.05) !important;
+}
+.card h2, .card h3 { color: #0F2E26 !important; }
+.patient-item, .visit-card, .prod, .room, .unit, .car, .deal, .job, .ord-card, .ticket, .tbl, .odo-wrap, .col {
+  background: #FAF7F0 !important;
+  border-color: #E4DCCB !important;
+  color: #0F2E26 !important;
+}
+.patient-item.selected, .patient-item:hover {
+  border-color: #C5A059 !important;
+  background: #F3EDE0 !important;
+}
+
+input, select, textarea {
+  background: #FBF9F5 !important;
+  color: #0F2E26 !important;
+  border: 1px solid #D8CEBC !important;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #C5A059 !important;
+  box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.2);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0F2E26, #18473B) !important;
+  color: #FBF9F5 !important;
+  border: 1px solid #C5A059 !important;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-sec {
+  background: #F6F2EA !important;
+  color: #0F2E26 !important;
+  border: 1px solid #D8CEBC !important;
+}
+
+th { background: #F6F2EA !important; color: #0F2E26 !important; }
+td { color: #1A332C !important; }
+.alert-bar {
+  background: #FEF3C7 !important;
+  border-color: #C5A059 !important;
+  color: #0F2E26 !important;
+}
+.tooth { background: #FFFFFF !important; border-color: #D8CEBC !important; }
+.tooth .num { color: #0F2E26 !important; }
+.progress-bar, .progress { background: #E4DCCB !important; }
+.progress-fill, .fill { background: linear-gradient(90deg, #0F2E26, #C5A059) !important; }

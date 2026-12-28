@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MenuFlow Pro by Nuvra — Smart Solutions — QR Menu, Kitchen Display (KDS), Table POS & Accounting OS</title>
+  <style>
+    :root{--bg:#060910;--panel:#0d1321;--card:#11192c;--border:#1e2b45;--text:#f1f5f9;--muted:#94a3b8;--accent:#10b981;--accent2:#06b6d4;--warn:#f59e0b;--danger:#ef4444;--blue:#3b82f6}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    header{position:sticky;top:0;z-index:40;background:rgba(6,9,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#ef4444);display:grid;place-items:center;font-weight:900;color:#fff;font-size:17px}
+    .brand h1{margin:0;font-size:16px}.brand small{color:var(--muted);font-size:11px;display:block}
+    .role-bar{display:flex;flex-wrap:wrap;gap:6px;background:var(--panel);padding:5px;border-radius:12px;border:1px solid var(--border)}
+    .role-btn{border:0;background:transparent;color:var(--muted);padding:8px 13px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer}
+    .role-btn.active{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff}
+    .btn{padding:8px 13px;border-radius:9px;border:0;font-weight:700;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#022c22}
+    .btn-sec{background:var(--card);color:var(--text);border:1px solid var(--border)}
+    .btn-warn{background:rgba(245,158,11,.15);color:#fcd34d;border:1px solid rgba(245,158,11,.35)}
+    .btn-sm{padding:5px 9px;font-size:11px;border-radius:7px}
+    main{max-width:1360px;margin:0 auto;padding:18px 20px 60px}
+    .view{display:none}.view.active{display:block}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px}.kpi .v{font-size:22px;font-weight:800;margin-top:4px}.kpi .l{font-size:11px;color:var(--muted)}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px}
+    .card h2{margin:0 0 12px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+    .grid-eq{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+    .table-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+    .tbl{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:14px;text-align:center;cursor:pointer}
+    .tbl.busy{border-color:#f59e0b;background:rgba(245,158,11,.12)}
+    .tbl.free{border-color:#10b981;background:rgba(16,185,129,.08)}
+    .ticket{background:var(--card);border-top:4px solid #f59e0b;border-radius:12px;padding:14px}
+    .ticket.ready{border-top-color:#10b981}
+    .badge{font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px}
+    .b-green{background:rgba(16,185,129,.18);color:#34d399}.b-amber{background:rgba(245,158,11,.18);color:#fbbf24}.b-red{background:rgba(239,68,68,.18);color:#f87171}
+    input,select,textarea{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:#fff;font-size:12px;font-family:inherit}
+    label{display:block;font-size:11px;color:var(--muted);margin:8px 0 4px;font-weight:700}
+    table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:start}
+  </style>
+  <link rel="stylesheet" href="../nuvra-theme.css" />
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo"><img src="../nuvra-official-icon.png" width="34" height="34" style="border-radius:7px;display:block" alt="Nuvra" /></div>
+    <div>
+      <h1>MenuFlow Pro — Restaurant POS, Kitchen Display (KDS) &amp; 0% Commission OS</h1>
+      <small>Customer QR Menu · Kitchen Display · Floor Plan &amp; Split Bill · Z-Report Accounting · Social Offers</small>
+    </div>
+  </div>
+  <div class="role-bar">
+    <button class="role-btn active" data-view="kds">👨‍🍳 شاشة المطبخ (KDS)</button>
+    <button class="role-btn" data-view="tables">🪑 الصالة والكاشير (POS)</button>
+    <button class="role-btn" data-view="menu">📱 منيو QR للعميل</button>
+    <button class="role-btn" data-view="accountant">💰 تقفيل الوردية (Z-Report)</button>
+    <button class="role-btn" data-view="social">📣 عروض السوشيال (0% عمولة)</button>
+  </div>
+  <a class="btn btn-sec btn-sm" href="https://nuvra-smart.vercel.app/">← Nuvra</a>
+</header>
+
+<main>
+  <!-- 1. KITCHEN DISPLAY SYSTEM (KDS) -->
+  <section id="view-kds" class="view active">
+    <div class="kpi-grid" id="kdsKpis"></div>
+    <div class="card">
+      <h2>🔥 تذاكر المطبخ الحية (Kitchen Display Tickets) — ينزل فيها طلبات الصالة ومنيو الـ QR فوراً</h2>
+      <div class="grid-eq" id="kdsGrid"></div>
+    </div>
+  </section>
+
+  <!-- 2. TABLE FLOOR PLAN & CASHIER POS -->
+  <section id="view-tables" class="view">
+    <div class="card">
+      <h2>🪑 خريطة الطاولات الحية (اضغط على أي طاولة لفتح/تقفيل الشيك)</h2>
+      <div class="table-grid" id="tableGrid"></div>
+    </div>
+  </section>
+
+  <!-- 3. CUSTOMER QR MENU -->
+  <section id="view-menu" class="view">
+    <div style="display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:start">
+      <div class="card">
+        <h2>🍔 منيو QR التفاعلي (اطلب للطاولة أو دليفري مباشر 0% عمولة)</h2>
+        <div class="grid-eq" id="menuGrid"></div>
+      </div>
+      <div class="card">
+        <h2>🛒 طلبك الحالي</h2>
+        <div id="mCart" style="font-size:12px;margin-bottom:10px"></div>
+        <form onsubmit="submitMenuOrder(event)">
+          <label>نوع الطلب</label>
+          <select id="moType"><option>طاولة 1 (صالة)</option><option>طاولة 3 (صالة)</option><option>دليفري مباشر (0% عمولة)</option><option>تيك أواي</option></select>
+          <label>اسم العميل / الهاتف</label><input id="moClient" required placeholder="الاسم + رقم الواتساب" />
+          <label>ملاحظات للمطبخ</label><input id="moNote" placeholder="بدون بصل / زيادة صوص..." />
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;justify-content:center">🚀 إرسال الطلب لشاشة المطبخ والكاشير</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ACCOUNTING & SHIFT Z-REPORT -->
+  <section id="view-accountant" class="view">
+    <div class="kpi-grid" id="zKpis"></div>
+    <div class="card">
+      <h2><span>🧾 سجل شيكات الوردية وتوفير عمولات التطبيقات (25% Saved!)</span><button class="btn btn-primary btn-sm" onclick="printZReport()">🖨️ طباعة تقرير الوردية Z-Report PDF</button></h2>
+      <table>
+        <thead><tr><th>رقم التذكرة</th><th>الطاولة / العميل</th><th>الأصناف</th><th>الإجمالي</th><th>الحالة</th><th>توفير عمولة (25%)</th></tr></thead>
+        <tbody id="zBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. SOCIAL OFFERS -->
+  <section id="view-social" class="view">
+    <div class="card">
+      <h2>📣 حوّل متابعين فيسبوك وإنستجرام للطلب المباشر بدون عمولة 25% لتطبيقات التوصيل!</h2>
+      <textarea id="mPromo" style="min-height:110px">🍔 جعان دلوقتي؟ اطلب وجبتك مباشرة من منيو المطعم بخصم 15% فوري (بدون عمولة تطبيقات التوصيل)!\n⚡ طلبك بينزل فوراً في المطبخ ويوصلك سخن في 25 دقيقة.\n👇 افتح المنيو واطلب في 30 ثانية:\nhttps://nuvra-smart.vercel.app/menu-flow/</textarea>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn btn-primary btn-sm" onclick="navigator.clipboard.writeText(mPromo.value);alert('✅ تم النسخ!')">📋 نسخ بوست العرض</button>
+        <button class="btn btn-sec btn-sm" onclick="window.open('https://wa.me/?text='+encodeURIComponent(mPromo.value),'_blank')">💬 برودكاست واتساب</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const KEY='axion_menuflow_pro_v2';
+const MENU=[
+  {id:'M1',name:'برجر سماش دبل ترافل',price:240,cost:95,icon:'🍔'},
+  {id:'M2',name:'بيتزا مارجريتا نابوليتانا',price:210,cost:75,icon:'🍕'},
+  {id:'M3',name:'فرايد تشيكن سبايسي بوكس',price:195,cost:80,icon:'🍗'},
+  {id:'M4',name:'آيس سبانيش لاتيه',price:95,cost:28,icon:'🧋'},
+  {id:'M5',name:'باستا ألفريدو دجاج مشوي',price:225,cost:85,icon:'🍝'},
+  {id:'M6',name:'مولتن كيك آيس كريم',price:120,cost:35,icon:'🍫'}
+];
+const SEED={
+  tables:[{n:1,status:'BUSY',bill:435},{n:2,status:'FREE',bill:0},{n:3,status:'BUSY',bill:650},{n:4,status:'FREE',bill:0},{n:5,status:'FREE',bill:0},{n:6,status:'BUSY',bill:290}],
+  tickets:[
+    {id:'TK-101',source:'طاولة 1 (صالة)',client:'عميل طاولة 1',items:'برجر سماش ×1، فرايد تشيكن ×1',note:'زيادة جبنة شيدر',total:435,cost:175,status:'COOKING',time:'21:10'},
+    {id:'TK-102',source:'دليفري مباشر',client:'كريم محمود',items:'بيتزا مارجريتا ×2، سبانيش لاتيه ×2',note:'بدون فلفل حار',total:610,cost:206,status:'NEW',time:'21:18'},
+    {id:'TK-103',source:'طاولة 3 (صالة)',client:'أ. سارة',items:'باستا ألفريدو ×2، مولتن كيك ×1',note:'',total:570,cost:205,status:'SERVED',time:'20:55'}
+  ]
+};
+let state = JSON.parse(localStorage.getItem(KEY) || JSON.stringify(SEED));
+let mCart = [];
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+
+document.querySelectorAll('.role-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.role-btn,.view').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); document.getElementById('view-'+b.dataset.view).classList.add('active'); renderAll();
+});
+
+function renderKds(){
+  const active = state.tickets.filter(t=>t.status!=='SERVED');
+  kdsKpis.innerHTML = [
+    ['تذاكر قيد التحضير بالمطبخ', active.length, '#fbbf24'],
+    ['طلبات تم تقديمها اليوم', state.tickets.filter(t=>t.status==='SERVED').length, '#34d399'],
+    ['إجمالي مبيعات الوردية', state.tickets.reduce((s,t)=>s+t.total,0).toLocaleString()+' EGP', '#60a5fa'],
+    ['عمولة توصيل تم توفيرها (25%)', Math.round(state.tickets.reduce((s,t)=>s+t.total,0)*0.25).toLocaleString()+' EGP', '#10b981']
+  ].map(([l,v,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v" style="color:${c}">${v}</div></div>`).join('');
+
+  kdsGrid.innerHTML = state.tickets.map(t=>`
+    <div class="ticket ${t.status==='READY'||t.status==='SERVED'?'ready':''}">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b>${t.id} — ${t.source}</b>
+        <span class="badge ${t.status==='NEW'?'b-red':t.status==='COOKING'?'b-amber':'b-green'}">${t.status}</span>
+      </div>
+      <div style="font-size:13px;margin:8px 0"><b>${t.items}</b></div>
+      ${t.note?`<div style="font-size:11px;color:#fbbf24;margin-bottom:8px">📝 ${t.note}</div>`:''}
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+        <span>⏰ ${t.time} · <b>${t.total} EGP</b></span>
+        ${t.status!=='SERVED'?`<button class="btn btn-primary btn-sm" onclick="nextTicket('${t.id}')">${t.status==='NEW'?'🔥 بدء التحضير':t.status==='COOKING'?'✅ جاهز للتقديم':'🍽️ تم التسليم'}</button>`:'<span style="color:#34d399">✓ مكتمل</span>'}
+      </div>
+    </div>
+  `).join('');
+}
+function nextTicket(id){
+  const seq=['NEW','COOKING','READY','SERVED'];
+  const t=state.tickets.find(x=>x.id===id); if(!t) return;
+  t.status=seq[Math.min(3,seq.indexOf(t.status)+1)]; save(); renderAll();
+}
+
+function renderTables(){
+  tableGrid.innerHTML = state.tables.map(t=>`
+    <div class="tbl ${t.status==='BUSY'?'busy':'free'}" onclick="toggleTable(${t.n})">
+      <div style="font-size:28px">🪑</div>
+      <b>طاولة ${t.n}</b>
+      <div style="font-size:11px;margin:4px 0;color:${t.status==='BUSY'?'#fbbf24':'#34d399'}">${t.status==='BUSY'?'مشغولة — '+t.bill+' EGP':'متاحة'}</div>
+      <small style="color:var(--muted)">اضغط لـ ${t.status==='BUSY'?'تقفيل الشيك':'فتح طاولة'}</small>
+    </div>
+  `).join('');
+}
+function toggleTable(n){
+  const t=state.tables.find(x=>x.n===n); if(!t) return;
+  if(t.status==='BUSY'){ if(confirm(`تقفيل شيك طاولة ${n} بمبلغ ${t.bill} EGP؟`)){ t.status='FREE'; t.bill=0; } }
+  else { t.status='BUSY'; t.bill=250; }
+  save(); renderTables();
+}
+
+function renderMenu(){
+  menuGrid.innerHTML = MENU.map(m=>`
+    <div class="card" style="margin:0;background:var(--card)">
+      <div style="font-size:32px">${m.icon}</div>
+      <h3 style="margin:6px 0">${m.name}</h3>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b style="color:var(--accent)">${m.price} EGP</b>
+        <button class="btn btn-primary btn-sm" onclick="addMenuItem('${m.id}')">+ أضف</button>
+      </div>
+    </div>
+  `).join('');
+  mCart.innerHTML = window._mc?.map(c=>`<div>${c.name} × ${c.qty} = <b>${c.price*c.qty} EGP</b></div>`).join('') || '<span style="color:var(--muted)">اختر أصنافك من المنيو</span>';
+}
+window._mc=[];
+function addMenuItem(id){
+  const m=MENU.find(x=>x.id===id); const ex=window._mc.find(x=>x.id===id);
+  if(ex) ex.qty++; else window._mc.push({...m,qty:1});
+  renderMenu();
+}
+function submitMenuOrder(e){
+  e.preventDefault(); if(!window._mc.length) return alert('اختر صنفاً واحداً على الأقل');
+  const tot=window._mc.reduce((s,c)=>s+c.price*c.qty,0), cost=window._mc.reduce((s,c)=>s+c.cost*c.qty,0);
+  state.tickets.unshift({id:'TK-'+Date.now().toString().slice(-3),source:moType.value,client:moClient.value.trim(),items:window._mc.map(c=>`${c.name} ×${c.qty}`).join('، '),note:moNote.value.trim(),total:tot,cost,status:'NEW',time:new Date().toTimeString().slice(0,5)});
+  window._mc=[]; save(); e.target.reset(); renderAll(); alert('🚀 تم إرسال طلبك لشاشة المطبخ فوراً!');
+}
+
+function renderAccountant(){
+  const rev=state.tickets.reduce((s,t)=>s+t.total,0), cost=state.tickets.reduce((s,t)=>s+t.cost,0), saved=Math.round(rev*0.25);
+  zKpis.innerHTML = [
+    ['إجمالي مبيعات الوردية',rev.toLocaleString()+' EGP','#60a5fa'],
+    ['تكلفة الخامات (Food Cost)',cost.toLocaleString()+' EGP','#fbbf24'],
+    ['صافي ربح الوردية',(rev-cost).toLocaleString()+' EGP','#34d399'],
+    ['توفير عمولة التطبيقات (25%)',saved.toLocaleString()+' EGP','#10b981']
+  ].map(([l,v,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v" style="color:${c}">${v}</div></div>`).join('');
+  zBody.innerHTML = state.tickets.map(t=>`<tr><td><b>${t.id}</b></td><td>${t.source} — ${t.client}</td><td>${t.items}</td><td><b>${t.total} EGP</b></td><td><span class="badge b-green">${t.status}</span></td><td style="color:#34d399">+${Math.round(t.total*0.25)} EGP</td></tr>`).join('');
+}
+function printZReport(){
+  const rev=state.tickets.reduce((s,t)=>s+t.total,0), cost=state.tickets.reduce((s,t)=>s+t.cost,0);
+  const w=window.open('','_blank','width=600,height=640');
+  w.document.write(`<html dir="rtl"><body style="font-family:system-ui;padding:28px"><h2>MenuFlow Pro — تقرير تقفيل الوردية (Z-Report)</h2><p>إجمالي المبيعات: <b>${rev} EGP</b> | تكلفة الخامات: <b>${cost} EGP</b> | صافي الربح: <b>${rev-cost} EGP</b></p><script>window.print();<\/script>
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("menu-flow");</script>
+</body></html>`);
+}
+function renderAll(){ renderKds(); renderTables(); renderMenu(); renderAccountant(); }
+renderAll();
+</script>
+
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("menu-flow");</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AutoHub Pro by Nuvra — Smart Solutions — Fleet Rental, Handover Checklist & Workshop Job Cards OS</title>
+  <style>
+    :root{--bg:#060910;--panel:#0d1321;--card:#11192c;--border:#1e2b45;--text:#f1f5f9;--muted:#94a3b8;--accent:#06b6d4;--green:#10b981;--warn:#f59e0b;--danger:#ef4444}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    header{position:sticky;top:0;z-index:40;background:rgba(6,9,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#06b6d4,#3b82f6);display:grid;place-items:center;font-weight:900;color:#fff}
+    .brand h1{margin:0;font-size:16px}.brand small{color:var(--muted);font-size:11px;display:block}
+    .role-bar{display:flex;flex-wrap:wrap;gap:6px;background:var(--panel);padding:5px;border-radius:12px;border:1px solid var(--border)}
+    .role-btn{border:0;background:transparent;color:var(--muted);padding:8px 13px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer}
+    .role-btn.active{background:linear-gradient(135deg,#06b6d4,#3b82f6);color:#fff}
+    .btn{padding:8px 13px;border-radius:9px;border:0;font-weight:700;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+    .btn-primary{background:linear-gradient(135deg,#10b981,#06b6d4);color:#022c22}.btn-sec{background:var(--card);color:#fff;border:1px solid var(--border)}.btn-sm{padding:5px 9px;font-size:11px;border-radius:7px}
+    main{max-width:1360px;margin:0 auto;padding:18px 20px 60px}.view{display:none}.view.active{display:block}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px}.kpi .v{font-size:22px;font-weight:800;margin-top:4px}.kpi .l{font-size:11px;color:var(--muted)}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px}.card h2{margin:0 0 12px;font-size:15px}
+    .fleet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+    .car{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:14px}
+    .car.AVAILABLE{border-color:#10b981}.car.RENTED{border-color:#3b82f6}.car.MAINTENANCE{border-color:#ef4444}
+    .badge{font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px}.b-green{background:rgba(16,185,129,.18);color:#34d399}.b-blue{background:rgba(59,130,246,.18);color:#60a5fa}.b-red{background:rgba(239,68,68,.18);color:#f87171}
+    input,select{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:#fff;font-size:12px;font-family:inherit}
+    .row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:start}
+  </style>
+  <link rel="stylesheet" href="../nuvra-theme.css" />
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo"><img src="../nuvra-official-icon.png" width="34" height="34" style="border-radius:7px;display:block" alt="Nuvra" /></div><div><h1>AutoHub Pro — Fleet Rental, Handover Checklist &amp; Workshop OS</h1><small>Fleet Availability &amp; Maintenance Alerts · KM/Fuel Handover · Workshop Job Cards &amp; Spare Parts</small></div></div>
+  <div class="role-bar">
+    <button class="role-btn active" data-view="fleet">🚘 أسطول السيارات (Fleet)</button>
+    <button class="role-btn" data-view="workshop">🔧 أوامر الصيانة وقطع الغيار (Job Cards)</button>
+  </div>
+  <a class="btn btn-sec btn-sm" href="https://nuvra-smart.vercel.app/">← Nuvra</a>
+</header>
+<main>
+  <section id="view-fleet" class="view active">
+    <div class="kpi-grid" id="aKpis"></div>
+    <div class="card">
+      <h2>🚘 حالة الأسطول وتنبيهات الزيت والترخيص (اضغط لتغيير حالة التسليم/الاستلام)</h2>
+      <div class="fleet-grid" id="fleetGrid"></div>
+    </div>
+  </section>
+
+  <section id="view-workshop" class="view">
+    <div class="card">
+      <h2>🔧 فتح أمر شغل صيانة (Workshop Job Card + قطع الغيار)</h2>
+      <form onsubmit="addJob(event)" class="row-3">
+        <input id="jCar" required placeholder="السيارة ورقم اللوحة" />
+        <input id="jWork" required placeholder="الصيانة وقطع الغيار (تغيير زيت + تيل فرامل)" />
+        <input id="jCost" type="number" required value="3200" />
+        <button class="btn btn-primary" type="submit" style="grid-column:span 3;justify-content:center">💾 فتح أمر الصيانة وإصدار فاتورة</button>
+      </form>
+    </div>
+    <div class="card">
+      <table><thead><tr><th>رقم الأمر</th><th>السيارة</th><th>الصيانة وقطع الغيار</th><th>التكلفة</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="jBody"></tbody></table>
+    </div>
+  </section>
+</main>
+<script>
+const KEY='axion_autohub_pro_v2';
+const SEED={
+  fleet:[
+    {plate:'أ ب ج 4821',model:'Mercedes C200 2025',rate:3800,km:'24,500 km',fuel:'Full',oilDue:'بعد 5,500 كم',status:'AVAILABLE'},
+    {plate:'س ص ع 9012',model:'Toyota Corolla 2025',rate:1600,km:'41,200 km',fuel:'3/4',oilDue:'⚠️ مستحق بعد 300 كم',status:'RENTED'},
+    {plate:'م ن هـ 1144',model:'Kia Sportage 2025',rate:2400,km:'18,900 km',fuel:'1/2',oilDue:'سليم',status:'MAINTENANCE'}
+  ],
+  jobs:[{id:'JC-301',car:'Kia Sportage (م ن هـ 1144)',work:'صيانة 20 ألف كم + فلاتر + تيل أمامي',cost:4850,status:'IN_BAY'}]
+};
+let state=JSON.parse(localStorage.getItem(KEY)||JSON.stringify(SEED));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+
+document.querySelectorAll('.role-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.role-btn,.view').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); document.getElementById('view-'+b.dataset.view).classList.add('active'); renderAll();
+});
+
+function renderAll(){
+  aKpis.innerHTML=[['سيارات متاحة',state.fleet.filter(c=>c.status==='AVAILABLE').length,'#34d399'],['مؤجرة حالياً',state.fleet.filter(c=>c.status==='RENTED').length,'#60a5fa'],['في الصيانة',state.fleet.filter(c=>c.status==='MAINTENANCE').length,'#f87171'],['إيرادات الصيانة',state.jobs.reduce((s,j)=>s+j.cost,0).toLocaleString()+' EGP','#06b6d4']].map(([l,v,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v" style="color:${c}">${v}</div></div>`).join('');
+  fleetGrid.innerHTML = state.fleet.map(c=>`
+    <div class="car ${c.status}">
+      <div style="display:flex;justify-content:space-between"><b>${c.model}</b><span class="badge ${c.status==='AVAILABLE'?'b-green':c.status==='RENTED'?'b-blue':'b-red'}">${c.status}</span></div>
+      <div style="font-size:12px;color:var(--muted);margin:6px 0">لوحة: ${c.plate} · ${c.rate.toLocaleString()} EGP/يوم</div>
+      <div style="font-size:11px;margin-bottom:8px">📏 العداد: <b>${c.km}</b> · ⛽ البنزين: <b>${c.fuel}</b> · 🛢️ الزيت: <b>${c.oilDue}</b></div>
+      <button class="btn btn-primary btn-sm" onclick="cycleCar('${c.plate}')">تحديث حالة الاستلام/التسليم</button>
+    </div>
+  `).join('');
+  jBody.innerHTML = state.jobs.map(j=>`<tr><td><b>${j.id}</b></td><td>${j.car}</td><td>${j.work}</td><td><b>${j.cost.toLocaleString()} EGP</b></td><td><span class="badge ${j.status==='DONE'?'b-green':'b-blue'}">${j.status}</span></td><td><button class="btn btn-sec btn-sm" onclick="doneJob('${j.id}')">✓ إغلاق وتسليم</button></td></tr>`).join('');
+}
+function cycleCar(plate){ const c=state.fleet.find(x=>x.plate===plate); if(c){c.status=c.status==='AVAILABLE'?'RENTED':c.status==='RENTED'?'MAINTENANCE':'AVAILABLE'; save(); renderAll();} }
+function addJob(e){ e.preventDefault(); state.jobs.unshift({id:'JC-'+Date.now().toString().slice(-3),car:jCar.value.trim(),work:jWork.value.trim(),cost:+jCost.value||0,status:'IN_BAY'}); save(); e.target.reset(); renderAll(); }
+function doneJob(id){ const j=state.jobs.find(x=>x.id===id); if(j){j.status='DONE'; save(); renderAll();} }
+renderAll();
+</script>
+
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("auto-hub");</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FitPass Pro by Nuvra — Smart Solutions — Gym Check-In, Coach Progress & PT Accounting OS</title>
+  <style>
+    :root{--bg:#060910;--panel:#0d1321;--card:#11192c;--border:#1e2b45;--text:#f1f5f9;--muted:#94a3b8;--accent:#10b981;--warn:#f59e0b;--danger:#ef4444;--blue:#3b82f6}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    header{position:sticky;top:0;z-index:40;background:rgba(6,9,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#10b981,#eab308);display:grid;place-items:center;font-weight:900;color:#022c22}
+    .brand h1{margin:0;font-size:16px}.brand small{color:var(--muted);font-size:11px;display:block}
+    .role-bar{display:flex;flex-wrap:wrap;gap:6px;background:var(--panel);padding:5px;border-radius:12px;border:1px solid var(--border)}
+    .role-btn{border:0;background:transparent;color:var(--muted);padding:8px 13px;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer}
+    .role-btn.active{background:linear-gradient(135deg,#10b981,#eab308);color:#022c22}
+    .btn{padding:8px 13px;border-radius:9px;border:0;font-weight:700;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+    .btn-primary{background:linear-gradient(135deg,#10b981,#06b6d4);color:#022c22}.btn-sec{background:var(--card);color:#fff;border:1px solid var(--border)}.btn-sm{padding:5px 9px;font-size:11px;border-radius:7px}
+    main{max-width:1360px;margin:0 auto;padding:18px 20px 60px}.view{display:none}.view.active{display:block}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px}.kpi .v{font-size:22px;font-weight:800;margin-top:4px}.kpi .l{font-size:11px;color:var(--muted)}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px}.card h2{margin:0 0 12px;font-size:15px}
+    .badge{font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px}.b-green{background:rgba(16,185,129,.18);color:#34d399}.b-amber{background:rgba(245,158,11,.18);color:#fbbf24}.b-red{background:rgba(239,68,68,.18);color:#f87171}
+    input,select{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:#fff;font-size:12px;font-family:inherit}
+    label{display:block;font-size:11px;color:var(--muted);margin:8px 0 4px;font-weight:700}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:start}
+  </style>
+  <link rel="stylesheet" href="../nuvra-theme.css" />
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo"><img src="../nuvra-official-icon.png" width="34" height="34" style="border-radius:7px;display:block" alt="Nuvra" /></div><div><h1>FitPass Pro — Gym Check-In, Coach Progress &amp; PT Accounting OS</h1><small>Front Desk Check-In &amp; Freeze · Coach BMI &amp; Workout Plans · PT Commissions &amp; Cashbox</small></div></div>
+  <div class="role-bar">
+    <button class="role-btn active" data-view="desk">🏋️ الاستقبال والاشتراكات (Check-In)</button>
+    <button class="role-btn" data-view="coach">💪 شاشة الكابتن وتقدم المتدربين</button>
+    <button class="role-btn" data-view="acc">💰 الاشتراكات وعمولات الـ PT</button>
+  </div>
+  <a class="btn btn-sec btn-sm" href="https://nuvra-smart.vercel.app/">← Nuvra</a>
+</header>
+<main>
+  <section id="view-desk" class="view active">
+    <div class="kpi-grid" id="gKpis"></div>
+    <div class="card">
+      <h2>➕ اشتراك عضو جديد</h2>
+      <form onsubmit="addMember(event)" class="row-3">
+        <input id="mName" required placeholder="اسم العضو" />
+        <select id="mPlan"><option value="1200">شهري (1,200 EGP)</option><option value="3000">ربع سنوي (3,000 EGP)</option><option value="8500">سنوي VIP + PT (8,500 EGP)</option></select>
+        <button class="btn btn-primary" type="submit" style="justify-content:center">✅ تفعيل الاشتراك</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>🎟️ سجل الأعضاء الحضور والتجديد (Check-In / Freeze)</h2>
+      <table><thead><tr><th>العضو</th><th>الباقة</th><th>الحالة</th><th>الوزن / BMI</th><th>إجراء</th></tr></thead><tbody id="mBody"></tbody></table>
+    </div>
+  </section>
+
+  <section id="view-coach" class="view">
+    <div class="card">
+      <h2>💪 متابعة قياسات InBody وخطة التمرين للمتدربين</h2>
+      <div class="row-3">
+        <div><label>الوزن (kg)</label><input id="bmiW" type="number" value="82" oninput="calcBmi()" /></div>
+        <div><label>الطول (cm)</label><input id="bmiH" type="number" value="178" oninput="calcBmi()" /></div>
+        <div><label>نتيجة BMI</label><div id="bmiOut" style="padding:9px;font-weight:800;color:var(--accent)"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-acc" class="view">
+    <div class="kpi-grid" id="ptKpis"></div>
+  </section>
+</main>
+<script>
+const KEY='axion_fitpass_pro_v2';
+const SEED={members:[
+  {id:'GM-1',name:'كريم الشناوي',plan:'سنوي VIP + PT',fee:8500,status:'ACTIVE',weight:'82 kg',checkins:14,coach:'كابتن سيف (40% PT)'},
+  {id:'GM-2',name:'أحمد طارق',plan:'شهري',fee:1200,status:'EXPIRING_SOON',weight:'91 kg',checkins:22,coach:'عام'},
+  {id:'GM-3',name:'سلمى نبيل',plan:'ربع سنوي',fee:3000,status:'FROZEN',weight:'63 kg',checkins:8,coach:'كابتن نور'}
+]};
+let state = JSON.parse(localStorage.getItem(KEY) || JSON.stringify(SEED));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+
+document.querySelectorAll('.role-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.role-btn,.view').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); document.getElementById('view-'+b.dataset.view).classList.add('active'); renderAll();
+});
+
+function renderAll(){
+  const rev=state.members.reduce((s,m)=>s+m.fee,0);
+  gKpis.innerHTML=[['أعضاء نشطين',state.members.filter(m=>m.status==='ACTIVE').length,'#34d399'],['قارب على الانتهاء',state.members.filter(m=>m.status==='EXPIRING_SOON').length,'#fbbf24'],['إجمالي الاشتراكات',rev.toLocaleString()+' EGP','#60a5fa']].map(([l,v,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v" style="color:${c}">${v}</div></div>`).join('');
+  mBody.innerHTML = state.members.map(m=>`<tr><td><b>${m.name}</b><br><small style="color:var(--muted)">حضور: ${m.checkins} مرة</small></td><td>${m.plan} (${m.fee} EGP)</td><td><span class="badge ${m.status==='ACTIVE'?'b-green':m.status==='FROZEN'?'b-amber':'b-red'}">${m.status}</span></td><td>${m.weight}</td><td><button class="btn btn-primary btn-sm" onclick="checkIn('${m.id}')">✓ Check-In</button> <button class="btn btn-sec btn-sm" onclick="toggleFreeze('${m.id}')">❄️ Freeze</button></td></tr>`).join('');
+  ptKpis.innerHTML=[['خزينة الاشتراكات',rev.toLocaleString()+' EGP','#34d399'],['عمولات الكباتن (PT 40%)',Math.round(rev*0.25).toLocaleString()+' EGP','#fbbf24'],['صافي ربح الجيم',Math.round(rev*0.75).toLocaleString()+' EGP','#10b981']].map(([l,v,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v" style="color:${c}">${v}</div></div>`).join('');
+  calcBmi();
+}
+function addMember(e){ e.preventDefault(); const fee=+mPlan.value; state.members.unshift({id:'GM-'+Date.now(),name:mName.value.trim(),plan:mPlan.options[mPlan.selectedIndex].text,fee,status:'ACTIVE',weight:'78 kg',checkins:1,coach:'عام'}); save(); e.target.reset(); renderAll(); }
+function checkIn(id){ const m=state.members.find(x=>x.id===id); if(m){m.checkins++; save(); renderAll();} }
+function toggleFreeze(id){ const m=state.members.find(x=>x.id===id); if(m){m.status=m.status==='FROZEN'?'ACTIVE':'FROZEN'; save(); renderAll();} }
+function calcBmi(){ const w=+bmiW.value||75, h=(+bmiH.value||175)/100; const bmi=(w/(h*h)).toFixed(1); bmiOut.textContent=`BMI = ${bmi} (${bmi<25?'وزن مثالي':'برنامج حرق دهون'})`; }
+renderAll();
+</script>
+
+<script src="../nuvra-erp-core.js"></script>
+<script>if(window.NuvraERP) window.NuvraERP.mountSuite("fit-pass");</script>
+</body>
+</html>
